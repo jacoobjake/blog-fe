@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "reader",
+      "label": "Readers",
+      "sub": "browser",
+      "x": 9,
+      "y": 40,
+      "decision": "cache"
+    },
+    {
+      "id": "author",
+      "label": "Me, writing",
+      "sub": "admin",
+      "x": 9,
+      "y": 78,
+      "decision": "editor"
+    },
+    {
+      "id": "next",
+      "label": "Next.js 16",
+      "sub": "Cloudflare Workers",
+      "x": 30,
+      "y": 40,
+      "decision": "cloudflare"
+    },
+    {
+      "id": "editor",
+      "label": "Block editor",
+      "sub": "Craft.js",
+      "x": 30,
+      "y": 78,
+      "decision": "editor"
+    },
+    {
+      "id": "gql",
+      "label": "GraphQL",
+      "sub": "all reads",
+      "x": 52,
+      "y": 22,
+      "decision": "gql"
+    },
+    {
+      "id": "rest",
+      "label": "REST",
+      "sub": "all writes",
+      "x": 52,
+      "y": 58,
+      "decision": "rest"
+    },
+    {
+      "id": "laravel",
+      "label": "Laravel 12",
+      "sub": "API",
+      "x": 73,
+      "y": 40,
+      "decision": "scope"
+    },
+    {
+      "id": "auth",
+      "label": "Sanctum + roles",
+      "sub": "permissions",
+      "x": 73,
+      "y": 78,
+      "decision": "authz"
+    },
+    {
+      "id": "db",
+      "label": "SQLite",
+      "sub": "one file",
+      "x": 92,
+      "y": 40,
+      "decision": "sqlite"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "reader",
+      "to": "next"
+    },
+    {
+      "id": "e2",
+      "from": "next",
+      "to": "gql"
+    },
+    {
+      "id": "e3",
+      "from": "gql",
+      "to": "laravel"
+    },
+    {
+      "id": "e4",
+      "from": "laravel",
+      "to": "db"
+    },
+    {
+      "id": "e5",
+      "from": "author",
+      "to": "editor"
+    },
+    {
+      "id": "e6",
+      "from": "editor",
+      "to": "rest"
+    },
+    {
+      "id": "e7",
+      "from": "rest",
+      "to": "laravel"
+    },
+    {
+      "id": "e8",
+      "from": "laravel",
+      "to": "auth"
+    },
+    {
+      "id": "e9",
+      "from": "editor",
+      "to": "next"
+    }
+  ],
+  "decisions": {
+    "cache": {
+      "title": "Pre-built pages, refreshed on publish",
+      "context": "Almost every visit is someone reading; posts change rarely.",
+      "decision": "Build post pages ahead of time. Publishing refreshes the affected pages immediately, with an hourly refresh as a safety net.",
+      "tradeoff": "Cache invalidation becomes my job: one more thing that can go stale if I get it wrong."
+    },
+    "cloudflare": {
+      "title": "Next.js on Cloudflare Workers",
+      "context": "A personal site should cost close to nothing to host and be fast wherever readers are.",
+      "decision": "Run the Next.js front end on Cloudflare Workers through OpenNext.",
+      "tradeoff": "Workers are not a full Node.js server, so some libraries and APIs are off the table."
+    },
+    "gql": {
+      "title": "One GraphQL endpoint for every read",
+      "context": "Pages need different slices of the same data: lists, details, authors, tags.",
+      "decision": "All reads go through GraphQL (Lighthouse); each page asks for exactly the fields it uses.",
+      "tradeoff": "Two API styles to maintain, and GraphQL responses are harder to cache than plain GET URLs."
+    },
+    "scope": {
+      "title": "Visibility lives in the schema",
+      "context": "Drafts must never leak into public lists, whoever is asking.",
+      "decision": "Scope what each user can see in the schema and a shared query builder, not inside individual resolvers.",
+      "tradeoff": "One rule covers every list, so a mistake there is a mistake everywhere. Feature tests guard it."
+    },
+    "sqlite": {
+      "title": "SQLite: a single file",
+      "context": "One writer, modest traffic, and no appetite for running a database server.",
+      "decision": "Use SQLite as the default database.",
+      "tradeoff": "One write at a time. If that ever matters, Laravel moves to MySQL with a config change."
+    },
+    "editor": {
+      "title": "A block editor, stored compressed",
+      "context": "Posts mix text, photos and multi-column layouts.",
+      "decision": "Write in a Craft.js block editor; save the result as JSON compressed with lz-string.",
+      "tradeoff": "Compressed content cannot be searched in the database, so search covers titles, authors and tags."
+    },
+    "rest": {
+      "title": "Plain REST for every write",
+      "context": "Writes need validation, permissions and obvious failure modes.",
+      "decision": "Every create, update and delete is a REST route under /api/admin.",
+      "tradeoff": "Anyone working on it learns two conventions: GraphQL to read, REST to write."
+    },
+    "authz": {
+      "title": "Permissions declared on the route",
+      "context": "Four roles with different powers: superadmin, admin, editor and author.",
+      "decision": "Sanctum sessions plus Spatie roles. Each route declares its permission in middleware; controllers never check it themselves.",
+      "tradeoff": "A route that forgets its middleware is open, so the convention has to be held in review and tests."
+    },
+    "revalidate": {
+      "title": "Refresh exactly what changed",
+      "context": "Pre-built pages must not show the old version after I publish.",
+      "decision": "After a successful save, the admin tells Next.js to rebuild that post and the blog list.",
+      "tradeoff": "Changes made outside the admin wait for the hourly refresh."
+    }
+  },
+  "tours": [
+    {
+      "id": "read",
+      "label": "A reader opens a post",
+      "steps": [
+        {
+          "nodes": [
+            "reader",
+            "next"
+          ],
+          "edges": [
+            "e1"
+          ],
+          "decision": "cache",
+          "caption": "A reader opens a post."
+        },
+        {
+          "nodes": [
+            "next"
+          ],
+          "edges": [],
+          "decision": "cloudflare",
+          "caption": "Next.js on Cloudflare answers with a page built ahead of time."
+        },
+        {
+          "nodes": [
+            "next",
+            "gql"
+          ],
+          "edges": [
+            "e2"
+          ],
+          "decision": "gql",
+          "caption": "When a page needs rebuilding, Next.js asks GraphQL for exactly what it needs."
+        },
+        {
+          "nodes": [
+            "gql",
+            "laravel"
+          ],
+          "edges": [
+            "e3"
+          ],
+          "decision": "scope",
+          "caption": "Laravel resolves the query, with visibility scoped in the schema."
+        },
+        {
+          "nodes": [
+            "laravel",
+            "db"
+          ],
+          "edges": [
+            "e4"
+          ],
+          "decision": "sqlite",
+          "caption": "The data comes from a single SQLite file."
+        }
+      ]
+    },
+    {
+      "id": "publish",
+      "label": "I publish a post",
+      "steps": [
+        {
+          "nodes": [
+            "author",
+            "editor"
+          ],
+          "edges": [
+            "e5"
+          ],
+          "decision": "editor",
+          "caption": "I write the post in the block editor."
+        },
+        {
+          "nodes": [
+            "editor",
+            "rest"
+          ],
+          "edges": [
+            "e6"
+          ],
+          "decision": "rest",
+          "caption": "Saving sends one REST request."
+        },
+        {
+          "nodes": [
+            "rest",
+            "laravel",
+            "auth"
+          ],
+          "edges": [
+            "e7",
+            "e8"
+          ],
+          "decision": "authz",
+          "caption": "Laravel checks my session and role before anything is written."
+        },
+        {
+          "nodes": [
+            "laravel",
+            "db"
+          ],
+          "edges": [
+            "e4"
+          ],
+          "decision": "sqlite",
+          "caption": "The post is stored."
+        },
+        {
+          "nodes": [
+            "editor",
+            "next",
+            "reader"
+          ],
+          "edges": [
+            "e9",
+            "e1"
+          ],
+          "decision": "revalidate",
+          "caption": "Next.js rebuilds the post and the list, so readers see it straight away."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+# Site redesign plan
+
+Status: layout mocked, not implemented. Nothing in `app/` has changed yet.
+
+- **Mockup canvas (private to the owner):** https://claude.ai/artifact/URHfHUMESAg7HRdVzPgnNn
+- **Offline copies:** `docs/redesign/mockups/*.dc.html`. These are Claude Design canvas files, not standalone pages. Read them for structure, copy, inline styles and the interaction logic in the `<script type="text/x-dc">` block at the end of each file. `{{ name }}` holes are filled by that script.
+- **Backend plan for admin-managed content (phase 2):** `blog-api/docs/profile-content-plan.md`.
+
+## Goals
+
+- The homepage becomes a short introduction (who I am, what I do, family), followed by one question: "How would you like to get to know me?" It offers two doors: **Professional** (`/work`) and **Personal** (the story and the blog).
+- Each door has its own URL, so the right one can be shared directly.
+- The tone is playful but professional. The professional side must hold up for a hiring manager.
+- The current parallax "our story" homepage moves to its own page instead of being deleted.
+
+## Routes
+
+| Route | Mockup | Notes |
+|---|---|---|
+| `/` | `Main.dc.html` | Intro, chips, portrait with two cat photos, two door tiles that expand on hover. |
+| `/work` | `Work.dc.html` | Professional profile. |
+| `/work/[project]` | `Project.dc.html` | One page per passion project, including "Under the hood". First one: `jakethepotato`. |
+| `/our-story` | `Story.dc.html` | The existing story page, with a new opening: a clickable photo stack. |
+| `/blogs` | `Blog.dc.html` | Listing redesign. |
+| `/blogs/[slug]` | `Post.dc.html` | Reading page redesign. |
+
+## Design tokens
+
+| Token | Value | Use |
+|---|---|---|
+| Background | `#F4F7EE` | Page |
+| Ink | `#1F2A16` | Text, dark panels |
+| Accent | `#5C8A1A` / `#4D7417` (hover, text on light) | Links, eyebrows, active states |
+| Lime | `#C9E39A` | Highlights on dark panels |
+| Blueprint | `#17200F` with a 28px grid of `rgba(201,227,154,.07)` lines | "Under the hood" panel |
+| Potato | `#E6D3A3` | Personal accents |
+| Olenji | `#FDBA74` | Personal accents |
+| Warm tint | `#FCE9D2` | Personal side panels, the story opening |
+| Headings | Playfair Display 600/700, italic for emphasis | |
+| Body | Figtree 400–700 | |
+
+Cards use 20–28px radius, 1px `#DCE3D2` borders, and lift 3px on hover. Touch targets are at least 44px.
+
+## Pages
+
+### `/` Landing
+- Wordmark "Jake *the* Potato."
+- Intro: software engineer based in [CITY]. Designs systems and architecture, builds alongside AI agents, keeps hands on the keyboard for passion projects. Husband to the olenji; designated human of two cats, Jimmy and Hachi.
+- Chips: Software engineer · Systems & architecture · Potato · + Olenji · + Jimmy · + Hachi.
+- Portrait placeholder plus two round cat photos. Use real photos, not stickers.
+- Door tiles: Work (skills: Systems design, Architecture, Agentic engineering, PHP · Laravel, Next.js · React) and Personal (Me, Family, Cats, Blog posts).
+
+### `/work`
+1. **Hero.** Eyebrow "Senior full-stack developer"; h1 "I design systems, *and the architecture* that holds them up."; a summary. Buttons:
+   - Request my CV (`mailto:` with subject "CV request")
+   - LinkedIn
+   - GitHub
+
+   There is **no CV download**: the CV is sent on request only.
+2. **How I work:** three cards: Systems & architecture, Agentic engineering, Hands on keyboard.
+3. **Skills & experience:**
+   - Skill chips filter the timeline, highlighting matching jobs and dimming the rest, with a "Show all" button.
+   - The timeline is an expandable list (`aria-expanded`). The current job is open by default.
+   - Below it is an education line.
+4. **Passion projects:** cards linking to `/work/[project]` with "How it's built, and why →", plus a "More on GitHub" card.
+5. **Contact band** and a link across to the personal side.
+
+### `/work/[project]`
+- Back link, eyebrow, title, one-line summary, buttons (visit, source).
+- Facts row: role, stack, scale, constraint.
+- Screenshot.
+- **Under the hood:**
+  - A blueprint diagram with guided tours ("A reader opens a post", "I publish a post") and an "Explore freely" mode.
+  - Connecting lines animate during a tour; with `prefers-reduced-motion` they are solid instead.
+  - A decision card shows Context / Decision / Trade-off.
+  - Data: `docs/redesign/diagram-jakethepotato.json`, in the same format phase 2 stores.
+- **What I'd do differently:** two numbered cards with real lessons. This section is what keeps the page honest; don't ship it with placeholders.
+- Previous / next project.
+
+Why it lives here and not on `/work`: on the profile page, a detailed diagram of the smallest system competed with years of professional work and read as overselling. On its own project page, its size matches the subject.
+
+### `/blogs`
+- Heading "Stories & notes" and a search box.
+- Shelf tabs All / Life / Engineering filter the cards. **Undecided:** shelves vs one stream.
+- A featured latest post, a grid, "Load more", and a "New here? Start from the beginning" banner that links to the story.
+
+### `/blogs/[slug]`
+- Reading progress bar, back link, category, hero.
+- 720px reading column, pull quotes, figures.
+- Tags, author card, previous/next, "More from [shelf]".
+
+### `/our-story`
+- Warm panel, "This is our story", then a photo stack of four polaroids (us, Jimmy, Hachi, wedding). Click or use arrows to cycle; it shows "1 / 4".
+- The existing parallax chapters follow. **Undecided:** keep the chapters as they are, or turn them into blog posts.
+
+## Content rules
+
+- No phone number and no personal email on the site. Use a domain address (`hello@jakethepotato.dev` is a suggestion; set up forwarding first).
+- CV on request only.
+- Don't showcase past employers' products as projects. Projects are my own work only.
+- Don't name freelance clients.
+- Percentages without absolute figures are acceptable (for example, "up to 50%").
+- Skill tags on jobs must be honest. Only tag a job with what was actually used there.
+
+## Open questions
+
+- Bitzaro: job title and highlights. Is Spring Boot correct?
+- Which jobs used Go, Docker, AWS, MongoDB, CI/CD and microservices (for the skill filter)?
+- A second passion project, or drop the placeholder card.
+- Are blog-fe and blog-api going to be public (for the "Source" button)?
+- Shelves (Life / Engineering) or a single blog stream?
+- What happens to the story chapters?
+- The architecture decisions' trade-offs are drafts written from the code. Rewrite them in my own words, and add the "What I'd do differently" lessons.
+- Domain move to `jakethepotato.dev`, and email forwarding.
+
+## Implementation plan
+
+### Phase 1: layout in code
+Content is hard-coded or kept in typed constants, so phase 2 can swap the source without touching the components.
+
+1. Move the current homepage to `/our-story`, unchanged.
+2. Set up tokens and fonts (Tailwind theme / CSS variables), and build shared components: section heading, chip, card, door tile.
+3. Build `/` (landing).
+4. Build `/work`. Put jobs, skills and projects in `constants/` with the same shape as the phase 2 models (see the backend plan).
+5. Build `/work/[project]` and the `SystemDiagram` component. It takes the diagram JSON as a prop and renders strings as text only (no `dangerouslySetInnerHTML`). Validate the JSON with a zod schema shared with the admin preview.
+6. Redesign `/blogs` and `/blogs/[slug]`.
+7. Add the photo-stack opening to `/our-story`.
+8. Accessibility pass: keyboard support for tabs, filter chips and the timeline; reduced motion; contrast on the blueprint panel; a stacked layout for the diagram on small screens (the mockup only scrolls sideways below 860px).
+
+### Phase 2: content managed from the admin
+Goal: content edits don't need a deploy. The existing blog already works this way: an admin save goes through REST and then `revalidatePath`.
+
+- What becomes editable: jobs, skills, education, projects (including write-ups in the Craft.js editor, and the diagram JSON), and a small settings table for hero and contact text.
+- What stays in code: page layouts, nav, landing tiles.
+- **Diagram editor:** a JSON field with a live preview.
+  - The preview renders the **same** `SystemDiagram` component from the unsaved text, on the client.
+  - Validate with zod in the browser, and again in Laravel on save.
+  - The checks must cover cross-references: edges, steps and nodes must point to ids that exist.
+  - Keep the previous value so a bad edit can be restored.
+  - Possible later: drag nodes in the preview to set `x` / `y`.
+- Revalidate `/work`, `/work/[project]` and `/` after a save, the same way `lib/actions/revalidate-public-blogs.ts` does for posts.
+
+See `blog-api/docs/profile-content-plan.md` for models, routes and validation.
