@@ -26,18 +26,35 @@ Status: layout mocked, not implemented. Nothing in `app/` has changed yet.
 
 ## Design tokens
 
-| Token | Value | Use |
+The mockup palette is the chosen scheme. It lives in `styles/theme.css` (light and dark), and the additions are exposed as Tailwind colours. Prefer the token over a hex value.
+
+| Role | Light value | Token / utility |
 |---|---|---|
-| Background | `#F4F7EE` | Page |
-| Ink | `#1F2A16` | Text, dark panels |
-| Accent | `#5C8A1A` / `#4D7417` (hover, text on light) | Links, eyebrows, active states |
-| Lime | `#C9E39A` | Highlights on dark panels |
-| Blueprint | `#17200F` with a 28px grid of `rgba(201,227,154,.07)` lines | "Under the hood" panel |
-| Potato | `#E6D3A3` | Personal accents |
-| Olenji | `#FDBA74` | Personal accents |
-| Warm tint | `#FCE9D2` | Personal side panels, the story opening |
-| Headings | Playfair Display 600/700, italic for emphasis | |
-| Body | Figtree 400–700 | |
+| Background | `#F4F7EE` | `--background` · `bg-background` |
+| Ink (text) | `#1F2A16` | `--foreground` · `text-foreground` |
+| Accent (fills) | `#5C8A1A` | `--accent` · `bg-accent` |
+| Accent as text / links | `#4D7417` | `--accent-strong` · `text-accent-strong` |
+| Meta text | `#5A6650` | `--muted` · `text-muted` |
+| Secondary body copy | `#4A5541` | `--text-secondary` · `text-text-secondary` |
+| Border | `#DCE3D2` | `--border` · `border-border` |
+| Stronger border (outlined buttons, chips) | `#C9D2BC` | `--border-strong` · `border-border-strong` |
+| Cards | `#FFFFFF` | `--surface` · `bg-surface` |
+| Tinted fill | `#EEF3E6` / `#E7F0D8` | `--surface-secondary` / `--surface-tertiary` |
+| Dark band (contact panel) | `#1F2A16`, text `#F4F7EE` / `#D3DBC8` | `--inverse`, `--inverse-foreground`, `--inverse-muted` |
+| Lime highlight on dark panels | `#C9E39A`, text `#17200F` | `--highlight`, `--highlight-foreground` |
+| Blueprint panel | `#17200F`, text `#E9F0DE`, lines `#4B5C3E`, muted `#A9B69A` | `--blueprint`, `--blueprint-foreground`, `--blueprint-border`, `--blueprint-muted` |
+| Warm tint (personal side) | `#FCE9D2`, text `#2A1D10` | `--warm`, `--warm-foreground` |
+| Rust eyebrows (personal side) | `#9A4613` | `--rust` · `text-rust` |
+| Potato | `#E6D3A3` | `--potato` · `text-potato` |
+| Olenji | `#FDBA74` | `--olenji` · `text-olenji` |
+| Headings | Playfair Display 600/700, italic for emphasis | `font-serif` |
+| Body | Figtree 400–700 | `font-sans` |
+
+The blueprint grid lines are `rgba(201,227,154,.07)` (lime at 7%) on a 28px grid.
+
+Dark mode:
+- The existing dark values for HeroUI's own tokens are unchanged.
+- The additions have first-pass dark values; for example, `--accent-strong` becomes light lime and `--rust` becomes olenji, so both stay readable. Review them once a page is built in dark mode.
 
 Cards use 20–28px radius, 1px `#DCE3D2` borders, and lift 3px on hover. Touch targets are at least 44px.
 
