@@ -1,17 +1,15 @@
 "use client";
 
-import { Button } from "@heroui/react";
+import { cn } from "@heroui/styles";
 import { useEffect, useRef, useState } from "react";
-import { MdKeyboardArrowUp } from "react-icons/md";
+import { LuArrowUp } from "react-icons/lu";
 
+/** Round button, styled like the header's theme switch, shown after a screen of scrolling. */
 export default function ScrollTopButton() {
-  const [mounted, setMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const isVisibleRef = useRef(false);
 
   useEffect(() => {
-    setMounted(true);
-
     const handleScroll = () => {
       const nextVisible = window.scrollY > window.innerHeight;
 
@@ -22,23 +20,33 @@ export default function ScrollTopButton() {
     };
 
     handleScroll();
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  if (!mounted) return null;
+  const scrollToTop = () => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  };
 
   return (
-    <Button
-      isIconOnly
+    <button
+      type="button"
       aria-label="Scroll to top"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed bottom-10 right-10 z-50 transition-all duration-300 rounded-full ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-      }`}
+      onClick={scrollToTop}
+      // Out of the tab order and hidden from screen readers while invisible.
+      tabIndex={isVisible ? 0 : -1}
+      aria-hidden={!isVisible}
+      className={cn(
+        "fixed bottom-6 right-6 z-50 flex size-12 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-surface text-foreground sm:bottom-10 sm:right-10",
+        "shadow-[0_12px_28px_-14px_rgba(22,26,19,.45)] hover:bg-surface-secondary",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+        "motion-safe:transition-[opacity,transform,background-color] motion-safe:duration-300",
+        isVisible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0",
+      )}
     >
-      <MdKeyboardArrowUp />
-    </Button>
+      <LuArrowUp aria-hidden="true" className="size-5" />
+    </button>
   );
 }
