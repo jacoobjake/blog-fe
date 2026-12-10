@@ -132,6 +132,21 @@ export function createBlogApi(fetcher: ApiFetcher) {
     }
   `;
 
+  const publicBlogTimelineQuery = `
+    query PublicBlogTimeline($first: Int!, $page: Int!, $orderBy: [QueryBlogsPublicOrderByOrderByClause!]) {
+      blogsPublic(first: $first, page: $page, orderBy: $orderBy) {
+        data {
+          slug
+          title
+          created_at
+        }
+        paginatorInfo {
+          hasMorePages
+        }
+      }
+    }
+  `;
+
   const publicBlogSlugListQuery = `
     query PublicBlogSlugs($first: Int!, $page: Int!, $tags: [String!], $title: String, $author: String) {
       blogsPublic(first: $first, page: $page, hasTags: $tags, title: $title, author: $author) {
@@ -298,6 +313,30 @@ export function createBlogApi(fetcher: ApiFetcher) {
         blogsPublic: GraphqlResponseWithPaginatorInfo<Blog>;
       }>(publicBlogSlugListQuery, variables);
       return response.blogsPublic;
+    },
+    /** Every published post's slug, title and date, oldest first, for previous/next links. */
+    listPublicBlogTimeline: async () => {
+      const posts: Pick<Blog, "slug" | "title" | "created_at">[] = [];
+      let page = 1;
+      let hasMorePages = true;
+
+      while (hasMorePages) {
+        const response = await gql.request<{
+          blogsPublic: {
+            data: Pick<Blog, "slug" | "title" | "created_at">[];
+            paginatorInfo: { hasMorePages: boolean };
+          };
+        }>(publicBlogTimelineQuery, {
+          first: 1000,
+          page,
+          orderBy: orderByToGraphql([{ column: "created_at", order: "ASC" }]),
+        });
+        posts.push(...response.blogsPublic.data);
+        hasMorePages = response.blogsPublic.paginatorInfo.hasMorePages;
+        page++;
+      }
+
+      return posts;
     },
     getBlog: async (slug: string) => {
       const response = await gql.request<{ blog: Blog }>(blogDetailsQuery, {

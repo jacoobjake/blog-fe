@@ -1,124 +1,99 @@
 "use client";
 
-import BlogFilters from "@/components/blogs/blog-filters";
-import PublicTagBrowse from "@/components/blogs/public-tag-browse";
+import { BlogCard, FeaturedBlogCard } from "@/components/blogs/public/blog-card";
+import { BLOG_PAGE_SIZE, type BlogIndexCopy } from "@/constants/blog";
+import { blogQueryKeys } from "@/hooks/blogs";
 import { blogApi } from "@/lib/apis";
-import {
-  parseTagsInput,
-  toLikePattern,
-  type BlogListFilters,
-} from "@/lib/utils/blog-filters";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import BlogListCard from "./blog-list-card";
+import { parseTagsInput, toLikePattern } from "@/lib/utils/blog-filters";
+import { useInfiniteQuery } from "@tanstack/react-query";
+import { useSearchParams } from "next/navigation";
+import { useMemo } from "react";
 import { PublicBlogCardSkeleton } from "./public-blog-list-skeleton";
-import { PaginationState } from "@tanstack/react-table";
-import { Separator } from "@heroui/react";
-import StandardPagination from "@/components/ui/nav/standard-pagination";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-export default function PublicBlogList() {
-  const router = useRouter();
-  const pathname = usePathname();
+const GRID_CLASS = "grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6";
+
+/**
+ * One stream of published posts, newest first. With no search or tag active,
+ * the newest post is featured above the grid.
+ */
+export default function PublicBlogList({ copy }: { copy: BlogIndexCopy }) {
   const searchParams = useSearchParams();
-  const [paginationState, setPaginationState] = useState<PaginationState>({
-    pageIndex: 0,
-    pageSize: 12,
-  });
+  const title = searchParams.get("title") ?? "";
+  const tag = searchParams.get("tag") ?? "";
+  const isFiltered = Boolean(title || tag);
 
-  const filters = useMemo<BlogListFilters>(() => {
-    const title = searchParams.get("title");
-    const author = searchParams.get("author");
-    const tag = searchParams.get("tag");
-
-    return {
-      title: title ? toLikePattern(title) : undefined,
-      author: author ? toLikePattern(author) : undefined,
-      tags: tag ? parseTagsInput(tag) : undefined,
-    };
-  }, [searchParams]);
-
-  const queryVariables = useMemo(
-    () => ({
-      pagination: paginationState,
-      filters,
-    }),
-    [filters, paginationState],
+  const filters = useMemo(
+    () => ({ title: toLikePattern(title), tags: parseTagsInput(tag) }),
+    [title, tag],
   );
 
-  const { data, isPending } = useQuery({
-    queryKey: ["public-blogs", queryVariables],
-    queryFn: async () => {
-      const data = await blogApi.listPublicBlogs({
-        first: paginationState.pageSize,
-        page: paginationState.pageIndex + 1,
-        title: filters.title,
-        author: filters.author,
-        tags: filters.tags,
-        orderBy: [{ column: "created_at", order: "DESC" }],
-      });
-      return data;
-    },
-    placeholderData: keepPreviousData,
-  });
+  const { data, isPending, isError, fetchNextPage, hasNextPage, isFetchingNextPage } =
+    useInfiniteQuery({
+      queryKey: [...blogQueryKeys.publicAll, "stream", filters],
+      initialPageParam: 1,
+      queryFn: ({ pageParam }) =>
+        blogApi.listPublicBlogs({
+          first: BLOG_PAGE_SIZE,
+          page: pageParam,
+          title: filters.title,
+          tags: filters.tags,
+          orderBy: [{ column: "created_at", order: "DESC" }],
+        }),
+      getNextPageParam: (last) =>
+        last.paginatorInfo.hasMorePages ? last.paginatorInfo.currentPage + 1 : undefined,
+    });
 
-  const totalPages = data?.paginatorInfo.lastPage ?? 1;
-  const showCardSkeleton = isPending && !data;
+  if (isPending) {
+    return (
+      <div className={GRID_CLASS} aria-busy="true" aria-label="Loading posts">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <PublicBlogCardSkeleton key={index} />
+        ))}
+      </div>
+    );
+  }
 
-  const setPageIndex = useCallback((pageIndex: number) => {
-    setPaginationState((prev) => ({ ...prev, pageIndex }));
-  }, []);
+  if (isError) {
+    return (
+      <p role="alert" className="m-0 text-text-secondary">
+        Posts couldn&apos;t be loaded. Please try again later.
+      </p>
+    );
+  }
 
-  const handleFiltersChange = (nextFilters: BlogListFilters) => {
-    const params = new URLSearchParams(searchParams.toString());
+  const posts = data.pages.flatMap((page) => page.data);
 
-    const title = nextFilters.title?.replace(/^%|%$/g, "");
-    const author = nextFilters.author?.replace(/^%|%$/g, "");
-    const tag = nextFilters.tags?.[0];
+  if (posts.length === 0) {
+    return (
+      <p className="m-0 text-lg text-text-secondary">
+        {isFiltered ? copy.noMatchLabel : copy.emptyLabel}
+      </p>
+    );
+  }
 
-    if (title) params.set("title", title);
-    else params.delete("title");
-
-    if (author) params.set("author", author);
-    else params.delete("author");
-
-    if (tag) params.set("tag", tag);
-    else params.delete("tag");
-
-    const query = params.toString();
-    router.push(query ? `${pathname}?${query}` : pathname);
-    setPaginationState((prev) => ({ ...prev, pageIndex: 0 }));
-  };
-
-  useEffect(() => {
-    setPaginationState((prev) => ({ ...prev, pageIndex: 0 }));
-  }, [filters]);
+  const featured = isFiltered ? undefined : posts[0];
+  const rest = featured ? posts.slice(1) : posts;
 
   return (
-    <div>
-      <PublicTagBrowse />
-      <BlogFilters
-        filters={filters}
-        onChange={handleFiltersChange}
-        variant="naked"
-      />
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {showCardSkeleton
-          ? Array.from({ length: paginationState.pageSize }).map((_, index) => (
-              <PublicBlogCardSkeleton key={index} />
-            ))
-          : data?.data?.map((blog) => (
-              <BlogListCard key={blog.slug} blog={blog} />
-            ))}
-      </div>
-      <Separator className="my-8" />
-      <div className="flex w-full justify-center">
-        <StandardPagination
-          page={paginationState.pageIndex + 1}
-          totalPages={totalPages}
-          setPage={(page) => setPageIndex(page - 1)}
-        />
-      </div>
+    <div className="flex flex-col gap-12">
+      {featured && <FeaturedBlogCard blog={featured} />}
+      {rest.length > 0 && (
+        <div className={GRID_CLASS}>
+          {rest.map((blog) => (
+            <BlogCard key={blog.slug} blog={blog} />
+          ))}
+        </div>
+      )}
+      {hasNextPage && (
+        <button
+          type="button"
+          onClick={() => fetchNextPage()}
+          disabled={isFetchingNextPage}
+          className="h-14 w-full rounded-full border border-border-strong bg-surface text-base font-semibold text-foreground transition-colors hover:bg-surface-secondary disabled:opacity-60"
+        >
+          {isFetchingNextPage ? "Loading…" : copy.loadMoreLabel}
+        </button>
+      )}
     </div>
   );
 }
