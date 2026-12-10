@@ -221,6 +221,24 @@
     }
   }
 
+  --animate-wave: wave 0.9s ease;
+
+  @keyframes wave {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    25% {
+      transform: rotate(14deg);
+    }
+    50% {
+      transform: rotate(-8deg);
+    }
+    75% {
+      transform: rotate(10deg);
+    }
+  }
+
   --animate-line-reveal: lineReveal 0.8s ease-out forwards;
 
   @keyframes lineReveal {

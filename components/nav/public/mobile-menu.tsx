@@ -29,7 +29,7 @@ export default function MobileMenu() {
         variant="ghost"
         isIconOnly
         aria-label="Open navigation menu"
-        className="text-accent rounded-md"
+        className="size-11 rounded-full border border-border-strong bg-surface text-foreground"
         onPress={open}
       >
         <RxHamburgerMenu />
@@ -71,7 +71,7 @@ export default function MobileMenu() {
               <CloseButton
                 aria-label="Close navigation menu"
                 onClick={close}
-                className="bg-transparent transition-transform hover:scale-130 text-accent"
+                className="bg-transparent transition-transform hover:scale-130 text-foreground"
               />
             </Modal.Header>
             <Separator />
@@ -82,7 +82,7 @@ export default function MobileMenu() {
                     className={cn(
                       "decoration-0 text-2xl transition-all hover:scale-105 gap-2",
                       {
-                        "text-accent": isActivePath(route.pattern),
+                        "font-semibold text-accent-strong": isActivePath(route.pattern),
                         "text-foreground": !isActivePath(route.pattern),
                       },
                     )}
@@ -91,7 +91,7 @@ export default function MobileMenu() {
                     {route.label}
                     <Link.Icon
                       className={cn("size-10", {
-                        "text-accent/70": isActivePath(route.pattern),
+                        "text-accent-strong/70": isActivePath(route.pattern),
                         "text-foreground/70": !isActivePath(route.pattern),
                       })}
                     >

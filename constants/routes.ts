@@ -5,21 +5,37 @@ export type RouteConfig = {
   pattern: string; // Can be a simple string or regex pattern string
 };
 
+/** Public header links; the wordmark links home, so Home is not listed. */
 export const NAV_ROUTES: RouteConfig[] = [
   {
-    href: "/",
-    label: "Home",
-    icon: "IoHome",
-    pattern: "^/$", // Exact match for home page only
+    href: "/work",
+    label: "Work",
+    icon: "LuBriefcase",
+    // Matches /work and /work/[project]
+    pattern: "^/work(/.*)?$",
+  },
+  {
+    href: "/our-story",
+    label: "Our story",
+    icon: "LuHeart",
+    pattern: "^/our-story$",
   },
   {
     href: "/blogs",
-    label: "Blogs",
+    label: "Blog",
     icon: "LuBook",
     // Matches /blogs and /blogs/[slug]
     pattern: "^/blogs(/.*)?$",
   },
 ];
+
+/** Public root; kept out of NAV_ROUTES and used as the first breadcrumb. */
+export const PUBLIC_HOME_ROUTE: RouteConfig = {
+  href: "/",
+  label: "Home",
+  icon: "IoHome",
+  pattern: "^/$",
+};
 
 export const ADMIN_NAV_ROUTES: RouteConfig[] = [
   {
