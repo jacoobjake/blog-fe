@@ -1,5 +1,6 @@
 "use client";
 
+import { PotatoToggle } from "@/components/ui/potato-buddy";
 import { ThemeSwitch } from "@/components/ui/theme";
 import { NAV_ROUTES } from "@/constants/routes";
 import { matchesRoutePattern } from "@/lib/utils/route";
@@ -27,7 +28,10 @@ export default function PublicHeader() {
       >
         <Wordmark />
         {isLanding ? (
-          <ThemeSwitch className={ROUND_THEME_SWITCH_CLASS} />
+          <div className="flex items-center gap-3">
+            <PotatoToggle className={ROUND_THEME_SWITCH_CLASS} />
+            <ThemeSwitch className={ROUND_THEME_SWITCH_CLASS} />
+          </div>
         ) : (
           <>
             <nav
@@ -56,7 +60,10 @@ export default function PublicHeader() {
                   );
                 })}
               </ul>
-              <ThemeSwitch className={ROUND_THEME_SWITCH_CLASS} />
+              <div className="flex items-center gap-3">
+                <PotatoToggle className={ROUND_THEME_SWITCH_CLASS} />
+                <ThemeSwitch className={ROUND_THEME_SWITCH_CLASS} />
+              </div>
             </nav>
             <MobileMenu />
           </>

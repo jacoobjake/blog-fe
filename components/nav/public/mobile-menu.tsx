@@ -1,5 +1,6 @@
 "use client";
 
+import { PotatoToggle } from "@/components/ui/potato-buddy";
 import { ThemeSwitch } from "@/components/ui/theme";
 import { getIcon } from "@/lib/resolvers/icon-resolver";
 import { NAV_ROUTES } from "@/constants/routes";
@@ -67,6 +68,7 @@ export default function MobileMenu() {
             className="fixed rounded-r-none inset-y-0 right-0 w-5/8 bg-surface space-y-4 shadow-sm shadow-accent-foreground"
           >
             <Modal.Header className="flex flex-row justify-end w-full items-center gap-2">
+              <PotatoToggle className="size-10 rounded-full text-foreground hover:bg-surface-secondary" />
               <ThemeSwitch />
               <CloseButton
                 aria-label="Close navigation menu"
