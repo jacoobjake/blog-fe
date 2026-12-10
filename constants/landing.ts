@@ -4,18 +4,13 @@
  * settings without touching the components.
  */
 
+import type { Photo } from "@/lib/types";
+
 export type ChipTone = "default" | "potato" | "olenji" | "ink" | "outline";
 
 export type LandingChip = {
   label: string;
   tone: ChipTone;
-};
-
-export type LandingPhoto = {
-  /** Image URL; when absent the component renders a labelled placeholder. */
-  src?: string;
-  alt: string;
-  placeholderLabel: string;
 };
 
 export type LandingIntro = {
@@ -27,8 +22,8 @@ export type LandingIntro = {
   };
   bio: string;
   chips: LandingChip[];
-  portrait: LandingPhoto;
-  pets: LandingPhoto[];
+  portrait: Photo;
+  pets: Photo[];
 };
 
 export type DoorTone = "professional" | "personal";

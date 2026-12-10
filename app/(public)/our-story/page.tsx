@@ -1,7 +1,8 @@
+import { StoryOpening } from "@/components/story";
 import { ParallaxBanner } from "@/components/ui/banners";
+import { STORY_OPENING, STORY_START_ID } from "@/constants/story";
 import { SectionContent, Separator } from "@/components/ui/contents";
 import { ScrollTopButton, Link } from "@/components/ui/nav";
-import IntroBanner from "@/public/images/intro_banner.avif";
 import Chapter1Banner from "@/public/images/chapter_1_banner.avif";
 import Chapter2Banner from "@/public/images/chapter_2_banner.avif";
 import Chapter3Banner from "@/public/images/chapter_3_banner.avif";
@@ -22,27 +23,17 @@ export default function OurStory() {
     <div className="flex items-center justify-center">
       <main className="flex w-full flex-col items-center">
         <ScrollTopButton />
-        {/* Intro Section */}
-        <ParallaxBanner
-          isHero
-          title="This is our story"
-          subtitle="Where potato meets olenji..."
-          src={IntroBanner}
-          content={
-            <p className="animate-scroll-prompt py-2 text-2xl font-bold">
-              Scroll to begin
-            </p>
-          }
-          bgPos="center 55%"
-        />
-        <SectionContent
-          lines={[
-            <Line key="intro-1">A {ColoredText.potato} 🥔</Line>,
-            <Line key="intro-2">An {ColoredText.olenji} 🍊</Line>,
-            "Somehow that was enough",
-            "For the beginning of everything",
-          ]}
-        />
+        <StoryOpening content={STORY_OPENING} />
+        <div id={STORY_START_ID} className="w-full scroll-mt-20">
+          <SectionContent
+            lines={[
+              <Line key="intro-1">A {ColoredText.potato} 🥔</Line>,
+              <Line key="intro-2">An {ColoredText.olenji} 🍊</Line>,
+              "Somehow that was enough",
+              "For the beginning of everything",
+            ]}
+          />
+        </div>
 
         {/* Chapter 1 */}
         <ParallaxBanner

@@ -1,4 +1,4 @@
-import type { LandingPhoto } from "@/constants/landing";
+import type { Photo } from "@/lib/types";
 import { cn } from "@heroui/styles";
 import Image from "next/image";
 
@@ -9,7 +9,7 @@ export default function PhotoSlot({
   className,
   placeholderClassName,
 }: {
-  photo: LandingPhoto;
+  photo: Photo;
   sizes: string;
   className?: string;
   placeholderClassName?: string;

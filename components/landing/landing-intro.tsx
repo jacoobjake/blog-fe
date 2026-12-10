@@ -1,6 +1,5 @@
-import { Chip } from "@/components/ui/contents";
+import { Chip, PhotoSlot } from "@/components/ui/contents";
 import type { LandingIntro as LandingIntroContent } from "@/constants/landing";
-import PhotoSlot from "./photo-slot";
 
 export default function LandingIntro({
   content,

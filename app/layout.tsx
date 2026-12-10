@@ -38,7 +38,8 @@ export default async function RootLayout({
       suppressHydrationWarning
       lang="en"
       data-theme={theme}
-      className={`${figtree.variable} ${playfair.variable} relative ${theme}`}
+      data-scroll-behavior="smooth"
+      className={`${figtree.variable} ${playfair.variable} relative motion-safe:scroll-smooth ${theme}`}
       style={{ colorScheme: theme }}
     >
       <head>
