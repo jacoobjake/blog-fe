@@ -34,10 +34,8 @@ The mockup palette is the chosen scheme. It lives in `styles/theme.css` (light a
 | Ink (text) | `#1F2A16` | `--foreground` · `text-foreground` |
 | Accent (fills) | `#5C8A1A` | `--accent` · `bg-accent` |
 | Accent as text / links | `#4D7417` | `--accent-strong` · `text-accent-strong` |
-| Meta text | `#5A6650` | `--muted` · `text-muted` |
-| Secondary body copy | `#4A5541` | `--text-secondary` · `text-text-secondary` |
+| Secondary text (meta and secondary body copy) | `#5A6650` | `--muted` · `text-muted` |
 | Border | `#DCE3D2` | `--border` · `border-border` |
-| Stronger border (outlined buttons, chips) | `#C9D2BC` | `--border-strong` · `border-border-strong` |
 | Cards | `#FFFFFF` | `--surface` · `bg-surface` |
 | Tinted fill | `#EEF3E6` / `#E7F0D8` | `--surface-secondary` / `--surface-tertiary` |
 | Dark band (contact panel) | `#1F2A16`, text `#F4F7EE` / `#D3DBC8` | `--inverse`, `--inverse-foreground`, `--inverse-muted` |
@@ -49,6 +47,10 @@ The mockup palette is the chosen scheme. It lives in `styles/theme.css` (light a
 | Olenji | `#FDBA74` | `--olenji` · `text-olenji` |
 | Headings | Playfair Display 600/700, italic for emphasis | `font-serif` |
 | Body | Figtree 400–700 | `font-sans` |
+
+The mockups use a few extra shades that don't get their own tokens:
+- Secondary body copy (`#4A5541`) and other secondary text use `--muted`, so every element follows the theme's one secondary colour.
+- Outlined buttons and chips (`#C9D2BC` / `#D5DCCB` borders) use `--border` or HeroUI's outline variants.
 
 The blueprint grid lines are `rgba(201,227,154,.07)` (lime at 7%) on a 28px grid.
 
