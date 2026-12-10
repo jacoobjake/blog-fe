@@ -1,0 +1,228 @@
+/**
+ * /work page content. Phase 1 keeps it in code, in flat, serialisable shapes so
+ * phase 2 can load the same data from the admin. Text in [BRACKETS] is still
+ * waiting on real content (see "Open questions" in docs/redesign/README.md).
+ */
+
+import type { Photo } from "@/lib/types";
+
+export type WorkLink = { label: string; href: string; logo?: "linkedin" | "github" };
+
+export type WorkPrinciple = {
+  icon: "systems" | "agents" | "code";
+  title: string;
+  body: string;
+};
+
+export type WorkJob = {
+  id: string;
+  years: string;
+  role: string;
+  company: string;
+  summary: string;
+  detail: string;
+  /** Skills used in this job; only tag what was actually used there. */
+  skills: string[];
+  /** The current job starts expanded. */
+  current?: boolean;
+};
+
+export type WorkProject = {
+  id: string;
+  title: string;
+  summary: string;
+  stack: string[];
+  /** Skills for the skill filter; may differ from the stack chips shown. */
+  skills: string[];
+  screenshot: Photo;
+  /** Project page; the card is not a link until the page exists. */
+  href?: string;
+};
+
+export type WorkContent = {
+  hero: {
+    eyebrow: string;
+    headline: { lead: string; emphasis: string; trail: string };
+    summary: string;
+    portrait: Photo;
+  };
+  principlesTitle: string;
+  principles: WorkPrinciple[];
+  experience: {
+    title: string;
+    filterHint: string;
+    showAllLabel: string;
+    skills: string[];
+    jobs: WorkJob[];
+    education: string;
+  };
+  projects: {
+    title: string;
+    ctaLabel: string;
+    items: WorkProject[];
+    github: { title: string; body: string; linkLabel: string };
+  };
+  contact: {
+    title: string;
+    body: string;
+  };
+  personalCard: { eyebrow: string; title: string; href: string };
+};
+
+/** Domain address from the redesign plan; set up forwarding before going live. */
+export const CONTACT_EMAIL = "hello@jakethepotato.dev";
+
+export const CONTACT_LINKS = {
+  cv: {
+    label: "Request my CV",
+    href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("CV request")}`,
+  },
+  linkedin: { label: "LinkedIn", href: "https://linkedin.com/in/jake-yin", logo: "linkedin" },
+  github: { label: "GitHub", href: "https://github.com/jacoobjake", logo: "github" },
+} satisfies Record<string, WorkLink>;
+
+export const WORK: WorkContent = {
+  hero: {
+    eyebrow: "Senior full-stack developer",
+    headline: {
+      lead: "I design systems, ",
+      emphasis: "and the architecture",
+      trail: " that holds them up.",
+    },
+    summary:
+      "Six-plus years building web products, from enterprise hospital systems to investment platforms and Web3 tooling. Mostly PHP/Laravel and React, with Node, Go and cloud infrastructure alongside. These days I lead with design and architecture, build alongside AI agents, and keep my hands on the keyboard for passion projects.",
+    portrait: { alt: "Portrait of Jake", placeholderLabel: "[PORTRAIT]" },
+  },
+  principlesTitle: "How I work",
+  principles: [
+    {
+      icon: "systems",
+      title: "Systems & architecture",
+      body: "Data models, service boundaries and API contracts: getting the structure right early, so the system stays easy to change later.",
+    },
+    {
+      icon: "agents",
+      title: "Agentic engineering",
+      body: "On larger projects I design, specify and review, and AI agents do much of the implementation. The judgement stays with me, backed by the team standards and Git workflow I set.",
+    },
+    {
+      icon: "code",
+      title: "Hands on keyboard",
+      body: "Passion projects I still write by hand, to stay sharp. This site is one of them.",
+    },
+  ],
+  experience: {
+    title: "Skills & experience",
+    filterHint: "Pick a skill to see where I've used it.",
+    showAllLabel: "Show all",
+    skills: [
+      "Laravel",
+      "Next.js · React",
+      "TypeScript",
+      "GraphQL",
+      "REST APIs",
+      "Vue",
+      "Go",
+      "MongoDB",
+      "Docker",
+      "CI/CD",
+      "AWS · Huawei Cloud",
+      "Microservices",
+      "Payment gateways",
+      "Web3",
+      "Spring Boot",
+    ],
+    jobs: [
+      {
+        id: "bitzaro",
+        years: "May 2026 — now",
+        role: "[ROLE]",
+        company: "Bitzaro",
+        summary: "[One line on what you own]",
+        detail: "[One or two lines on scope and impact.]",
+        skills: ["Spring Boot"],
+        current: true,
+      },
+      {
+        id: "masverse",
+        years: "May 2024 — May 2026",
+        role: "Senior Full-Stack Developer",
+        company: "Masverse Technologies",
+        summary:
+          "Sole developer of a smart contract deployment platform, delivered end to end in two months.",
+        detail:
+          "Also cut operating costs by up to 50% on another product through infrastructure and workflow changes, delivered multi-page designer support in seven working days, led an e-KYC service integrating facial recognition and identity verification, and set the team's coding standards and Git branching strategy.",
+        skills: ["Web3"],
+      },
+      {
+        id: "volservers",
+        years: "May 2022 — May 2024",
+        role: "Full-Stack Developer",
+        company: "Volservers",
+        summary: "Led development of an interest-scheme investment system, backend and frontend.",
+        detail:
+          "Built the backend APIs and front-end interfaces with Laravel and Vue.js, working with cross-functional teams on the business logic and user experience.",
+        skills: ["Laravel", "Vue", "REST APIs"],
+      },
+      {
+        id: "strateq",
+        years: "Feb 2020 — May 2022",
+        role: "Software Engineer",
+        company: "Strateq MSC",
+        summary:
+          "Promoted from trainee within six months; built modules for an enterprise hospital system.",
+        detail:
+          "Worked on CPOE, bed management, eMAR, appointments, stock and billing, and was a main developer on the team that achieved US C-CDA certification in six months.",
+        skills: [],
+      },
+      {
+        id: "freelance",
+        years: "Ongoing",
+        role: "Freelance Full-Stack Developer",
+        company: "Self-employed",
+        summary: "Custom e-commerce and appointment platforms, supported over four years.",
+        detail:
+          "Product-to-schedule workflows, long-term maintenance for clients, and payment integrations with Stripe, Curlec and eGHL.",
+        skills: ["Payment gateways"],
+      },
+    ],
+    education: "B.Sc. Computer Science (Software Engineering) · Universiti Malaysia Sabah · 2020",
+  },
+  projects: {
+    title: "Passion projects",
+    ctaLabel: "How it's built, and why",
+    items: [
+      {
+        id: "jakethepotato",
+        title: "jakethepotato.dev",
+        summary:
+          "This site. Laravel API with GraphQL for reads and REST for writes, role-based admin, and a Next.js front end on Cloudflare.",
+        stack: ["Laravel", "GraphQL", "Next.js"],
+        skills: ["Laravel", "GraphQL", "Next.js · React", "TypeScript", "REST APIs"],
+        screenshot: { alt: "Screenshot of jakethepotato.dev", placeholderLabel: "[SCREENSHOT]" },
+      },
+      {
+        id: "passion-project",
+        title: "[PASSION PROJECT]",
+        summary: "[What it is, why you built it, and one decision you'd make the same way again.]",
+        stack: [],
+        skills: [],
+        screenshot: { alt: "Project screenshot", placeholderLabel: "[SCREENSHOT]" },
+      },
+    ],
+    github: {
+      title: "More on GitHub",
+      body: "Experiments, side projects and the code behind this site.",
+      linkLabel: "github.com/jacoobjake",
+    },
+  },
+  contact: {
+    title: "Let's build something.",
+    body: "Open to [ROLES / FREELANCE / CONVERSATIONS]. My CV is available on request; just ask.",
+  },
+  personalCard: {
+    eyebrow: "The personal me",
+    title: "Meet the potato, the olenji, Jimmy and Hachi",
+    href: "/our-story",
+  },
+};
