@@ -1,6 +1,7 @@
 import { ColorPickerField } from "@/components/forms/fields/color-picker";
 import { useNode } from "@craftjs/core";
-import { Input, Label, parseColor, Surface, TextField } from "@heroui/react";
+import { Button, Input, Label, parseColor, Surface, TextField } from "@heroui/react";
+import { chosenColor } from "../theme-color";
 import type { TextElementProps } from "./types";
 
 export const TextElementSettings = () => {
@@ -29,13 +30,25 @@ export const TextElementSettings = () => {
       <TextField>
         <Label>Color</Label>
         <ColorPickerField
-          color={parseColor(color)}
+          color={parseColor(chosenColor(color) ?? "#000000")}
           setColor={(c) =>
             setProp(
               (props: TextElementProps) => (props.color = c.toString("css")),
             )
           }
         />
+        <Button
+          size="sm"
+          variant="secondary"
+          isDisabled={!chosenColor(color)}
+          onPress={() =>
+            setProp((props: TextElementProps) => {
+              props.color = undefined;
+            })
+          }
+        >
+          {chosenColor(color) ? "Use theme colour" : "Following theme colour"}
+        </Button>
       </TextField>
     </Surface>
   );

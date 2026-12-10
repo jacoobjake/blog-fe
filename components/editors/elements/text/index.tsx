@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import ContentEditable from "react-contenteditable";
 import DOMPurify from "dompurify";
 import { TextElementSettings } from "./settings";
+import { chosenColor } from "../theme-color";
 import type { TextElementProps } from "./types";
 
 export type { TextElementProps } from "./types";
@@ -10,7 +11,7 @@ export type { TextElementProps } from "./types";
 export const TextElement = ({
   text,
   fontSize = 12,
-  color = "#000000", // Black in hex format
+  color,
 }: TextElementProps) => {
   const {
     actions: { setProp },
@@ -58,7 +59,7 @@ export const TextElement = ({
           })
         }
         tagName="p"
-        style={{ fontSize: `${fontSize}px`, color }}
+        style={{ fontSize: `${fontSize}px`, color: chosenColor(color) }}
       />
     </div>
   );
@@ -69,7 +70,7 @@ TextElement.craft = {
   props: {
     text: "Text Element",
     fontSize: 12,
-    color: "#000000", // Black in hex format
+    // No colour: the text follows the theme until one is picked.
   },
   related: {
     settings: TextElementSettings,
