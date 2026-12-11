@@ -1,12 +1,12 @@
 import { PhotoSlot } from "@/components/ui/contents";
 import { SkillFilterProvider } from "@/components/work/skill-filter";
 import WorkExperience from "@/components/work/work-experience";
+import { LinkLabel, PILL_CLASS, PILL_VARIANT } from "@/components/work/pill-link";
 import WorkProjects from "@/components/work/work-projects";
-import { CONTACT_LINKS, WORK, type WorkLink, type WorkPrinciple } from "@/constants/work";
+import { CONTACT_LINKS, WORK, type WorkPrinciple } from "@/constants/work";
 import { cn } from "@heroui/styles";
 import Link from "next/link";
 import type { IconType } from "react-icons";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { LuCodeXml, LuNetwork, LuSparkles } from "react-icons/lu";
 
 const SECTION_CLASS = "mx-auto w-full max-w-[1200px] px-4 sm:px-8";
@@ -15,30 +15,6 @@ const PRINCIPLE_ICONS: Record<WorkPrinciple["icon"], IconType> = {
   agents: LuSparkles,
   code: LuCodeXml,
 };
-const LOGOS: Record<NonNullable<WorkLink["logo"]>, IconType> = {
-  linkedin: FaLinkedin,
-  github: FaGithub,
-};
-
-/** Link text with the brand logo in front, when the link has one. */
-function LinkLabel({ link }: { link: WorkLink }) {
-  const Logo = link.logo ? LOGOS[link.logo] : undefined;
-  return (
-    <>
-      {Logo && <Logo aria-hidden="true" className="size-5 shrink-0" />}
-      {link.label}
-    </>
-  );
-}
-
-const PILL_CLASS = cn(
-  "inline-flex min-h-11 items-center gap-2 rounded-full px-5.5 py-3.5 text-base font-semibold no-underline",
-  "border motion-safe:transition-[background-color,border-color,color,box-shadow] motion-safe:duration-200",
-  // Colours invert on hover (per variant below) and the button glows in the accent colour.
-  "hover:shadow-[0_0_22px_-2px_var(--accent)]",
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
-);
-
 export default function WorkPage() {
   const { hero, principles, experience, projects, contact, personalCard } = WORK;
 
@@ -59,14 +35,14 @@ export default function WorkPage() {
               {hero.summary}
             </p>
             <div className="mt-1.5 flex flex-wrap gap-3">
-              <a href={CONTACT_LINKS.cv.href} className={cn(PILL_CLASS, "border-foreground bg-foreground text-background hover:bg-background hover:text-foreground")}>
+              <a href={CONTACT_LINKS.cv.href} className={cn(PILL_CLASS, PILL_VARIANT.solid)}>
                 {CONTACT_LINKS.cv.label}
               </a>
               {[CONTACT_LINKS.linkedin, CONTACT_LINKS.github].map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className={cn(PILL_CLASS, "border-border-strong bg-surface text-foreground hover:border-foreground hover:bg-foreground hover:text-background")}
+                  className={cn(PILL_CLASS, PILL_VARIANT.outline)}
                 >
                   <LinkLabel link={link} />
                 </a>

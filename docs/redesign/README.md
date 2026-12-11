@@ -90,7 +90,7 @@ Cards use 20–28px radius, 1px `#DCE3D2` borders, and lift 3px on hover. Touch 
   - A blueprint diagram with guided tours ("A reader opens a post", "I publish a post") and an "Explore freely" mode.
   - Connecting lines animate during a tour; with `prefers-reduced-motion` they are solid instead.
   - A decision card shows Context / Decision / Trade-off.
-  - Data: `docs/redesign/diagram-jakethepotato.json`, in the same format phase 2 stores.
+  - Data: `constants/diagrams/jakethepotato.json` (validated by `lib/schemas/system-diagram.ts`), in the same format phase 2 stores.
 - **What I'd do differently:** two numbered cards with real lessons. This section is what keeps the page honest; don't ship it with placeholders.
 - Previous / next project.
 

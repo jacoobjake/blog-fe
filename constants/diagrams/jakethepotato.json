@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "nodes": [
+    { "id": "reader", "label": "Readers", "sub": "browser", "x": 9, "y": 40, "decision": "cache" },
+    { "id": "author", "label": "Me, writing", "sub": "admin", "x": 9, "y": 78, "decision": "editor" },
+    { "id": "next", "label": "Next.js 16", "sub": "Cloudflare Workers", "x": 30, "y": 40, "decision": "cloudflare" },
+    { "id": "editor", "label": "Block editor", "sub": "Craft.js", "x": 30, "y": 78, "decision": "editor" },
+    { "id": "gql", "label": "GraphQL", "sub": "all reads", "x": 52, "y": 22, "decision": "gql" },
+    { "id": "rest", "label": "REST", "sub": "all writes", "x": 52, "y": 58, "decision": "rest" },
+    { "id": "laravel", "label": "Laravel 12", "sub": "API in Docker", "x": 73, "y": 40, "decision": "scope" },
+    { "id": "auth", "label": "Sanctum + policies", "sub": "4 roles", "x": 73, "y": 78, "decision": "authz" },
+    { "id": "db", "label": "PostgreSQL", "sub": "+ Redis queue", "x": 92, "y": 40, "decision": "storage" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "reader", "to": "next" },
+    { "id": "e2", "from": "next", "to": "gql" },
+    { "id": "e3", "from": "gql", "to": "laravel" },
+    { "id": "e4", "from": "laravel", "to": "db" },
+    { "id": "e5", "from": "author", "to": "editor" },
+    { "id": "e6", "from": "editor", "to": "rest" },
+    { "id": "e7", "from": "rest", "to": "laravel" },
+    { "id": "e8", "from": "laravel", "to": "auth" },
+    { "id": "e9", "from": "editor", "to": "next" }
+  ],
+  "decisions": {
+    "cache": {
+      "title": "Pre-built post pages, refreshed on publish",
+      "context": "Almost every visit is someone reading; posts change rarely.",
+      "decision": "Post pages are built ahead of time from the list of published slugs. Saving a post refreshes it and the blog list straight away, and each post page also refreshes at most once an hour as a safety net.",
+      "tradeoff": "Cache invalidation becomes my job: one more thing that can go stale if I get it wrong."
+    },
+    "cloudflare": {
+      "title": "Next.js on Cloudflare Workers",
+      "context": "The front end should be fast wherever readers are, without a server of its own to look after.",
+      "decision": "Build the Next.js app with OpenNext and run it as a Cloudflare Worker, with Node.js compatibility switched on.",
+      "tradeoff": "Workers are not a full Node.js server, so some libraries and APIs are off the table."
+    },
+    "gql": {
+      "title": "One GraphQL endpoint for every read",
+      "context": "Pages need different slices of the same data: lists, details, authors, tags.",
+      "decision": "All reads go through GraphQL (Lighthouse), including the admin's; each page asks for exactly the fields it uses. Search filters by title, author and tag.",
+      "tradeoff": "Two API styles to maintain, and GraphQL responses are harder to cache than plain GET URLs."
+    },
+    "scope": {
+      "title": "Visibility lives in the schema",
+      "context": "Drafts must never leak into public lists, whoever is asking.",
+      "decision": "Public queries return a separate BlogPublic type, always built on a published-only query. Admin lists pass a policy check, then a shared builder narrows them to what that user may see.",
+      "tradeoff": "One rule covers every list, so a mistake there is a mistake everywhere. Feature tests guard it."
+    },
+    "storage": {
+      "title": "PostgreSQL, with Redis for the queue",
+      "context": "Posts, authors, tags and images are relational, and resizing an upload should not hold up a save.",
+      "decision": "Store everything in PostgreSQL. Redis backs the cache and a queue, and a separate worker generates image thumbnails in the background.",
+      "tradeoff": "More moving parts to keep running: a database server, Redis and a queue worker beside the API."
+    },
+    "editor": {
+      "title": "A block editor, stored compressed",
+      "context": "Posts mix text, photos and multi-column layouts.",
+      "decision": "Write in a Craft.js block editor; save the result as JSON compressed with lz-string.",
+      "tradeoff": "Compressed content cannot be searched in the database, so search covers titles, authors and tags."
+    },
+    "rest": {
+      "title": "Plain REST for every write",
+      "context": "Writes need validation, permissions and obvious failure modes.",
+      "decision": "Every create, update and delete is a REST route under /api/admin.",
+      "tradeoff": "Anyone working on it learns two conventions: GraphQL to read, REST to write."
+    },
+    "authz": {
+      "title": "Permissions declared on the route",
+      "context": "Four roles with different powers: superadmin, admin, editor and author.",
+      "decision": "Sanctum handles sign-in; Spatie roles and permissions sit behind Laravel policies. Each write route names its policy check in middleware, so controllers never check it themselves.",
+      "tradeoff": "A route that forgets its middleware is open, so the convention has to be held in review and tests."
+    },
+    "revalidate": {
+      "title": "Refresh exactly what changed",
+      "context": "Pre-built pages must not show the old version after I publish.",
+      "decision": "After a successful save, the admin tells Next.js to rebuild that post, its old address if the title changed, and the blog list.",
+      "tradeoff": "Changes made outside the admin wait for the hourly refresh."
+    }
+  },
+  "tours": [
+    {
+      "id": "read",
+      "label": "A reader opens a post",
+      "steps": [
+        { "nodes": ["reader", "next"], "edges": ["e1"], "decision": "cache", "caption": "A reader opens a post." },
+        { "nodes": ["next"], "edges": [], "decision": "cloudflare", "caption": "Next.js on Cloudflare answers with a page built ahead of time." },
+        { "nodes": ["next", "gql"], "edges": ["e2"], "decision": "gql", "caption": "When a page needs rebuilding, Next.js asks GraphQL for exactly what it needs." },
+        { "nodes": ["gql", "laravel"], "edges": ["e3"], "decision": "scope", "caption": "Laravel resolves the query, and only published posts can come back." },
+        { "nodes": ["laravel", "db"], "edges": ["e4"], "decision": "storage", "caption": "The data comes from PostgreSQL." }
+      ]
+    },
+    {
+      "id": "publish",
+      "label": "I publish a post",
+      "steps": [
+        { "nodes": ["author", "editor"], "edges": ["e5"], "decision": "editor", "caption": "I write the post in the block editor." },
+        { "nodes": ["editor", "rest"], "edges": ["e6"], "decision": "rest", "caption": "Saving sends one REST request." },
+        { "nodes": ["rest", "laravel", "auth"], "edges": ["e7", "e8"], "decision": "authz", "caption": "Laravel checks my session and the route's policy before anything is written." },
+        { "nodes": ["laravel", "db"], "edges": ["e4"], "decision": "storage", "caption": "The post is stored, and its images are resized on the queue." },
+        { "nodes": ["editor", "next", "reader"], "edges": ["e9", "e1"], "decision": "revalidate", "caption": "Next.js rebuilds the post and the list, so readers see it straight away." }
+      ]
+    }
+  ]
+}

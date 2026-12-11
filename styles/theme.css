@@ -186,6 +186,14 @@
 
 @theme {
   --animate-scroll-prompt: scrollPrompt 1.5s ease-in-out infinite;
+  /* Dashes travelling along an active line in the system diagram. */
+  --animate-diagram-flow: diagramFlow 0.7s linear infinite;
+
+  @keyframes diagramFlow {
+    to {
+      stroke-dashoffset: -18;
+    }
+  }
 
   @keyframes scrollPrompt {
     0% {

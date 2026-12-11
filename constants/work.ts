@@ -200,14 +200,7 @@ export const WORK: WorkContent = {
         stack: ["Laravel", "GraphQL", "Next.js"],
         skills: ["Laravel", "GraphQL", "Next.js · React", "TypeScript", "REST APIs"],
         screenshot: { alt: "Screenshot of jakethepotato.dev", placeholderLabel: "[SCREENSHOT]" },
-      },
-      {
-        id: "passion-project",
-        title: "[PASSION PROJECT]",
-        summary: "[What it is, why you built it, and one decision you'd make the same way again.]",
-        stack: [],
-        skills: [],
-        screenshot: { alt: "Project screenshot", placeholderLabel: "[SCREENSHOT]" },
+        href: "/work/jakethepotato",
       },
     ],
     github: {
