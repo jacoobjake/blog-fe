@@ -45,7 +45,7 @@ export default function BlogTagChips({ allLabel }: { allLabel: string }) {
         CHIP_CLASS,
         isActive
           ? "border-foreground bg-foreground text-background"
-          : "border-border bg-surface text-foreground hover:border-border-strong",
+          : "border-border bg-surface text-foreground hover:border-border-secondary",
       )}
     >
       {label}

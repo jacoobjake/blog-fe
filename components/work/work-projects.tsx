@@ -24,7 +24,7 @@ function ProjectCard({ project, ctaLabel }: { project: WorkProject; ctaLabel: st
       />
       <div className="flex flex-col gap-2.5 p-6">
         <h3 className="m-0 text-[21px] font-bold">{project.title}</h3>
-        <p className="m-0 text-base leading-[1.6] text-text-secondary">{project.summary}</p>
+        <p className="m-0 text-base leading-[1.6] text-muted">{project.summary}</p>
         {project.stack.length > 0 && (
           <ul aria-label="Stack" className="m-0 flex list-none flex-wrap gap-2 p-0">
             {project.stack.map((item) => (

@@ -7,7 +7,7 @@ import { LuChevronDown } from "react-icons/lu";
 import { useSkillFilter, useSkillMatch } from "./skill-filter";
 
 export const MATCH_CLASS = {
-  match: "border-border-strong bg-surface-secondary",
+  match: "border-border-secondary bg-surface-secondary",
   dim: "border-border bg-surface opacity-40",
   none: "border-border bg-surface",
 } as const;
@@ -38,20 +38,20 @@ function JobRow({
         aria-controls={detailId}
         className="flex w-full cursor-pointer flex-wrap items-baseline gap-x-7 gap-y-1.5 bg-transparent px-5.5 py-5 text-left text-foreground"
       >
-        <span className="flex-[0_0_170px] text-[15px] font-semibold text-text-secondary">
+        <span className="flex-[0_0_170px] text-[15px] font-semibold text-muted">
           {job.years}
         </span>
         <span className="flex min-w-0 flex-[1_1_420px] flex-col gap-1.5">
           <span className="text-xl font-bold">
             {job.role}{" "}
-            <span className="font-medium text-text-secondary">· {job.company}</span>
+            <span className="font-medium text-muted">· {job.company}</span>
           </span>
-          <span className="text-base leading-[1.6] text-text-secondary">{job.summary}</span>
+          <span className="text-base leading-[1.6] text-muted">{job.summary}</span>
         </span>
         <LuChevronDown
           aria-hidden="true"
           className={cn(
-            "size-5.5 shrink-0 self-center text-text-secondary motion-safe:transition-transform motion-safe:duration-250",
+            "size-5.5 shrink-0 self-center text-muted motion-safe:transition-transform motion-safe:duration-250",
             isOpen && "rotate-180",
           )}
         />
@@ -63,13 +63,13 @@ function JobRow({
       >
         <span aria-hidden="true" className="hidden flex-[0_0_170px] sm:block" />
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
-          <p className="m-0 text-base leading-[1.65] text-text-secondary">{job.detail}</p>
+          <p className="m-0 text-base leading-[1.65] text-muted">{job.detail}</p>
           {job.skills.length > 0 && (
             <ul aria-label="Skills used" className="m-0 flex list-none flex-wrap gap-1.5 p-0">
               {job.skills.map((skill) => (
                 <li
                   key={skill}
-                  className="rounded-full bg-surface-secondary px-2.75 py-1.25 text-[13px] font-semibold text-text-secondary"
+                  className="rounded-full bg-surface-secondary px-2.75 py-1.25 text-[13px] font-semibold text-muted"
                 >
                   {skill}
                 </li>
@@ -111,7 +111,7 @@ export default function WorkExperience({
         {content.title}
       </h2>
       <div className="flex flex-col gap-3">
-        <p className="m-0 text-base text-text-secondary">{content.filterHint}</p>
+        <p className="m-0 text-base text-muted">{content.filterHint}</p>
         <div className="flex flex-wrap gap-2">
           {content.skills.map((label) => {
             const isOn = label === skill;
@@ -125,7 +125,7 @@ export default function WorkExperience({
                   "min-h-10 cursor-pointer rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors",
                   isOn
                     ? "border-foreground bg-foreground text-background"
-                    : "border-border-strong bg-surface text-foreground hover:bg-surface-secondary",
+                    : "border-border-secondary bg-surface text-foreground hover:bg-surface-secondary",
                 )}
               >
                 {label}
@@ -162,7 +162,7 @@ export default function WorkExperience({
           />
         ))}
       </ol>
-      <p className="m-0 text-[15px] text-text-secondary">{content.education}</p>
+      <p className="m-0 text-[15px] text-muted">{content.education}</p>
     </section>
   );
 }

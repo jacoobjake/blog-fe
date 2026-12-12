@@ -55,7 +55,7 @@ export default function PublicBlogList({ copy }: { copy: BlogIndexCopy }) {
 
   if (isError) {
     return (
-      <p role="alert" className="m-0 text-text-secondary">
+      <p role="alert" className="m-0 text-muted">
         Posts couldn&apos;t be loaded. Please try again later.
       </p>
     );
@@ -65,7 +65,7 @@ export default function PublicBlogList({ copy }: { copy: BlogIndexCopy }) {
 
   if (posts.length === 0) {
     return (
-      <p className="m-0 text-lg text-text-secondary">
+      <p className="m-0 text-lg text-muted">
         {isFiltered ? copy.noMatchLabel : copy.emptyLabel}
       </p>
     );
@@ -89,7 +89,7 @@ export default function PublicBlogList({ copy }: { copy: BlogIndexCopy }) {
           type="button"
           onClick={() => fetchNextPage()}
           disabled={isFetchingNextPage}
-          className="h-14 w-full rounded-full border border-border-strong bg-surface text-base font-semibold text-foreground transition-colors hover:bg-surface-secondary disabled:opacity-60"
+          className="h-14 w-full rounded-full border border-border-secondary bg-surface text-base font-semibold text-foreground transition-colors hover:bg-surface-secondary disabled:opacity-60"
         >
           {isFetchingNextPage ? "Loading…" : copy.loadMoreLabel}
         </button>

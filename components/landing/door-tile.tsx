@@ -40,7 +40,7 @@ const TONE: Record<
     tile: "bg-warm text-warm-foreground",
     icon: "text-warm-foreground",
     eyebrow: "text-rust",
-    description: "text-text-secondary",
+    description: "text-muted",
     tag: "bg-surface text-foreground",
     decor: (
       <>

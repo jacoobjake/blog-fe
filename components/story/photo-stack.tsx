@@ -15,7 +15,7 @@ const DEPTH_POSE = [
 ];
 
 const NAV_BUTTON_CLASS =
-  "flex size-11 items-center justify-center rounded-full border border-border-strong bg-surface text-foreground transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "flex size-11 items-center justify-center rounded-full border border-border-secondary bg-surface text-foreground transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /**
  * A stack of polaroids. Clicking the top card, or the arrows, brings the next

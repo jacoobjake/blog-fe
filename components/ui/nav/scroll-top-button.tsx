@@ -39,7 +39,7 @@ export default function ScrollTopButton() {
       tabIndex={isVisible ? 0 : -1}
       aria-hidden={!isVisible}
       className={cn(
-        "fixed bottom-6 right-6 z-50 flex size-12 cursor-pointer items-center justify-center rounded-full border border-border-strong bg-surface text-foreground sm:bottom-10 sm:right-10",
+        "fixed bottom-6 right-6 z-50 flex size-12 cursor-pointer items-center justify-center rounded-full border border-border-secondary bg-surface text-foreground sm:bottom-10 sm:right-10",
         "shadow-[0_12px_28px_-14px_rgba(22,26,19,.45)] hover:bg-surface-secondary",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         "motion-safe:transition-[opacity,transform,background-color] motion-safe:duration-300",

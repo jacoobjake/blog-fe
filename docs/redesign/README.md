@@ -50,7 +50,7 @@ The mockup palette is the chosen scheme. It lives in `styles/theme.css` (light a
 
 The mockups use a few extra shades that don't get their own tokens:
 - Secondary body copy (`#4A5541`) and other secondary text use `--muted`, so every element follows the theme's one secondary colour.
-- Outlined buttons and chips (`#C9D2BC` / `#D5DCCB` borders) use `--border` or HeroUI's outline variants.
+- Outlined buttons and chips (`#C9D2BC` / `#D5DCCB` borders) use HeroUI's `border-border-secondary` (surface mixed 22% with its foreground), which matches those shades in both themes.
 
 The blueprint grid lines are `rgba(201,227,154,.07)` (lime at 7%) on a 28px grid.
 

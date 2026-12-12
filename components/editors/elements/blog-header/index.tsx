@@ -93,7 +93,7 @@ export const BlogHeaderElement: UserComponent<BlogHeaderElementProps> = ({
           )}
         </div>
         {description && (
-          <p className="m-0 text-[21px] leading-[1.55] text-text-secondary">
+          <p className="m-0 text-[21px] leading-[1.55] text-muted">
             {description}
           </p>
         )}
@@ -106,7 +106,7 @@ export const BlogHeaderElement: UserComponent<BlogHeaderElementProps> = ({
           </div>
           <div className="flex flex-col gap-0.5">
             <span className="text-base font-semibold">{author_name}</span>
-            <span className="text-sm text-text-secondary">
+            <span className="text-sm text-muted">
               {created_at && (
                 <>
                   <ClientDateTime date={created_at} format="date" />
@@ -119,7 +119,7 @@ export const BlogHeaderElement: UserComponent<BlogHeaderElementProps> = ({
         </div>
         {/* The post page shows the bio and tags in its footer; the editor has no footer. */}
         {enabled && author_bio && (
-          <p className="m-0 text-sm text-text-secondary">{author_bio}</p>
+          <p className="m-0 text-sm text-muted">{author_bio}</p>
         )}
         {enabled && tags.length > 0 && (
           <div className="flex flex-wrap gap-1">

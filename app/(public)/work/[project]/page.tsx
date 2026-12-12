@@ -7,7 +7,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 const SECTION_CLASS = "mx-auto w-full max-w-[1200px] px-4 sm:px-8";
-const LABEL_CLASS = "text-[13px] font-bold uppercase tracking-widest text-text-secondary";
+const LABEL_CLASS = "text-[13px] font-bold uppercase tracking-widest text-muted";
 const EYEBROW_CLASS = "m-0 text-sm font-semibold uppercase tracking-[.12em]";
 const H2_CLASS = "m-0 font-serif text-[clamp(30px,3.4vw,40px)] font-semibold";
 
@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: Props) {
           <h1 className="m-0 font-serif text-[clamp(40px,5vw,64px)] font-bold leading-[1.08]">
             {project.title}
           </h1>
-          <p className="m-0 max-w-[760px] text-xl leading-[1.6] text-text-secondary">{project.summary}</p>
+          <p className="m-0 max-w-[760px] text-xl leading-[1.6] text-muted">{project.summary}</p>
           <div className="flex flex-wrap gap-3">
             {project.links.map((link, i) => {
               const className = cn(PILL_CLASS, i === 0 ? PILL_VARIANT.solid : PILL_VARIANT.outline);
@@ -80,7 +80,7 @@ export default async function ProjectPage({ params }: Props) {
             <h2 id="architecture-heading" className={H2_CLASS}>
               {architecture.title}
             </h2>
-            <p className="m-0 max-w-[720px] text-[17px] leading-[1.6] text-text-secondary">
+            <p className="m-0 max-w-[720px] text-[17px] leading-[1.6] text-muted">
               {architecture.intro}
             </p>
           </div>
@@ -107,7 +107,7 @@ export default async function ProjectPage({ params }: Props) {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="m-0 text-[19px] font-bold">{lesson.title}</h3>
-                  <p className="m-0 text-base leading-[1.6] text-text-secondary">{lesson.body}</p>
+                  <p className="m-0 text-base leading-[1.6] text-muted">{lesson.body}</p>
                 </li>
               ))}
             </ol>
@@ -125,7 +125,7 @@ export default async function ProjectPage({ params }: Props) {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex min-w-0 flex-[1_1_280px] flex-col gap-1.5 rounded-[22px] border border-border bg-surface px-6 py-5.5 text-foreground no-underline hover:border-border-strong",
+                "flex min-w-0 flex-[1_1_280px] flex-col gap-1.5 rounded-[22px] border border-border bg-surface px-6 py-5.5 text-foreground no-underline hover:border-border-secondary",
                 item.end && "text-right",
               )}
             >

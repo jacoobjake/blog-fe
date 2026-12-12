@@ -26,7 +26,7 @@ export default function LandingIntro({
           <span className="italic text-accent-strong">{headline.emphasis}</span>
           {headline.trail}
         </h1>
-        <p className="m-0 max-w-[620px] text-xl leading-[1.6] text-text-secondary">
+        <p className="m-0 max-w-[620px] text-xl leading-[1.6] text-muted">
           {bio}
         </p>
         <ul className="m-0 flex list-none flex-wrap gap-2.5 p-0">

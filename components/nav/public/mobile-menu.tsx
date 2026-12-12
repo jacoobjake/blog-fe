@@ -30,7 +30,7 @@ export default function MobileMenu() {
         variant="ghost"
         isIconOnly
         aria-label="Open navigation menu"
-        className="size-11 rounded-full border border-border-strong bg-surface text-foreground"
+        className="size-11 rounded-full border border-border-secondary bg-surface text-foreground"
         onPress={open}
       >
         <RxHamburgerMenu />

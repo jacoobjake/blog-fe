@@ -26,7 +26,7 @@ function CategoryLine({ blog, className }: { blog: Blog; className?: string }) {
 
 function DateLine({ blog, className }: { blog: Blog; className?: string }) {
   return (
-    <p className={cn("m-0 text-sm text-text-secondary", className)}>
+    <p className={cn("m-0 text-sm text-muted", className)}>
       <time dateTime={blog.created_at}>{dateToDateString(blog.created_at)}</time>
     </p>
   );
@@ -75,7 +75,7 @@ export function BlogCard({
         {blog.description && (
           <p
             className={cn(
-              "m-0 line-clamp-3 leading-[1.55] text-text-secondary",
+              "m-0 line-clamp-3 leading-[1.55] text-muted",
               compact ? "text-[15px]" : "text-base",
             )}
           >
@@ -110,7 +110,7 @@ export function FeaturedBlogCard({ blog }: { blog: Blog }) {
           {blog.title}
         </h2>
         {blog.description && (
-          <p className="m-0 text-[17px] leading-[1.6] text-text-secondary">
+          <p className="m-0 text-[17px] leading-[1.6] text-muted">
             {blog.description}
           </p>
         )}

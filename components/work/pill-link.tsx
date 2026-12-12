@@ -31,5 +31,5 @@ export const PILL_CLASS = cn(
 export const PILL_VARIANT = {
   solid: "border-foreground bg-foreground text-background hover:bg-background hover:text-foreground",
   outline:
-    "border-border-strong bg-surface text-foreground hover:border-foreground hover:bg-foreground hover:text-background",
+    "border-border-secondary bg-surface text-foreground hover:border-foreground hover:bg-foreground hover:text-background",
 };

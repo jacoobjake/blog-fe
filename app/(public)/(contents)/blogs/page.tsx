@@ -21,7 +21,7 @@ export default function BlogIndex() {
             <h1 className="m-0 font-serif text-[clamp(40px,5vw,60px)] font-bold leading-[1.08]">
               {title}
             </h1>
-            <p className="m-0 max-w-[600px] text-[19px] leading-[1.6] text-text-secondary">
+            <p className="m-0 max-w-[600px] text-[19px] leading-[1.6] text-muted">
               {intro}
             </p>
           </div>

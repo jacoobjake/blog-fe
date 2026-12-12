@@ -11,7 +11,7 @@ import MobileMenu from "./mobile-menu";
 import Wordmark from "./wordmark";
 
 export const ROUND_THEME_SWITCH_CLASS =
-  "size-11 rounded-full border border-border-strong bg-surface text-foreground hover:bg-surface-secondary";
+  "size-11 rounded-full border border-border-secondary bg-surface text-foreground hover:bg-surface-secondary";
 
 export default function PublicHeader() {
   const pathname = usePathname();
@@ -51,7 +51,7 @@ export default function PublicHeader() {
                           "block border-b-2 px-1 py-2.5 text-[17px] no-underline transition-colors",
                           isActive
                             ? "border-accent font-semibold text-accent-strong"
-                            : "border-transparent font-medium text-text-secondary hover:text-accent-strong",
+                            : "border-transparent font-medium text-muted hover:text-accent-strong",
                         )}
                       >
                         {route.label}

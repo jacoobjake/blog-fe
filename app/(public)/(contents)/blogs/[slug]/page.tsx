@@ -98,11 +98,11 @@ export default async function BlogPage({
             <Link
               key={link.href}
               href={link.href}
-              className="flex flex-[1_1_240px] items-center justify-between gap-4 rounded-[20px] border border-border bg-surface px-5.5 py-5 text-foreground no-underline hover:border-border-strong"
+              className="flex flex-[1_1_240px] items-center justify-between gap-4 rounded-[20px] border border-border bg-surface px-5.5 py-5 text-foreground no-underline hover:border-border-secondary"
             >
               <span className="flex flex-col gap-1">
                 <span className="text-[17px] font-semibold">{link.label}</span>
-                <span className="text-sm text-text-secondary">{link.description}</span>
+                <span className="text-sm text-muted">{link.description}</span>
               </span>
               <span aria-hidden="true" className="text-xl text-accent-strong">→</span>
             </Link>

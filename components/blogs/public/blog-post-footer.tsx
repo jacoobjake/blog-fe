@@ -5,9 +5,9 @@ import Link from "next/link";
 type Neighbour = Pick<Blog, "slug" | "title">;
 
 const TAG_CLASS =
-  "rounded-full border border-border bg-surface px-3 py-1.5 text-sm font-medium text-foreground no-underline hover:border-border-strong";
+  "rounded-full border border-border bg-surface px-3 py-1.5 text-sm font-medium text-foreground no-underline hover:border-border-secondary";
 const NEIGHBOUR_CLASS =
-  "flex flex-[1_1_240px] flex-col gap-1 rounded-[20px] border border-border bg-surface px-5.5 py-5 text-foreground no-underline hover:border-border-strong";
+  "flex flex-[1_1_240px] flex-col gap-1 rounded-[20px] border border-border bg-surface px-5.5 py-5 text-foreground no-underline hover:border-border-secondary";
 
 /** Tags, author card and previous/next links below a post. */
 export default function BlogPostFooter({
@@ -50,7 +50,7 @@ export default function BlogPostFooter({
           <div className="flex flex-col gap-2">
             <span className="text-lg font-bold">Written by {author.name}</span>
             {author.bio && (
-              <span className="text-base leading-[1.6] text-text-secondary">
+              <span className="text-base leading-[1.6] text-muted">
                 {author.bio}
               </span>
             )}
@@ -62,7 +62,7 @@ export default function BlogPostFooter({
         <nav aria-label="More posts" className="flex flex-wrap gap-4">
           {previous && (
             <Link href={`/blogs/${previous.slug}`} rel="prev" className={NEIGHBOUR_CLASS}>
-              <span className="text-sm text-text-secondary">
+              <span className="text-sm text-muted">
                 <span aria-hidden="true">← </span>
                 {copy.previousLabel}
               </span>
@@ -75,7 +75,7 @@ export default function BlogPostFooter({
               rel="next"
               className={`${NEIGHBOUR_CLASS} text-right`}
             >
-              <span className="text-sm text-text-secondary">
+              <span className="text-sm text-muted">
                 {copy.nextLabel}
                 <span aria-hidden="true"> →</span>
               </span>

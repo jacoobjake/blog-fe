@@ -31,7 +31,7 @@ export default function WorkPage() {
               <span className="italic text-accent-strong">{hero.headline.emphasis}</span>
               {hero.headline.trail}
             </h1>
-            <p className="m-0 max-w-[640px] text-[19px] leading-[1.65] text-text-secondary">
+            <p className="m-0 max-w-[640px] text-[19px] leading-[1.65] text-muted">
               {hero.summary}
             </p>
             <div className="mt-1.5 flex flex-wrap gap-3">
@@ -78,7 +78,7 @@ export default function WorkPage() {
                 >
                   <Icon aria-hidden="true" className="size-9 text-accent-strong" />
                   <h3 className="m-0 text-[21px] font-bold">{principle.title}</h3>
-                  <p className="m-0 text-base leading-[1.6] text-text-secondary">{principle.body}</p>
+                  <p className="m-0 text-base leading-[1.6] text-muted">{principle.body}</p>
                 </div>
               );
             })}

@@ -33,15 +33,15 @@ export default function BlogSearch({ label }: { label: string }) {
 
   return (
     <form role="search" onSubmit={submit} className="flex-[0_1_340px]">
-      <label className="flex h-13 items-center gap-2.5 rounded-full border border-border-strong bg-surface px-4.5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
-        <LuSearch aria-hidden="true" className="size-5 shrink-0 text-text-secondary" />
+      <label className="flex h-13 items-center gap-2.5 rounded-full border border-border-secondary bg-surface px-4.5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
+        <LuSearch aria-hidden="true" className="size-5 shrink-0 text-muted" />
         <span className="sr-only">{label}</span>
         <input
           type="search"
           value={value}
           onChange={(event) => setValue(event.target.value)}
           placeholder={label}
-          className="min-w-0 flex-1 border-0 bg-transparent text-base text-foreground outline-none placeholder:text-text-secondary"
+          className="min-w-0 flex-1 border-0 bg-transparent text-base text-foreground outline-none placeholder:text-muted"
         />
       </label>
     </form>
