@@ -212,7 +212,7 @@ export const WORK: WorkContent = {
           "This site. Laravel API with GraphQL for reads and REST for writes, role-based admin, and a Next.js front end on Cloudflare.",
         stack: ["Laravel", "GraphQL", "Next.js"],
         skills: ["Laravel", "GraphQL", "Next.js · React", "TypeScript", "REST APIs", "PostgreSQL", "Redis"],
-        screenshot: { alt: "Screenshot of thepotatoengineer.com", placeholderLabel: "[SCREENSHOT]" },
+        screenshot: { src: "/images/thepotatoengineer-screenshot.avif", alt: "Screenshot of thepotatoengineer.com", placeholderLabel: "[SCREENSHOT]" },
         href: "/work/thepotatoengineer",
       },
     ],
