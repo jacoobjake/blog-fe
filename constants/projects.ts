@@ -51,9 +51,9 @@ export const PROJECTS: ProjectPage[] = [
       },
       {
         label: "Hosting",
-        value: "Front end on Cloudflare Workers; API in Docker (Nginx, PHP-FPM, Redis, queue worker)",
+        value: "Front end on Cloudflare Workers; API on Laravel Cloud, deployed on every push to main",
       },
-      { label: "Safety net", value: "112 API feature tests, including who can see which posts" },
+      { label: "Safety net", value: "116 API feature tests, including who can see which posts" },
     ],
     architecture: {
       eyebrow: "Under the hood",

@@ -7,7 +7,7 @@
     { "id": "editor", "label": "Block editor", "sub": "Craft.js", "x": 30, "y": 78, "decision": "editor" },
     { "id": "gql", "label": "GraphQL", "sub": "all reads", "x": 52, "y": 22, "decision": "gql" },
     { "id": "rest", "label": "REST", "sub": "all writes", "x": 52, "y": 58, "decision": "rest" },
-    { "id": "laravel", "label": "Laravel 12", "sub": "API in Docker", "x": 73, "y": 40, "decision": "scope" },
+    { "id": "laravel", "label": "Laravel 12", "sub": "API on Laravel Cloud", "x": 73, "y": 40, "decision": "scope" },
     { "id": "auth", "label": "Sanctum + policies", "sub": "4 roles", "x": 73, "y": 78, "decision": "authz" },
     { "id": "db", "label": "PostgreSQL", "sub": "+ Redis queue", "x": 92, "y": 40, "decision": "storage" }
   ],
