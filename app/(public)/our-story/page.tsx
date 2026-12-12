@@ -51,10 +51,10 @@ export default function OurStory() {
             <Line key="ch1-2">
               The {ColoredText.olenji} led it out of responsibility
             </Line>,
-            <Separator className="w-[60%] mx-auto my-6" />,
+            <Separator key="sep-1" className="w-[60%] mx-auto my-6" />,
             "Together we built, fixed and carried things",
             "Having each other's support along the way",
-            <Separator className="w-[60%] mx-auto my-6" />,
+            <Separator key="sep-2" className="w-[60%] mx-auto my-6" />,
             "We called it friendship, because this is all we knew",
             "Unaware of what the future had planned for us",
           ]}
@@ -71,11 +71,11 @@ export default function OurStory() {
           lines={[
             "Our first official day together",
             "Happened to be the very first day of Malaysia's lockdown",
-            <Separator className="w-[60%] mx-auto my-6" />,
+            <Separator key="sep-3" className="w-[60%] mx-auto my-6" />,
             "The world had stopped, but we didn't",
             "We found ways to meet anyway",
             "Sneaking around IKEA while everyone else stayed home",
-            <Separator className="w-[60%] mx-auto my-6" />,
+            <Separator key="sep-4" className="w-[60%] mx-auto my-6" />,
             "Most days we were apart",
             "Seeing each other only on screens",
             "But somehow it still felt like we were side by side",
@@ -93,10 +93,10 @@ export default function OurStory() {
           lines={[
             "When the proposal day arrived",
             "There was no doubt at all",
-            <Separator className="w-[60%] mx-auto my-6" />,
+            <Separator key="sep-5" className="w-[60%] mx-auto my-6" />,
             "I knew she was the one I wanted to spend my life with",
             "And she already knew it too",
-            <Separator className="w-[60%] mx-auto my-6" />,
+            <Separator key="sep-6" className="w-[60%] mx-auto my-6" />,
             "It wasn't about grand gestures or surprises",
             "Just a simple yes",
             "A promise for everything that was still to come",
@@ -115,11 +115,11 @@ export default function OurStory() {
           lines={[
             "The day we made it official",
             "Was quiet, simple, and just ours",
-            <Separator className="w-[60%] mx-auto my-6" />,
+            <Separator key="sep-7" className="w-[60%] mx-auto my-6" />,
             "We exchanged vows",
             "Signed the papers",
             "And became husband and wife",
-            <Separator className="w-[60%] mx-auto my-6" />,
+            <Separator key="sep-8" className="w-[60%] mx-auto my-6" />,
             "In that moment",
             "All the little steps, the waiting, and the laughter",
             "Led us here",
@@ -137,13 +137,13 @@ export default function OurStory() {
           lines={[
             "The day finally arrived",
             "Buzzing with laughter, color, and the warmth of family everywhere",
-            <Separator className="w-[60%] mx-auto my-6" />,
+            <Separator key="sep-9" className="w-[60%] mx-auto my-6" />,
             "From the traditions and rituals to the little joyful moments",
             "Every second felt full of life and meaning",
-            <Separator className="w-[60%] mx-auto my-6" />,
+            <Separator key="sep-10" className="w-[60%] mx-auto my-6" />,
             "Surrounded by the people who mattered most",
             "we celebrated, laughed, and soaked it all in",
-            <Separator className="w-[60%] mx-auto my-6" />,
+            <Separator key="sep-11" className="w-[60%] mx-auto my-6" />,
             "The start of our life together",
           ]}
         />
@@ -159,10 +159,10 @@ export default function OurStory() {
           lines={[
             "Our story didn't stop there",
             "Since then, we've been learning, laughing, and loving every day",
-            <Separator className="w-[60%] mx-auto my-6" />,
+            <Separator key="sep-12" className="w-[60%] mx-auto my-6" />,
             "Jimmy has joined the chaos 🐾",
             "Making life even brighter, messier, and way more fun",
-            <Separator className="w-[60%] mx-auto my-6" />,
+            <Separator key="sep-13" className="w-[60%] mx-auto my-6" />,
             "And this is just the beginning",
             "Of many more adventures to come",
             <Link key="read-more" href="/blogs" className="text-xl">
