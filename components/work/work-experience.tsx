@@ -36,7 +36,7 @@ function JobRow({
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={detailId}
-        className="flex w-full cursor-pointer flex-wrap items-baseline gap-x-7 gap-y-1.5 bg-transparent px-5.5 py-5 text-left text-foreground"
+        className="relative flex w-full cursor-pointer flex-wrap items-baseline gap-x-7 gap-y-1.5 bg-transparent px-5.5 py-5 pr-14 text-left text-foreground sm:pr-5.5"
       >
         <span className="flex-[0_0_170px] text-[15px] font-semibold text-muted">
           {job.years}
@@ -51,7 +51,8 @@ function JobRow({
         <LuChevronDown
           aria-hidden="true"
           className={cn(
-            "size-5.5 shrink-0 self-center text-muted motion-safe:transition-transform motion-safe:duration-250",
+            // Phones wrap the row, so the chevron pins to the top-right corner beside the dates.
+            "absolute right-5 top-5 size-5.5 shrink-0 text-muted motion-safe:transition-transform motion-safe:duration-250 sm:static sm:self-center",
             isOpen && "rotate-180",
           )}
         />
