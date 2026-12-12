@@ -272,6 +272,12 @@ function WanderingPotato({ slot, entry, returning, onReturned }: WanderingProps)
     <motion.div
       aria-hidden="true"
       onPointerEnter={flee}
+      // Portalled out of the wordmark link in the DOM, but React still bubbles events up
+      // its own tree to that link: without this, a tap on the roaming potato goes home.
+      onClick={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+      }}
       style={{ x, y, scale, width: SIZE, height: SIZE }}
       className="fixed left-0 top-0 z-40 select-none print:hidden"
     >
