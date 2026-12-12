@@ -91,7 +91,11 @@ export const WORK: WorkContent = {
     },
     summary:
       "Six-plus years building web products, from enterprise hospital systems to investment platforms and Web3 tooling. Mostly PHP/Laravel and React, with Node, Go and cloud infrastructure alongside. These days I lead with design and architecture, build alongside AI agents, and keep my hands on the keyboard for side projects.",
-    portrait: { alt: "Portrait of Jake", placeholderLabel: "[PORTRAIT]" },
+    portrait: {
+      src: "/images/portrait.avif",
+      alt: "Jake smiling at a wooden table, in glasses and a grey T-shirt",
+      placeholderLabel: "[PORTRAIT]",
+    },
   },
   principlesTitle: "How I work",
   principles: [

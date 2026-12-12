@@ -18,7 +18,9 @@ export type LandingIntro = {
   headline: {
     lead: string;
     emphasis: string;
+    /** Ends on the word the potato icon follows. */
     trail: string;
+    close: string;
   };
   bio: string;
   chips: LandingChip[];
@@ -50,7 +52,8 @@ export const LANDING_INTRO: LandingIntro = {
   headline: {
     lead: "Hi, I'm Jake.",
     emphasis: "Builder by day,",
-    trail: " potato always.",
+    trail: " potato",
+    close: " always.",
   },
   bio: "I'm a software engineer based in Klang Valley. I design systems and the architecture behind them, build alongside AI agents, and still keep my hands on the keyboard for my side projects. Off the clock I'm husband to my favourite olenji and the designated human of two cats, Jimmy and Hachi.",
   chips: [
@@ -62,7 +65,10 @@ export const LANDING_INTRO: LandingIntro = {
     { label: "+ Hachi", tone: "outline" },
   ],
   portrait: {
-    alt: "Portrait of Jake",
+    src: "/images/portrait-sticker-arms.avif",
+    alt: "Jake smiling with his arms out on the table, cut out like a sticker",
+    width: 1086,
+    height: 1100,
     placeholderLabel: "[PORTRAIT PHOTO]",
   },
   pets: [
