@@ -11,7 +11,7 @@ export default function LandingDoors({
 }) {
   return (
     <section className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+      <div className="flex flex-col gap-2">
         <h2 className="m-0 font-serif text-[clamp(30px,3.4vw,40px)] font-semibold">
           {content.heading}
         </h2>
