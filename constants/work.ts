@@ -187,7 +187,7 @@ export const WORK: WorkContent = {
       {
         id: "freelance",
         years: "Ongoing",
-        role: "Freelance Full-Stack Developer",
+        role: "Freelance Software Engineer",
         company: "Self-employed",
         summary: "Custom e-commerce and appointment platforms, supported over four years.",
         detail:
