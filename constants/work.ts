@@ -73,9 +73,9 @@ export type WorkContent = {
 export const CONTACT_EMAIL = "hello@thepotatoengineer.com";
 
 export const CONTACT_LINKS = {
-  cv: {
-    label: "Request my CV",
-    href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("CV request")}`,
+  email: {
+    label: "Get in touch",
+    href: `mailto:${CONTACT_EMAIL}`,
   },
   linkedin: { label: "LinkedIn", href: "https://linkedin.com/in/jake-yin", logo: "linkedin" },
   github: { label: "GitHub", href: "https://github.com/jacoobjake", logo: "github" },
@@ -223,8 +223,8 @@ export const WORK: WorkContent = {
     },
   },
   contact: {
-    title: "Let's build something.",
-    body: "Open to [ROLES / FREELANCE / CONVERSATIONS]. My CV is available on request; just ask.",
+    title: "Want to build something together?",
+    body: "Got an idea, a side project or a problem worth untangling? I'm always happy to talk it through. My CV is available on request; just ask.",
   },
   personalCard: {
     eyebrow: "The personal me",

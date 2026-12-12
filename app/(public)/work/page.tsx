@@ -36,8 +36,8 @@ export default function WorkPage() {
               {hero.summary}
             </p>
             <div className="mt-1.5 flex flex-wrap gap-3">
-              <a href={CONTACT_LINKS.cv.href} className={cn(PILL_CLASS, PILL_VARIANT.solid)}>
-                {CONTACT_LINKS.cv.label}
+              <a href={CONTACT_LINKS.email.href} className={cn(PILL_CLASS, PILL_VARIANT.solid)}>
+                {CONTACT_LINKS.email.label}
               </a>
               {[CONTACT_LINKS.linkedin, CONTACT_LINKS.github].map((link) => (
                 <a
@@ -108,8 +108,8 @@ export default function WorkPage() {
             </h2>
             <p className="m-0 text-[17px] leading-[1.6] text-inverse-muted">{contact.body}</p>
             <div className="flex flex-wrap gap-3">
-              <a href={CONTACT_LINKS.cv.href} className={cn(PILL_CLASS, "border-accent bg-accent font-bold text-accent-foreground hover:bg-accent-foreground hover:text-accent")}>
-                {CONTACT_LINKS.cv.label}
+              <a href={CONTACT_LINKS.email.href} className={cn(PILL_CLASS, "border-accent bg-accent font-bold text-accent-foreground hover:bg-accent-foreground hover:text-accent")}>
+                {CONTACT_LINKS.email.label}
               </a>
               {[CONTACT_LINKS.linkedin, CONTACT_LINKS.github].map((link) => (
                 <a
