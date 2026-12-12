@@ -32,7 +32,7 @@ export default function PhotoStack({ photos }: { photos: StoryPhoto[] }) {
 
   return (
     <div className="flex flex-col items-center gap-5">
-      <div className="relative h-[380px] w-[320px] max-w-full">
+      <div className="relative h-[380px] w-[320px] max-w-[calc(100%-6rem)] min-[360px]:max-w-[calc(100%-4rem)] min-[390px]:max-w-[calc(100%-2rem)] sm:max-w-full">
         {photos.map((photo, index) => {
           const depth = (index - top + count) % count;
           const pose = DEPTH_POSE[Math.min(depth, DEPTH_POSE.length - 1)];

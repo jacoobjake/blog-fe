@@ -37,7 +37,7 @@ export default function StoryOpening({
             </Link>
           </div>
         </div>
-        <div className="flex flex-[1_1_360px] justify-center">
+        <div className="flex min-w-0 flex-[1_1_360px] justify-center">
           <PhotoStack photos={photos} />
         </div>
       </div>
