@@ -52,7 +52,7 @@ export const LANDING_INTRO: LandingIntro = {
     emphasis: "Builder by day,",
     trail: " potato always.",
   },
-  bio: "I'm a software engineer based in Klang Valley. I design systems and the architecture behind them, build alongside AI agents, and still keep my hands on the keyboard for my passion projects. Off the clock I'm husband to my favourite olenji and the designated human of two cats, Jimmy and Hachi.",
+  bio: "I'm a software engineer based in Klang Valley. I design systems and the architecture behind them, build alongside AI agents, and still keep my hands on the keyboard for my side projects. Off the clock I'm husband to my favourite olenji and the designated human of two cats, Jimmy and Hachi.",
   chips: [
     { label: "Software engineer", tone: "default" },
     { label: "Systems & architecture", tone: "default" },

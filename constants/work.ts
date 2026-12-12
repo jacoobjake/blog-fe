@@ -70,7 +70,7 @@ export type WorkContent = {
 };
 
 /** Domain address from the redesign plan; set up forwarding before going live. */
-export const CONTACT_EMAIL = "hello@jakethepotato.dev";
+export const CONTACT_EMAIL = "hello@thepotatoengineer.com";
 
 export const CONTACT_LINKS = {
   cv: {
@@ -90,7 +90,7 @@ export const WORK: WorkContent = {
       trail: " that holds them up.",
     },
     summary:
-      "Six-plus years building web products, from enterprise hospital systems to investment platforms and Web3 tooling. Mostly PHP/Laravel and React, with Node, Go and cloud infrastructure alongside. These days I lead with design and architecture, build alongside AI agents, and keep my hands on the keyboard for passion projects.",
+      "Six-plus years building web products, from enterprise hospital systems to investment platforms and Web3 tooling. Mostly PHP/Laravel and React, with Node, Go and cloud infrastructure alongside. These days I lead with design and architecture, build alongside AI agents, and keep my hands on the keyboard for side projects.",
     portrait: { alt: "Portrait of Jake", placeholderLabel: "[PORTRAIT]" },
   },
   principlesTitle: "How I work",
@@ -108,7 +108,7 @@ export const WORK: WorkContent = {
     {
       icon: "code",
       title: "Hands on keyboard",
-      body: "Passion projects I still write by hand, to stay sharp. This site is one of them.",
+      body: "Side projects I still write by hand, to stay sharp.",
     },
   ],
   experience: {
@@ -145,9 +145,9 @@ export const WORK: WorkContent = {
         role: "Senior Full-Stack Developer",
         company: "Bitzaro Innovative",
         summary:
-          "Leading a 7-person team on NagaExchange, an OJK-regulated crypto exchange in Indonesia.",
+          "Leading a 7-person engineering team at a regulated crypto exchange in Indonesia.",
         detail:
-          "Took on the lead role about two months after joining. Introduced the team's development lifecycle (a Jira board and workflows, a release-based branching strategy, release workflows and peer review), moving releases from an unstable one every 1–2 months to a predictable release every 1–2 weeks. Now setting up branch protection and automated code review so AI-assisted work fits the team's workflow.",
+          "Took on the lead role about two months after joining. Introduced the team's development lifecycle (Jira workflows, a release-based branching strategy, release workflows and peer review) to make releases frequent and predictable. Now building AI-assisted review into that workflow.",
         skills: ["Spring Boot", "Go", "Vue", "Next.js · React", "MySQL", "Redis", "Docker", "AWS · Huawei Cloud", "Microservices"],
         current: true,
       },
@@ -159,7 +159,7 @@ export const WORK: WorkContent = {
         summary:
           "Sole developer of a smart contract deployment platform, delivered end to end in two months.",
         detail:
-          "Upgraded a Polkadot Frontier node from v1.0.0 to stable2512 in one month with AI-assisted development, and fixed a block-confirmation issue that had gone undetected on testnet. On BlockchainCert, a platform that issues official credentials as NFT-based certificates, delivered multi-page designer support in seven working days and cut operating costs by up to 50%. Also set the team's coding standards and Git branching strategy.",
+          "Upgraded a Polkadot Frontier node from v1.0.0 to stable2512 in one month with AI-assisted development, and fixed a block-confirmation issue that had gone undetected on testnet. On BlockchainCert, a platform that issues official credentials as NFT-based certificates, delivered multi-page designer support in seven working days and significantly reduced operating costs. Also set the team's coding standards and Git branching strategy.",
         skills: ["Laravel", "NestJS", "Go", "Next.js · React", "MySQL", "MongoDB", "Redis", "Web3", "Solidity", "Docker", "CI/CD", "AWS · Huawei Cloud", "Microservices", "Payment gateways"],
       },
       {
@@ -198,18 +198,18 @@ export const WORK: WorkContent = {
     education: "B.Sc. Computer Science (Software Engineering) · Universiti Malaysia Sabah · 2020",
   },
   projects: {
-    title: "Passion projects",
+    title: "Side projects",
     ctaLabel: "How it's built, and why",
     items: [
       {
-        id: "jakethepotato",
-        title: "jakethepotato.dev",
+        id: "thepotatoengineer",
+        title: "thepotatoengineer.com",
         summary:
           "This site. Laravel API with GraphQL for reads and REST for writes, role-based admin, and a Next.js front end on Cloudflare.",
         stack: ["Laravel", "GraphQL", "Next.js"],
         skills: ["Laravel", "GraphQL", "Next.js · React", "TypeScript", "REST APIs", "PostgreSQL", "Redis"],
-        screenshot: { alt: "Screenshot of jakethepotato.dev", placeholderLabel: "[SCREENSHOT]" },
-        href: "/work/jakethepotato",
+        screenshot: { alt: "Screenshot of thepotatoengineer.com", placeholderLabel: "[SCREENSHOT]" },
+        href: "/work/thepotatoengineer",
       },
     ],
     github: {

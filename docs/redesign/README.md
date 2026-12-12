@@ -19,7 +19,7 @@ Status: layout mocked, not implemented. Nothing in `app/` has changed yet.
 |---|---|---|
 | `/` | `Main.dc.html` | Intro, chips, portrait with two cat photos, two door tiles that expand on hover. |
 | `/work` | `Work.dc.html` | Professional profile. |
-| `/work/[project]` | `Project.dc.html` | One page per passion project, including "Under the hood". First one: `jakethepotato`. |
+| `/work/[project]` | `Project.dc.html` | One page per side project, including "Under the hood". First one: `thepotatoengineer`. |
 | `/our-story` | `Story.dc.html` | The existing story page, with a new opening: a clickable photo stack. |
 | `/blogs` | `Blog.dc.html` | Listing redesign. |
 | `/blogs/[slug]` | `Post.dc.html` | Reading page redesign. |
@@ -64,7 +64,7 @@ Cards use 20–28px radius, 1px `#DCE3D2` borders, and lift 3px on hover. Touch 
 
 ### `/` Landing
 - Wordmark "Jake *the* Potato."
-- Intro: software engineer based in [CITY]. Designs systems and architecture, builds alongside AI agents, keeps hands on the keyboard for passion projects. Husband to the olenji; designated human of two cats, Jimmy and Hachi.
+- Intro: software engineer based in [CITY]. Designs systems and architecture, builds alongside AI agents, keeps hands on the keyboard for side projects. Husband to the olenji; designated human of two cats, Jimmy and Hachi.
 - Chips: Software engineer · Systems & architecture · Potato · + Olenji · + Jimmy · + Hachi.
 - Portrait placeholder plus two round cat photos. Use real photos, not stickers.
 - Door tiles: Work (skills: Systems design, Architecture, Agentic engineering, PHP · Laravel, Next.js · React) and Personal (Me, Family, Cats, Blog posts).
@@ -81,7 +81,7 @@ Cards use 20–28px radius, 1px `#DCE3D2` borders, and lift 3px on hover. Touch 
    - Skill chips filter the timeline, highlighting matching jobs and dimming the rest, with a "Show all" button.
    - The timeline is an expandable list (`aria-expanded`). The current job is open by default.
    - Below it is an education line.
-4. **Passion projects:** cards linking to `/work/[project]` with "How it's built, and why →", plus a "More on GitHub" card.
+4. **Side projects:** cards linking to `/work/[project]` with "How it's built, and why →", plus a "More on GitHub" card.
 5. **Contact band** and a link across to the personal side.
 
 ### `/work/[project]`
@@ -92,7 +92,7 @@ Cards use 20–28px radius, 1px `#DCE3D2` borders, and lift 3px on hover. Touch 
   - A blueprint diagram with guided tours ("A reader opens a post", "I publish a post") and an "Explore freely" mode.
   - Connecting lines animate during a tour; with `prefers-reduced-motion` they are solid instead.
   - A decision card shows Context / Decision / Trade-off.
-  - Data: `constants/diagrams/jakethepotato.json` (validated by `lib/schemas/system-diagram.ts`), in the same format phase 2 stores.
+  - Data: `constants/diagrams/thepotatoengineer.json` (validated by `lib/schemas/system-diagram.ts`), in the same format phase 2 stores.
 - **What I'd do differently:** two numbered cards with real lessons. This section is what keeps the page honest; don't ship it with placeholders.
 - Previous / next project.
 
@@ -114,21 +114,21 @@ Why it lives here and not on `/work`: on the profile page, a detailed diagram of
 
 ## Content rules
 
-- No phone number and no personal email on the site. Use a domain address (`hello@jakethepotato.dev` is a suggestion; set up forwarding first).
+- No phone number and no personal email on the site. Use a domain address (`hello@thepotatoengineer.com`; set up forwarding first).
 - CV on request only.
 - Don't showcase past employers' products as projects. Projects are my own work only.
 - Don't name freelance clients.
-- Percentages without absolute figures are acceptable (for example, "up to 50%").
+- Stay cautious about employers: name the company, but not internal products of the current employer, cost or revenue figures, or before/after metrics about an employer's processes. Those go in the CV only.
 - Skill tags on jobs must be honest. Only tag a job with what was actually used there.
 
 ## Open questions
 
-- A second passion project, or drop the placeholder card.
+- A second side project, or drop the placeholder card.
 - Are blog-fe and blog-api going to be public (for the "Source" button)?
 - Shelves (Life / Engineering) or a single blog stream?
 - What happens to the story chapters?
 - The architecture decisions' trade-offs are drafts written from the code. Rewrite them in my own words, and add the "What I'd do differently" lessons.
-- Domain move to `jakethepotato.dev`, and email forwarding.
+- Domain move to `thepotatoengineer.com` (bought 2026-12-12): DNS, Worker custom domain, and email forwarding.
 
 ## Implementation plan
 

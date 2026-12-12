@@ -1,10 +1,10 @@
 /**
- * Passion project pages (/work/[project]). Phase 1 keeps them in code; the shapes
+ * Side project pages (/work/[project]). Phase 1 keeps them in code; the shapes
  * match what phase 2 will store, including the diagram JSON.
  */
 
 import { SystemDiagramSchema, type SystemDiagram } from "@/lib/schemas/system-diagram";
-import jakethepotatoDiagram from "./diagrams/jakethepotato.json";
+import thepotatoengineerDiagram from "./diagrams/thepotatoengineer.json";
 import type { WorkLink } from "./work";
 
 export type ProjectFact = { label: string; value: string };
@@ -23,7 +23,7 @@ export type ProjectPage = {
 };
 
 export const PROJECT_PAGE_COPY = {
-  backLabel: "Work · Passion projects",
+  backLabel: "Work · Side projects",
   backHref: "/work",
   allWorkLabel: "All work",
   lessonsEyebrow: "In hindsight",
@@ -33,9 +33,9 @@ export const PROJECT_PAGE_COPY = {
 
 export const PROJECTS: ProjectPage[] = [
   {
-    id: "jakethepotato",
-    eyebrow: "Passion project · 2026—now",
-    title: "jakethepotato.dev",
+    id: "thepotatoengineer",
+    eyebrow: "Side project · 2026—now",
+    title: "thepotatoengineer.com",
     summary:
       "The site you're on. A personal blog and profile I design, build and run, end to end: a Laravel API and a Next.js front end, each in its own repository.",
     links: [
@@ -61,7 +61,7 @@ export const PROJECTS: ProjectPage[] = [
       intro:
         "Follow a request through the system. Every step is a decision, and every decision had a cost.",
       // Parsed so a bad edit to the JSON fails the build instead of the page.
-      diagram: SystemDiagramSchema.parse(jakethepotatoDiagram),
+      diagram: SystemDiagramSchema.parse(thepotatoengineerDiagram),
     },
     lessons: [],
   },

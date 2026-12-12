@@ -9,7 +9,7 @@ export default function Wordmark() {
     >
       <PotatoIcon aria-hidden="true" className="size-8 shrink-0 stroke-[1.6]" />
       <span>
-        Jake <span className="font-semibold italic">the</span> Potato
+        <span className="font-semibold italic">The</span> Potato Engineer
         <span className="text-accent">.</span>
       </span>
     </Link>
