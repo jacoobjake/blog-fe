@@ -9,10 +9,26 @@ import type { BlogHeaderElementProps } from "./types";
 
 export type { BlogHeaderElementProps } from "./types";
 
+const WORDS_PER_MINUTE = 200;
+
+/** Reading time from the words in every text element's `text` prop. */
+function estimateReadMinutes(nodes: { data: { props?: { text?: unknown } } }[]) {
+  let words = 0;
+
+  for (const node of nodes) {
+    const text = node.data.props?.text;
+    if (typeof text !== "string") continue;
+    words += text.replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length;
+  }
+
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
+
 const defaultProps: Partial<BlogHeaderElementProps> = {
   title: "Untitled Blog Post",
   description: "",
-  author_name: "Anonymous",
+  // No author_name default: Craft merges defaults into saved props, which would
+  // hide the legacy `author` prop older posts saved instead.
   author_bio: "",
   tags: [],
   created_at: "",
@@ -40,8 +56,9 @@ export const BlogHeaderElement: UserComponent<BlogHeaderElementProps> = ({
     actions: { setProp },
   } = useNode();
 
-  const { enabled } = useEditor((state) => ({
-    enabled: state.options.enabled
+  const { enabled, readMinutes } = useEditor((state) => ({
+    enabled: state.options.enabled,
+    readMinutes: estimateReadMinutes(Object.values(state.nodes)),
   }));
 
   useEffect(() => {
@@ -57,48 +74,80 @@ export const BlogHeaderElement: UserComponent<BlogHeaderElementProps> = ({
       ref={(ref) => {
         if (ref) connect(ref);
       }}
-      className={cn("mb-8 pb-6 border-b border-separator")}
+      className="mb-10 flex flex-col gap-10"
     >
-      {hero_src && (
-        <div className="w-full aspect-[21/9] overflow-hidden rounded-xl mb-6">
-          <img
-            src={hero_src}
-            alt={title}
-            className="w-full h-full object-cover"
-            style={{ objectPosition: hero_object_position }}
-          />
+      <div className="flex flex-col gap-4.5">
+        {tags[0] && (
+          <p className="m-0 text-[13px] font-bold uppercase tracking-[.12em] text-accent-strong">
+            {tags[0]}
+          </p>
+        )}
+        <div className="flex items-start justify-between gap-4">
+          <h1 className="m-0 font-serif text-[clamp(38px,5vw,56px)] font-bold leading-[1.1]">
+            {title}
+          </h1>
+          {enabled && is_published && (
+            <span className="mt-3 shrink-0 rounded-md bg-success/10 px-3 py-1 text-sm text-success">
+              Published
+            </span>
+          )}
         </div>
-      )}
-      <div className="flex items-center justify-between mb-2">
-        <h1 className="text-4xl font-bold">{title}</h1>
-        {enabled && is_published && (
-          <span className="px-3 py-1 bg-success/10 text-success text-sm rounded-md">
-            Published
-          </span>
+        {description && (
+          <p className="m-0 text-[21px] leading-[1.55] text-muted">
+            {description}
+          </p>
+        )}
+        <div className="flex items-center gap-3.5 pt-1.5">
+          <div
+            aria-hidden="true"
+            className="flex size-12 shrink-0 items-center justify-center rounded-full bg-potato font-bold text-highlight-foreground"
+          >
+            {author_name.charAt(0).toUpperCase()}
+          </div>
+          <div className="flex flex-col gap-0.5">
+            <span className="text-base font-semibold">{author_name}</span>
+            <span className="text-sm text-muted">
+              {created_at && (
+                <>
+                  <ClientDateTime date={created_at} format="date" />
+                  {" · "}
+                </>
+              )}
+              {readMinutes} min read
+            </span>
+          </div>
+        </div>
+        {/* The post page shows the bio and tags in its footer; the editor has no footer. */}
+        {enabled && author_bio && (
+          <p className="m-0 text-sm text-muted">{author_bio}</p>
+        )}
+        {enabled && tags.length > 0 && (
+          <div className="flex flex-wrap gap-1">
+            {tags.map((tag, index) => (
+              <span
+                key={index}
+                className="rounded-full bg-accent px-3 py-2 text-xs text-accent-foreground"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
         )}
       </div>
-      {description && <p className="text-lg text-muted mb-4">{description}</p>}
-      <div className="flex items-center gap-4 text-sm text-muted mb-2">
-        <span>By {author_name}</span>
-      </div>
-      {author_bio && (
-        <p className="text-sm text-muted mb-2">{author_bio}</p>
-      )}
-      {created_at && (
-        <div className="flex items-center gap-4 text-xs text-muted/70 mb-2">
-          <ClientDateTime date={created_at} />
-        </div>
-      )}
-      {tags && tags.length > 0 && (
-        <div className="flex gap-1">
-          {tags.map((tag, index) => (
-            <span
-              key={index}
-              className="px-3 py-2 bg-accent rounded-full text-xs text-accent-foreground"
-            >
-              {tag}
-            </span>
-          ))}
+      {hero_src && (
+        <div
+          className={cn(
+            "h-[clamp(240px,40vw,460px)] overflow-hidden rounded-[28px] bg-surface-secondary",
+            // Wider than the 720px reading column on the post page.
+            !enabled && "lg:-mx-40",
+          )}
+        >
+          <img
+            src={hero_src}
+            alt=""
+            className="size-full object-cover"
+            style={{ objectPosition: hero_object_position }}
+          />
         </div>
       )}
     </header>

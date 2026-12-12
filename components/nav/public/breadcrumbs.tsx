@@ -1,6 +1,6 @@
 "use client";
 
-import { NAV_ROUTES } from "@/constants";
+import { NAV_ROUTES, PUBLIC_HOME_ROUTE } from "@/constants";
 import { Crumb, generateCrumbs } from "@/lib/utils/route";
 import { useBreadcrumbContext } from "@/providers/breadcrumb-provider";
 import { Breadcrumbs } from "@heroui/react";
@@ -13,7 +13,10 @@ export function buildPublicCrumbs(pathname: string, pageLabel?: string | null) {
       ? { [pathname]: pageLabel }
       : undefined;
 
-  return generateCrumbs(pathname, NAV_ROUTES, { labelOverrides });
+  return generateCrumbs(pathname, NAV_ROUTES, {
+    labelOverrides,
+    home: PUBLIC_HOME_ROUTE,
+  });
 }
 
 export function PublicBreadcrumbsList({

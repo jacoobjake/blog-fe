@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blog — Jake the Potato</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap">
+<style>
+body{margin:0;background:#F4F7EE}
+a{color:inherit}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px -20px rgba(31,42,22,.45)}
+.navlink:hover{color:#4D7417}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: Figtree, system-ui, sans-serif; color: #1F2A16; background: #F4F7EE; display: flex; flex-direction: column">
+  <header style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px">
+    <a href="#home" style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 24px; text-decoration: none">Jake <span style="font-style: italic; font-weight: 600">the</span> Potato<span style="color: #5C8A1A">.</span></a>
+    <nav aria-label="Main" style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap"><a class="navlink" href="#work" style="text-decoration: none; font-size: 17px; font-weight: 500; color: #3F4A37; padding: 10px 4px; border-bottom: 2px solid transparent">Work</a><a class="navlink" href="#story" style="text-decoration: none; font-size: 17px; font-weight: 500; color: #3F4A37; padding: 10px 4px; border-bottom: 2px solid transparent">Our story</a><a class="navlink" href="#blog" style="text-decoration: none; font-size: 17px; font-weight: 600; color: #4D7417; padding: 10px 4px; border-bottom: 2px solid #5C8A1A">Blog</a>
+      <button aria-label="Toggle dark mode" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D5DCCB; background: #FFFFFF; color: #1F2A16; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button>
+    </nav>
+  </header>
+  <main style="display: flex; flex-direction: column; gap: 48px; padding: 24px 0 72px">
+    <section style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+        <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+          <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #4D7417">The blog</p>
+          <h1 style="margin: 0; font-family: 'Playfair Display', serif; font-size: clamp(40px, 5vw, 60px); line-height: 1.08; font-weight: 700">Stories &amp; notes</h1>
+          <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4A5541; max-width: 600px">Life with an olenji and two cats on one shelf, the engineering I'm thinking about on the other.</p>
+        </div>
+        <label style="flex: 0 1 340px; display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #C9D2BC; border-radius: 999px; padding: 0 18px; height: 52px; box-sizing: border-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6650" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search posts</span>
+          <input type="search" placeholder="Search posts" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 16px; color: #1F2A16">
+        </label>
+      </div>
+    </section>
+
+    <section style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+        <div role="tablist" aria-label="Shelf" style="display: flex; gap: 6px; padding: 6px; background: #E6ECDD; border-radius: 999px">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+            <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ subtags }}" as="s" hint-placeholder-count="4">
+            <a href="#tag" style="padding: 8px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #D5DCCB; font-size: 14px; font-weight: 500; text-decoration: none">{{ s }}</a>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px">
+      <a class="card" href="#post" style="display: flex; flex-wrap: wrap; text-decoration: none; background: #FFFFFF; border: 1px solid #DCE3D2; border-radius: 28px; overflow: hidden">
+        <div style="flex: 1 1 520px; min-height: 340px; background: {{ featured.bg }}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; letter-spacing: .08em; color: #4A5541; border-right: 2px dashed #9AA98A">[HERO IMAGE]</div>
+        <div style="flex: 1 1 380px; min-width: 0; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; justify-content: center">
+          <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{ featured.tagColor }}">Latest · {{ featured.shelf }}</p>
+          <h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: 36px; line-height: 1.15; font-weight: 600">{{ featured.title }}</h2>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5541">{{ featured.dek }}</p>
+          <p style="margin: 0; font-size: 15px; color: #5A6650">{{ featured.meta }}</p>
+        </div>
+      </a>
+    </section>
+
+    <section style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px">
+        <sc-for list="{{ posts }}" as="p" hint-placeholder-count="6">
+          <a class="card" href="#post" style="text-decoration: none; background: #FFFFFF; border: 1px solid #DCE3D2; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+            <div style="height: 190px; background: {{ p.bg }}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: #4A5541; border-bottom: 2px dashed #9AA98A">[HERO IMAGE]</div>
+            <div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
+              <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: {{ p.tagColor }}">{{ p.shelf }} · {{ p.tag }}</p>
+              <h3 style="margin: 0; font-size: 21px; line-height: 1.3; font-weight: 700">{{ p.title }}</h3>
+              <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4A5541">{{ p.dek }}</p>
+              <p style="margin: auto 0 0; padding-top: 6px; font-size: 14px; color: #5A6650">{{ p.meta }}</p>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px">
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+        <button style="flex: 1 1 240px; height: 56px; border-radius: 999px; border: 1px solid #C9D2BC; background: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; color: #1F2A16; cursor: pointer">Load more posts</button>
+      </div>
+    </section>
+
+    <section style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px">
+      <a class="card" href="#story" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; text-decoration: none; background: #FCE9D2; color: #2A1D10; border-radius: 28px; padding: 32px 40px">
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #9A4613">New here?</p>
+          <span style="font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 600">Start from the beginning: how a potato met an olenji</span>
+        </div>
+        <span style="padding: 14px 22px; border-radius: 999px; background: #2A1D10; color: #FFFFFF; font-weight: 600">Read our story →</span>
+      </a>
+    </section>
+  </main>
+  <footer style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: #5A6650; border-top: 1px solid #DCE3D2">
+    <span>© Jake the Potato · jakethepotato.dev</span>
+    <span><a href="#contact" style="color: #4D7417; font-weight: 600">[EMAIL]</a> · [GITHUB] · [LINKEDIN]</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const shelf = this.state && this.state.shelf ? this.state.shelf : 'All';
+    const LIFE = '#9A4613', ENG = '#4D7417';
+    const all = [
+      { shelf: 'Life', tag: 'Cats', title: 'Hachi, and the 八 on his forehead', dek: 'How our second cat got his name, and why Jimmy is still not impressed.', meta: '[DATE] · 4 min read', bg: '#FCE9D2', tagColor: LIFE },
+      { shelf: 'Engineering', tag: 'Architecture', title: 'GraphQL for reads, REST for writes', dek: 'Why this site splits its API in two, and what that bought me.', meta: '[DATE] · 7 min read', bg: '#E1E9D5', tagColor: ENG },
+      { shelf: 'Life', tag: 'Family', title: 'When the world paused', dek: 'Our first official day together was the first day of lockdown.', meta: '[DATE] · 5 min read', bg: '#FBE3C8', tagColor: LIFE },
+      { shelf: 'Engineering', tag: 'Agentic coding', title: '[Post: how I split work between agents and hand-written code]', dek: '[One-line summary]', meta: '[DATE] · [N] min read', bg: '#E1E9D5', tagColor: ENG },
+      { shelf: 'Life', tag: 'Family', title: 'Mr. & Mrs.', dek: 'Quiet, simple, and just ours.', meta: '[DATE] · 3 min read', bg: '#FCE9D2', tagColor: LIFE },
+      { shelf: 'Engineering', tag: 'Laravel', title: '[Engineering post title]', dek: '[One-line summary]', meta: '[DATE] · [N] min read', bg: '#E1E9D5', tagColor: ENG },
+      { shelf: 'Life', tag: 'Cats', title: '[Jimmy post title]', dek: '[One-line summary]', meta: '[DATE] · [N] min read', bg: '#FBE3C8', tagColor: LIFE }
+    ];
+    const list = shelf === 'All' ? all : all.filter((p) => p.shelf === shelf);
+    const subs = { All: ['Cats', 'Family', 'Architecture', 'Agentic coding', 'Laravel'], Life: ['Cats', 'Family'], Engineering: ['Architecture', 'Agentic coding', 'Laravel'] };
+    const base = 'height: 44px; padding: 0 20px; border-radius: 999px; border: 0; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;';
+    const tabs = ['All', 'Life', 'Engineering'].map((label) => ({
+      label, on: label === shelf ? 'true' : 'false',
+      style: base + (label === shelf ? ' background: #1F2A16; color: #FFFFFF' : ' background: transparent; color: #3F4A37'),
+      pick: () => this.setState({ shelf: label })
+    }));
+    return { tabs, subtags: subs[shelf], featured: list[0], posts: list.slice(1) };
+  }
+}
+</script>
+</body>
+</html>

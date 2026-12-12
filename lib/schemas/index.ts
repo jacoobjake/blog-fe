@@ -9,3 +9,6 @@ export * from "./asset";
 
 export type * from "./author-profile";
 export * from "./author-profile";
+
+export type * from "./system-diagram";
+export * from "./system-diagram";

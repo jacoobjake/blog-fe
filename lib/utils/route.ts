@@ -67,8 +67,11 @@ export function generateCrumbs(
   options?: {
     /** Override labels for specific hrefs (e.g. blog title on detail pages). */
     labelOverrides?: Record<string, string>;
+    /** Root route, prepended as the first crumb on every path except itself. */
+    home?: RouteConfig;
   },
 ): Crumb[] {
+  const home = options?.home;
   const crumbs: Crumb[] = [];
   const parts = pathname.split("/").filter(Boolean);
 
@@ -89,13 +92,15 @@ export function generateCrumbs(
     }
 
     const parentHref = i > 0 ? "/" + parts.slice(0, i).join("/") : "/";
-    const parentRoute = routes.find(
-      (route) =>
-        route.href === parentHref ||
-        matchesRoutePattern(parentHref, route.pattern),
-    );
+    const hasParent =
+      parentHref === home?.href ||
+      routes.some(
+        (route) =>
+          route.href === parentHref ||
+          matchesRoutePattern(parentHref, route.pattern),
+      );
 
-    if (!parentRoute) {
+    if (!hasParent) {
       continue;
     }
 
@@ -105,13 +110,12 @@ export function generateCrumbs(
     });
   }
 
-  const homeRoute = routes.find((route) => route.href === "/");
   if (
-    pathname !== "/" &&
-    homeRoute &&
-    !crumbs.some((crumb) => crumb.href === homeRoute.href)
+    home &&
+    pathname !== home.href &&
+    !crumbs.some((crumb) => crumb.href === home.href)
   ) {
-    crumbs.unshift({ label: homeRoute.label, href: homeRoute.href });
+    crumbs.unshift({ label: home.label, href: home.href });
   }
 
   return crumbs;

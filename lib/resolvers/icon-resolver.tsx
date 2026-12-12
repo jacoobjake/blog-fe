@@ -1,10 +1,18 @@
 import React from "react";
 import { IoHome } from "react-icons/io5";
-import { LuBook, LuUserPen, LuUsers } from "react-icons/lu";
+import {
+  LuBook,
+  LuBriefcase,
+  LuHeart,
+  LuUserPen,
+  LuUsers,
+} from "react-icons/lu";
 
 const iconMap = {
   IoHome,
   LuBook,
+  LuBriefcase,
+  LuHeart,
   LuUsers,
   LuUserPen,
 };

@@ -1,6 +1,7 @@
 import { ColorPickerField } from "@/components/forms/fields/color-picker";
 import { useNode } from "@craftjs/core";
-import { Input, Label, parseColor, Surface, TextField } from "@heroui/react";
+import { Button, Input, Label, parseColor, Surface, TextField } from "@heroui/react";
+import { chosenColor } from "../theme-color";
 import type { ContainerElementProps } from "./types";
 
 export const ContainerSettings = () => {
@@ -13,19 +14,32 @@ export const ContainerSettings = () => {
     padding: node.data.props.padding,
   }));
 
-  // Default to white if no background is set
-  const defaultColor = "#ffffff";
+  // The picker needs a colour to show; white stands in for "theme".
+  const pickerFallback = "#ffffff";
+  const isThemed = !chosenColor(backgroundColor);
 
   return (
     <Surface className="space-y-4">
       <ColorPickerField
-        color={parseColor(backgroundColor || defaultColor)}
+        color={parseColor(chosenColor(backgroundColor) ?? pickerFallback)}
         setColor={(color) =>
           setProp((props: ContainerElementProps) => {
             props.backgroundColor = color.toString("css");
           })
         }
       />
+      <Button
+        size="sm"
+        variant="secondary"
+        isDisabled={isThemed}
+        onPress={() =>
+          setProp((props: ContainerElementProps) => {
+            props.backgroundColor = undefined;
+          })
+        }
+      >
+        {isThemed ? "Following theme colour" : "Use theme colour"}
+      </Button>
       <TextField type="number">
         <Label>Padding</Label>
         <Input

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>jakethepotato.dev — Jake the Potato</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap">
+<style>
+body{margin:0;background:#F4F7EE}
+a{color:inherit}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px -20px rgba(31,42,22,.45)}
+.navlink:hover{color:#4D7417}
+.bp{background-color:#17200F;background-image:linear-gradient(rgba(201,227,154,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(201,227,154,.07) 1px,transparent 1px);background-size:28px 28px}
+.edge{stroke:#3E4E33;stroke-width:2;transition:stroke .3s ease}
+.edge.on{stroke:#C9E39A;stroke-width:3;stroke-dasharray:9 9;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+@media (prefers-reduced-motion: reduce){.edge.on{animation:none;stroke-dasharray:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: Figtree, system-ui, sans-serif; color: #1F2A16; background: #F4F7EE; display: flex; flex-direction: column">
+  <header style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px">
+    <a href="#home" style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 24px; text-decoration: none">Jake <span style="font-style: italic; font-weight: 600">the</span> Potato<span style="color: #5C8A1A">.</span></a>
+    <nav aria-label="Main" style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap"><a class="navlink" href="#work" style="text-decoration: none; font-size: 17px; font-weight: 600; color: #4D7417; padding: 10px 4px; border-bottom: 2px solid #5C8A1A">Work</a><a class="navlink" href="#story" style="text-decoration: none; font-size: 17px; font-weight: 500; color: #3F4A37; padding: 10px 4px; border-bottom: 2px solid transparent">Our story</a><a class="navlink" href="#blog" style="text-decoration: none; font-size: 17px; font-weight: 500; color: #3F4A37; padding: 10px 4px; border-bottom: 2px solid transparent">Blog</a>
+      <button aria-label="Toggle dark mode" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D5DCCB; background: #FFFFFF; color: #1F2A16; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button>
+    </nav>
+  </header>
+  <main style="display: flex; flex-direction: column; gap: 72px; padding: 16px 0 72px">
+    <section style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px">
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <a href="#work" style="align-self: flex-start; font-size: 16px; font-weight: 600; color: #4D7417; text-decoration: none; padding: 10px 0">← Work · Passion projects</a>
+        <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #4D7417">Passion project · [YEAR]—now</p>
+        <h1 style="margin: 0; font-family: 'Playfair Display', serif; font-size: clamp(40px, 5vw, 64px); line-height: 1.08; font-weight: 700">jakethepotato.dev</h1>
+        <p style="margin: 0; font-size: 20px; line-height: 1.6; color: #4A5541; max-width: 760px">The site you're on. A personal blog and profile I design, build and run by hand, end to end. Deliberately small, deliberately boring where it can be.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a href="#home" style="padding: 14px 22px; border-radius: 999px; background: #1F2A16; color: #FFFFFF; text-decoration: none; font-weight: 600">Visit the site</a>
+          <a href="https://github.com/jacoobjake" style="padding: 14px 22px; border-radius: 999px; background: #FFFFFF; border: 1px solid #C9D2BC; text-decoration: none; font-weight: 600">[Source on GitHub]</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px 32px; padding: 24px 0 0; border-top: 1px solid #DCE3D2; margin-top: 8px">
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A6650">My role</span><span style="font-size: 16px; line-height: 1.5">Everything: design, API, front end, hosting</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A6650">Stack</span><span style="font-size: 16px; line-height: 1.5">Laravel 12 · GraphQL · Next.js 16 · Cloudflare Workers</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A6650">Scale</span><span style="font-size: 16px; line-height: 1.5">One author, a small audience, posts change rarely</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A6650">Constraint</span><span style="font-size: 16px; line-height: 1.5">Has to run itself between the evenings I have spare</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px"><div style="height: 440px; border-radius: 28px; background: #DCE4CF; border: 2px dashed #9AA98A; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; letter-spacing: .08em; color: #4A5541; ">[SCREENSHOT: HOMEPAGE + EDITOR]</div></section>
+
+    <section id="architecture" style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px">
+      <div style="display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #4D7417">Under the hood</p>
+          <h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: clamp(30px, 3.4vw, 40px); font-weight: 600">How this site is built, and why</h2>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5541; max-width: 720px">Follow a request through the system. Every step is a decision, and every decision had a cost.</p>
+        </div>
+        <div class="bp" style="border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 22px; color: #E9F0DE">
+          <div role="tablist" aria-label="Walk-through" style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ scenarios }}" as="s" hint-placeholder-count="3">
+              <button role="tab" aria-selected="{{ s.on }}" onClick="{{ s.pick }}" style="{{ s.style }}">{{ s.label }}</button>
+            </sc-for>
+          </div>
+          <div style="overflow-x: auto">
+            <div style="position: relative; min-width: 860px; aspect-ratio: 1000 / 560">
+              <svg viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><line x1="90" y1="224" x2="300" y2="224" class="{{ edges.e1 }}" vector-effect="non-scaling-stroke"></line><line x1="300" y1="224" x2="520" y2="123" class="{{ edges.e2 }}" vector-effect="non-scaling-stroke"></line><line x1="520" y1="123" x2="730" y2="224" class="{{ edges.e3 }}" vector-effect="non-scaling-stroke"></line><line x1="730" y1="224" x2="920" y2="224" class="{{ edges.e4 }}" vector-effect="non-scaling-stroke"></line><line x1="90" y1="437" x2="300" y2="437" class="{{ edges.e5 }}" vector-effect="non-scaling-stroke"></line><line x1="300" y1="437" x2="520" y2="325" class="{{ edges.e6 }}" vector-effect="non-scaling-stroke"></line><line x1="520" y1="325" x2="730" y2="224" class="{{ edges.e7 }}" vector-effect="non-scaling-stroke"></line><line x1="730" y1="224" x2="730" y2="437" class="{{ edges.e8 }}" vector-effect="non-scaling-stroke"></line><line x1="300" y1="437" x2="300" y2="224" class="{{ edges.e9 }}" vector-effect="non-scaling-stroke"></line></svg>
+              <button onClick="{{ nodes.reader.pick }}" aria-pressed="{{ nodes.reader.on }}" style="position: absolute; left: 9%; top: 40%; transform: translate(-50%, -50%); width: 15%; min-height: 62px; padding: 10px 8px; border-radius: 16px; font: inherit; text-align: center; cursor: pointer; transition: background .3s ease, color .3s ease, opacity .3s ease, box-shadow .3s ease, border-color .3s ease; {{ nodes.reader.style }}"><span style="display: block; font-size: 15px; font-weight: 700">Readers</span><span style="display: block; font-size: 12px; margin-top: 3px; opacity: .75">browser</span></button><button onClick="{{ nodes.author.pick }}" aria-pressed="{{ nodes.author.on }}" style="position: absolute; left: 9%; top: 78%; transform: translate(-50%, -50%); width: 15%; min-height: 62px; padding: 10px 8px; border-radius: 16px; font: inherit; text-align: center; cursor: pointer; transition: background .3s ease, color .3s ease, opacity .3s ease, box-shadow .3s ease, border-color .3s ease; {{ nodes.author.style }}"><span style="display: block; font-size: 15px; font-weight: 700">Me, writing</span><span style="display: block; font-size: 12px; margin-top: 3px; opacity: .75">admin</span></button><button onClick="{{ nodes.next.pick }}" aria-pressed="{{ nodes.next.on }}" style="position: absolute; left: 30%; top: 40%; transform: translate(-50%, -50%); width: 15%; min-height: 62px; padding: 10px 8px; border-radius: 16px; font: inherit; text-align: center; cursor: pointer; transition: background .3s ease, color .3s ease, opacity .3s ease, box-shadow .3s ease, border-color .3s ease; {{ nodes.next.style }}"><span style="display: block; font-size: 15px; font-weight: 700">Next.js 16</span><span style="display: block; font-size: 12px; margin-top: 3px; opacity: .75">Cloudflare Workers</span></button><button onClick="{{ nodes.editor.pick }}" aria-pressed="{{ nodes.editor.on }}" style="position: absolute; left: 30%; top: 78%; transform: translate(-50%, -50%); width: 15%; min-height: 62px; padding: 10px 8px; border-radius: 16px; font: inherit; text-align: center; cursor: pointer; transition: background .3s ease, color .3s ease, opacity .3s ease, box-shadow .3s ease, border-color .3s ease; {{ nodes.editor.style }}"><span style="display: block; font-size: 15px; font-weight: 700">Block editor</span><span style="display: block; font-size: 12px; margin-top: 3px; opacity: .75">Craft.js</span></button><button onClick="{{ nodes.gql.pick }}" aria-pressed="{{ nodes.gql.on }}" style="position: absolute; left: 52%; top: 22%; transform: translate(-50%, -50%); width: 15%; min-height: 62px; padding: 10px 8px; border-radius: 16px; font: inherit; text-align: center; cursor: pointer; transition: background .3s ease, color .3s ease, opacity .3s ease, box-shadow .3s ease, border-color .3s ease; {{ nodes.gql.style }}"><span style="display: block; font-size: 15px; font-weight: 700">GraphQL</span><span style="display: block; font-size: 12px; margin-top: 3px; opacity: .75">all reads</span></button><button onClick="{{ nodes.rest.pick }}" aria-pressed="{{ nodes.rest.on }}" style="position: absolute; left: 52%; top: 58%; transform: translate(-50%, -50%); width: 15%; min-height: 62px; padding: 10px 8px; border-radius: 16px; font: inherit; text-align: center; cursor: pointer; transition: background .3s ease, color .3s ease, opacity .3s ease, box-shadow .3s ease, border-color .3s ease; {{ nodes.rest.style }}"><span style="display: block; font-size: 15px; font-weight: 700">REST</span><span style="display: block; font-size: 12px; margin-top: 3px; opacity: .75">all writes</span></button><button onClick="{{ nodes.laravel.pick }}" aria-pressed="{{ nodes.laravel.on }}" style="position: absolute; left: 73%; top: 40%; transform: translate(-50%, -50%); width: 15%; min-height: 62px; padding: 10px 8px; border-radius: 16px; font: inherit; text-align: center; cursor: pointer; transition: background .3s ease, color .3s ease, opacity .3s ease, box-shadow .3s ease, border-color .3s ease; {{ nodes.laravel.style }}"><span style="display: block; font-size: 15px; font-weight: 700">Laravel 12</span><span style="display: block; font-size: 12px; margin-top: 3px; opacity: .75">API</span></button><button onClick="{{ nodes.auth.pick }}" aria-pressed="{{ nodes.auth.on }}" style="position: absolute; left: 73%; top: 78%; transform: translate(-50%, -50%); width: 15%; min-height: 62px; padding: 10px 8px; border-radius: 16px; font: inherit; text-align: center; cursor: pointer; transition: background .3s ease, color .3s ease, opacity .3s ease, box-shadow .3s ease, border-color .3s ease; {{ nodes.auth.style }}"><span style="display: block; font-size: 15px; font-weight: 700">Sanctum + roles</span><span style="display: block; font-size: 12px; margin-top: 3px; opacity: .75">permissions</span></button><button onClick="{{ nodes.db.pick }}" aria-pressed="{{ nodes.db.on }}" style="position: absolute; left: 92%; top: 40%; transform: translate(-50%, -50%); width: 15%; min-height: 62px; padding: 10px 8px; border-radius: 16px; font: inherit; text-align: center; cursor: pointer; transition: background .3s ease, color .3s ease, opacity .3s ease, box-shadow .3s ease, border-color .3s ease; {{ nodes.db.style }}"><span style="display: block; font-size: 15px; font-weight: 700">SQLite</span><span style="display: block; font-size: 12px; margin-top: 3px; opacity: .75">one file</span></button>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px">
+            <sc-if value="{{ guided }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; align-items: center; gap: 10px">
+                <button onClick="{{ prev }}" aria-label="Previous step" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #4B5C3E; background: transparent; color: #E9F0DE; font-size: 18px; cursor: pointer">←</button>
+                <div style="display: flex; gap: 6px"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><span style="{{ d }}"></span></sc-for></div>
+                <button onClick="{{ next }}" aria-label="Next step" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #C9E39A; color: #17200F; font: inherit; font-weight: 700; cursor: pointer">{{ nextLabel }}</button>
+              </div>
+            </sc-if>
+            <p aria-live="polite" style="margin: 0; flex: 1 1 360px; font-size: 17px; line-height: 1.5; color: #E9F0DE"><strong style="color: #C9E39A">{{ stepLabel }}</strong> {{ caption }}</p>
+          </div>
+          <div style="background: #F4F7EE; color: #1F2A16; border-radius: 22px; padding: 26px 28px; display: flex; flex-direction: column; gap: 18px">
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px">
+              <span style="font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #FFFFFF; background: #1F2A16; padding: 5px 10px; border-radius: 999px">Decision</span>
+              <h3 style="margin: 0; font-size: 22px; font-weight: 700">{{ adr.title }}</h3>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px 28px">
+              <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A6650">Context</span><span style="font-size: 16px; line-height: 1.6">{{ adr.context }}</span></div>
+              <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #4D7417">Decision</span><span style="font-size: 16px; line-height: 1.6">{{ adr.decision }}</span></div>
+              <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #9A4613">Trade-off</span><span style="font-size: 16px; line-height: 1.6">{{ adr.tradeoff }}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px">
+      <div style="display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #9A4613">In hindsight</p>
+          <h2 style="margin: 0; font-family: 'Playfair Display', serif; font-size: clamp(30px, 3.4vw, 40px); font-weight: 600">What I'd do differently</h2>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A5541; max-width: 720px">[One or two honest notes. A decision you'd reverse, or something that cost more than expected.]</p>
+        </div>
+        <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px">
+          <li style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE3D2; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 600; color: #9A4613; line-height: 1">01</span>
+            <h3 style="margin: 0; font-size: 19px; font-weight: 700">[A decision I'd reverse]</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A5541">[What you chose, what it cost in practice, and what you'd pick now.]</p>
+          </li>
+
+          <li style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE3D2; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 600; color: #9A4613; line-height: 1">02</span>
+            <h3 style="margin: 0; font-size: 19px; font-weight: 700">[Something that surprised me]</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A5541">[A problem you didn't see coming, and how you handled it.]</p>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <section style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; border-top: 1px solid #DCE3D2">
+        <a class="card" href="#work" style="flex: 1 1 280px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE3D2; border-radius: 22px; padding: 22px 24px; text-decoration: none; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A6650">Back</span><span style="font-size: 19px; font-weight: 700">← All work</span></a>
+        <a class="card" href="#project" style="flex: 1 1 280px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE3D2; border-radius: 22px; padding: 22px 24px; text-decoration: none; display: flex; flex-direction: column; gap: 6px; text-align: right">
+          <span style="font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5A6650">Next project</span><span style="font-size: 19px; font-weight: 700">[PASSION PROJECT] →</span></a>
+      </div>
+    </section>
+  </main>
+  <footer style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: #5A6650; border-top: 1px solid #DCE3D2">
+    <span>© Jake the Potato · jakethepotato.dev</span>
+    <span><a href="mailto:hello@jakethepotato.dev" style="color: #4D7417; font-weight: 600">hello@jakethepotato.dev</a> · <a href="https://github.com/jacoobjake">GitHub</a> · <a href="https://linkedin.com/in/jake-yin">LinkedIn</a></span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3250}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const mode = st.mode || 'read';
+    const step = st.step || 0;
+    const sel = st.sel || 'gql';
+    const A = {
+      cache: ['Pre-built pages, refreshed on publish', 'Almost every visit is someone reading; posts change rarely.', 'Build post pages ahead of time. Publishing refreshes the affected pages immediately, with an hourly refresh as a safety net.', 'Cache invalidation becomes my job: one more thing that can go stale if I get it wrong.'],
+      cloudflare: ['Next.js on Cloudflare Workers', 'A personal site should cost close to nothing to host and be fast wherever readers are.', 'Run the Next.js front end on Cloudflare Workers through OpenNext.', 'Workers are not a full Node.js server, so some libraries and APIs are off the table.'],
+      gql: ['One GraphQL endpoint for every read', 'Pages need different slices of the same data: lists, details, authors, tags.', 'All reads go through GraphQL (Lighthouse); each page asks for exactly the fields it uses.', 'Two API styles to maintain, and GraphQL responses are harder to cache than plain GET URLs.'],
+      scope: ['Visibility lives in the schema', 'Drafts must never leak into public lists, whoever is asking.', 'Scope what each user can see in the schema and a shared query builder, not inside individual resolvers.', 'One rule covers every list, so a mistake there is a mistake everywhere. Feature tests guard it.'],
+      sqlite: ['SQLite: a single file', 'One writer, modest traffic, and no appetite for running a database server.', 'Use SQLite as the default database.', 'One write at a time. If that ever matters, Laravel moves to MySQL with a config change.'],
+      editor: ['A block editor, stored compressed', 'Posts mix text, photos and multi-column layouts.', 'Write in a Craft.js block editor; save the result as JSON compressed with lz-string.', 'Compressed content cannot be searched in the database, so search covers titles, authors and tags.'],
+      rest: ['Plain REST for every write', 'Writes need validation, permissions and obvious failure modes.', 'Every create, update and delete is a REST route under /api/admin.', 'Anyone working on it learns two conventions: GraphQL to read, REST to write.'],
+      authz: ['Permissions declared on the route', 'Four roles with different powers: superadmin, admin, editor and author.', 'Sanctum sessions plus Spatie roles. Each route declares its permission in middleware; controllers never check it themselves.', 'A route that forgets its middleware is open, so the convention has to be held in review and tests.'],
+      revalidate: ['Refresh exactly what changed', 'Pre-built pages must not show the old version after I publish.', 'After a successful save, the admin tells Next.js to rebuild that post and the blog list.', 'Changes made outside the admin wait for the hourly refresh.']
+    };
+    const S = {
+      read: { label: 'A reader opens a post', steps: [
+        { n: ['reader', 'next'], e: ['e1'], a: 'cache', c: 'A reader opens a post.' },
+        { n: ['next'], e: [], a: 'cloudflare', c: 'Next.js on Cloudflare answers with a page built ahead of time.' },
+        { n: ['next', 'gql'], e: ['e2'], a: 'gql', c: 'When a page needs rebuilding, Next.js asks GraphQL for exactly what it needs.' },
+        { n: ['gql', 'laravel'], e: ['e3'], a: 'scope', c: 'Laravel resolves the query, with visibility scoped in the schema.' },
+        { n: ['laravel', 'db'], e: ['e4'], a: 'sqlite', c: 'The data comes from a single SQLite file.' } ] },
+      publish: { label: 'I publish a post', steps: [
+        { n: ['author', 'editor'], e: ['e5'], a: 'editor', c: 'I write the post in the block editor.' },
+        { n: ['editor', 'rest'], e: ['e6'], a: 'rest', c: 'Saving sends one REST request.' },
+        { n: ['rest', 'laravel', 'auth'], e: ['e7', 'e8'], a: 'authz', c: 'Laravel checks my session and role before anything is written.' },
+        { n: ['laravel', 'db'], e: ['e4'], a: 'sqlite', c: 'The post is stored.' },
+        { n: ['editor', 'next', 'reader'], e: ['e9', 'e1'], a: 'revalidate', c: 'Next.js rebuilds the post and the list, so readers see it straight away.' } ] },
+      explore: { label: 'Explore freely', steps: [] }
+    };
+    const NA = { reader: 'cache', author: 'editor', next: 'cloudflare', editor: 'editor', gql: 'gql', rest: 'rest', laravel: 'scope', auth: 'authz', db: 'sqlite' };
+    const guided = mode !== 'explore';
+    const steps = S[mode].steps;
+    const cur = guided ? steps[Math.min(step, steps.length - 1)] : null;
+    const seen = {};
+    if (guided) steps.slice(0, step).forEach((s) => s.n.forEach((k) => { seen[k] = true; }));
+    const nodes = {};
+    Object.keys(NA).forEach((k) => {
+      const active = guided ? cur.n.indexOf(k) >= 0 : k === sel;
+      const look = active ? 'background: #C9E39A; color: #17200F; border: 2px solid #C9E39A; box-shadow: 0 0 0 6px rgba(201,227,154,.18), 0 0 28px rgba(201,227,154,.35)'
+        : (guided && seen[k]) ? 'background: #24321A; color: #E9F0DE; border: 2px solid #7E9A5A'
+        : guided ? 'background: #1D2814; color: #A9B69A; border: 2px solid #34432A; opacity: .6'
+        : 'background: #24321A; color: #E9F0DE; border: 2px solid #4B5C3E';
+      nodes[k] = { style: look, on: active ? 'true' : 'false', pick: () => this.setState({ mode: 'explore', sel: k }) };
+    });
+    const edges = {};
+    ['e1','e2','e3','e4','e5','e6','e7','e8','e9'].forEach((e) => { edges[e] = guided && cur.e.indexOf(e) >= 0 ? 'edge on' : 'edge'; });
+    const a = A[guided ? cur.a : NA[sel]];
+    const last = guided && step >= steps.length - 1;
+    const scenarios = ['read', 'publish', 'explore'].map((m) => ({ label: S[m].label, on: m === mode ? 'true' : 'false',
+      pick: () => this.setState({ mode: m, step: 0 }),
+      style: 'min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;' +
+        (m === mode ? ' background: #C9E39A; color: #17200F; border: 1px solid #C9E39A' : ' background: transparent; color: #E9F0DE; border: 1px solid #4B5C3E') }));
+    return {
+      scenarios, nodes, edges, guided,
+      adr: { title: a[0], context: a[1], decision: a[2], tradeoff: a[3] },
+      dots: guided ? steps.map((s, i) => 'width: ' + (i === step ? 22 : 8) + 'px; height: 8px; border-radius: 999px; transition: width .3s ease; background: ' + (i <= step ? '#C9E39A' : '#3E4E33')) : [],
+      stepLabel: guided ? 'Step ' + (step + 1) + ' of ' + steps.length + '.' : 'Exploring.',
+      caption: guided ? cur.c : 'Tap any box to see the decision behind it.',
+      nextLabel: last ? 'Start again' : 'Next step →',
+      next: () => this.setState({ step: last ? 0 : step + 1 }),
+      prev: () => this.setState({ step: Math.max(0, step - 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

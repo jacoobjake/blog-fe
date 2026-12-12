@@ -47,37 +47,54 @@
 .default,
 [data-theme="light"],
 [data-theme="default"] {
-  /* Theme Colors (Light Mode) */
-  --accent: oklch(55.33% 0.1467 129.46);
-  --accent-foreground: oklch(99.11% 0 0);
-  --background: oklch(97.02% 0.0148 129.46);
-  --border: oklch(90% 0.0148 129.46);
+  /* Theme Colors (Light Mode): "Light burlap" palette, see docs/redesign/mockups/Palettes.html (G2) */
+  --accent: #5b3a24; /* espresso: buttons and filled controls */
+  --accent-foreground: #f7eedc;
+  --background: #f7f0e3; /* oat */
+  --border: #e4d7c0;
   --danger: oklch(65.32% 0.2397 10.82);
   --danger-foreground: oklch(99.11% 0 0);
-  --default: oklch(94% 0.0148 129.46);
-  --default-foreground: oklch(21.03% 0.0059 129.46);
-  --field-background: oklch(100% 0.0074 129.46);
-  --field-foreground: oklch(21.03% 0.0148 129.46);
-  --field-placeholder: oklch(55.17% 0.0296 129.46);
-  --focus: oklch(55.33% 0.1467 129.46);
-  --foreground: oklch(21.03% 0.0148 129.46);
-  --muted: oklch(55.17% 0.0296 129.46);
-  --overlay: oklch(100% 0.0044 129.46);
-  --overlay-foreground: oklch(21.03% 0.0148 129.46);
-  --scrollbar: oklch(87.1% 0.0148 129.46);
-  --segment: oklch(100% 0.0148 129.46);
-  --segment-foreground: oklch(21.03% 0.0148 129.46);
-  --separator: oklch(92% 0.0148 129.46);
+  --default: #eee2cc;
+  --default-foreground: #2b1f14;
+  --field-background: #fffbf4;
+  --field-foreground: #2b1f14;
+  --field-placeholder: #6e5a43;
+  --focus: #7a4e14;
+  --foreground: #2b1f14;
+  --muted: #6e5a43;
+  --overlay: #fffbf4;
+  --overlay-foreground: #2b1f14;
+  --scrollbar: #cdb99a;
+  --segment: #fffbf4;
+  --segment-foreground: #2b1f14;
+  --separator: #eadfcb;
   --success: oklch(73.29% 0.1992 135.89);
   --success-foreground: oklch(21.03% 0.0059 135.89);
-  --surface: oklch(100% 0.0074 129.46);
-  --surface-foreground: oklch(21.03% 0.0148 129.46);
-  --surface-secondary: oklch(95.24% 0.0118 129.46);
-  --surface-secondary-foreground: oklch(21.03% 0.0148 129.46);
-  --surface-tertiary: oklch(93.73% 0.0118 129.46);
-  --surface-tertiary-foreground: oklch(21.03% 0.0148 129.46);
+  --surface: #fffbf4;
+  --surface-foreground: #2b1f14;
+  --surface-secondary: #eee2cc; /* burlap tan */
+  --surface-secondary-foreground: #2b1f14;
+  --surface-tertiary: #e8dabf;
+  --surface-tertiary-foreground: #2b1f14;
   --warning: oklch(78.19% 0.1632 57.41);
   --warning-foreground: oklch(21.03% 0.0059 57.41);
+
+  /* Site palette additions (redesign, see docs/redesign/README.md) */
+  --accent-strong: #7a4e14; /* ochre-brown: accent as text and links; 6.3:1 on background */
+  --highlight: #e0bc85; /* tan-ochre: active states on dark panels */
+  --highlight-foreground: #2b1f14;
+  --inverse: #2b1f14; /* dark bands, e.g. the contact panel */
+  --inverse-foreground: #f7f0e3;
+  --inverse-muted: #d6c6ac;
+  --blueprint: #2a2018; /* "Under the hood" diagram panel */
+  --blueprint-foreground: #f2e8d5;
+  --blueprint-border: #5e4b37;
+  --blueprint-muted: #bba88c;
+  --warm: #f0dfc3; /* personal-side panels */
+  --warm-foreground: oklch(24.31% 0.0304 65.57);
+  --rust: oklch(49.55% 0.1271 46.74); /* personal-side eyebrows and labels */
+  --potato: oklch(87.08% 0.0662 88.97);
+  --olenji: oklch(83.66% 0.1165 66.29);
 
   /* Border Radius */
   --radius: 0.5rem;
@@ -92,41 +109,85 @@
 .dark,
 [data-theme="dark"] {
   color-scheme: dark;
-  /* Theme Colors (Dark Mode) */
-  --accent: oklch(55.33% 0.1467 129.46);
-  --accent-foreground: oklch(99.11% 0 0);
-  --background: oklch(12% 0.0148 129.46);
-  --border: oklch(28% 0.0148 129.46);
+  /* Theme Colors (Dark Mode): "Light burlap" palette (G2) */
+  --accent: #c9a06a;
+  --accent-foreground: #1a140f;
+  --background: #1a140f;
+  --border: #3d3226;
   --danger: oklch(59.4% 0.2025 9.71);
   --danger-foreground: oklch(99.11% 0 0);
-  --default: oklch(27.4% 0.0148 129.46);
-  --default-foreground: oklch(99.11% 0 0);
-  --field-background: oklch(21.03% 0.0296 129.46);
-  --field-foreground: oklch(99.11% 0.0148 129.46);
-  --field-placeholder: oklch(70.5% 0.0296 129.46);
-  --focus: oklch(55.33% 0.1467 129.46);
-  --foreground: oklch(99.11% 0.0148 129.46);
-  --muted: oklch(70.5% 0.0296 129.46);
-  --overlay: oklch(21.03% 0.0296 129.46);
-  --overlay-foreground: oklch(99.11% 0.0148 129.46);
-  --scrollbar: oklch(70.5% 0.0148 129.46);
-  --segment: oklch(39.64% 0.0148 129.46);
-  --segment-foreground: oklch(99.11% 0.0148 129.46);
-  --separator: oklch(25% 0.0148 129.46);
+  --default: #2d241b;
+  --default-foreground: #f4eada;
+  --field-background: #241c15;
+  --field-foreground: #f4eada;
+  --field-placeholder: #b8a58a;
+  --focus: #c9a06a;
+  --foreground: #f4eada;
+  --muted: #b8a58a;
+  --overlay: #241c15;
+  --overlay-foreground: #f4eada;
+  --scrollbar: #554636;
+  --segment: #3d3226;
+  --segment-foreground: #f4eada;
+  --separator: #31281f;
   --success: oklch(73.29% 0.1992 135.89);
   --success-foreground: oklch(21.03% 0.0059 135.89);
-  --surface: oklch(21.03% 0.0296 129.46);
-  --surface-foreground: oklch(99.11% 0.0148 129.46);
-  --surface-secondary: oklch(25.7% 0.0222 129.46);
-  --surface-secondary-foreground: oklch(99.11% 0.0148 129.46);
-  --surface-tertiary: oklch(27.21% 0.0222 129.46);
-  --surface-tertiary-foreground: oklch(99.11% 0.0148 129.46);
+  --surface: #241c15;
+  --surface-foreground: #f4eada;
+  --surface-secondary: #2d241b;
+  --surface-secondary-foreground: #f4eada;
+  --surface-tertiary: #332920;
+  --surface-tertiary-foreground: #f4eada;
   --warning: oklch(82.03% 0.1429 61.42);
   --warning-foreground: oklch(21.03% 0.0059 61.42);
+
+  /* Site palette additions (redesign) */
+  --accent-strong: #e0bc85;
+  --highlight: #e0bc85;
+  --highlight-foreground: #1a140f;
+  --inverse: #f4eada;
+  --inverse-foreground: #2b1f14;
+  --inverse-muted: #6e5a43;
+  --blueprint: #201912;
+  --blueprint-foreground: #f2e8d5;
+  --blueprint-border: #5e4b37;
+  --blueprint-muted: #bba88c;
+  --warm: oklch(29.92% 0.0357 65.75);
+  --warm-foreground: oklch(92.51% 0.037 72.61);
+  --rust: oklch(83.66% 0.1165 66.29);
+  --potato: oklch(87.08% 0.0662 88.97);
+  --olenji: oklch(83.66% 0.1165 66.29);
+}
+
+/* Expose the site palette additions as Tailwind colours (bg-highlight, text-rust, ...). */
+@theme inline {
+  --color-accent-strong: var(--accent-strong);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-blueprint: var(--blueprint);
+  --color-blueprint-foreground: var(--blueprint-foreground);
+  --color-blueprint-border: var(--blueprint-border);
+  --color-blueprint-muted: var(--blueprint-muted);
+  --color-warm: var(--warm);
+  --color-warm-foreground: var(--warm-foreground);
+  --color-rust: var(--rust);
+  --color-potato: var(--potato);
+  --color-olenji: var(--olenji);
 }
 
 @theme {
   --animate-scroll-prompt: scrollPrompt 1.5s ease-in-out infinite;
+  /* Dashes travelling along an active line in the system diagram. */
+  --animate-diagram-flow: diagramFlow 0.7s linear infinite;
+
+  @keyframes diagramFlow {
+    to {
+      stroke-dashoffset: -18;
+    }
+  }
 
   @keyframes scrollPrompt {
     0% {
@@ -159,6 +220,24 @@
     100% {
       opacity: 0;
       transform: translateY(12px);
+    }
+  }
+
+  --animate-wave: wave 0.9s ease;
+
+  @keyframes wave {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    25% {
+      transform: rotate(14deg);
+    }
+    50% {
+      transform: rotate(-8deg);
+    }
+    75% {
+      transform: rotate(10deg);
     }
   }
 

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Our story — Jake the Potato</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap">
+<style>
+body{margin:0;background:#F4F7EE}
+a{color:inherit}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px -20px rgba(31,42,22,.45)}
+.navlink:hover{color:#4D7417}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: Figtree, system-ui, sans-serif; color: #1F2A16; background: #F4F7EE; display: flex; flex-direction: column">
+  <header style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px">
+    <a href="#home" style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 24px; text-decoration: none">Jake <span style="font-style: italic; font-weight: 600">the</span> Potato<span style="color: #5C8A1A">.</span></a>
+    <nav aria-label="Main" style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap"><a class="navlink" href="#work" style="text-decoration: none; font-size: 17px; font-weight: 500; color: #3F4A37; padding: 10px 4px; border-bottom: 2px solid transparent">Work</a><a class="navlink" href="#story" style="text-decoration: none; font-size: 17px; font-weight: 600; color: #4D7417; padding: 10px 4px; border-bottom: 2px solid #5C8A1A">Our story</a><a class="navlink" href="#blog" style="text-decoration: none; font-size: 17px; font-weight: 500; color: #3F4A37; padding: 10px 4px; border-bottom: 2px solid transparent">Blog</a>
+      <button aria-label="Toggle dark mode" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D5DCCB; background: #FFFFFF; color: #1F2A16; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button>
+    </nav>
+  </header>
+  <main style="display: flex; flex-direction: column; gap: 56px; padding: 24px 0 72px">
+    <section style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px">
+      <div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center; background: #FCE9D2; border-radius: 36px; padding: 56px; box-sizing: border-box">
+        <div style="flex: 999 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px; color: #2A1D10">
+          <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #9A4613">The personal me</p>
+          <h1 style="margin: 0; font-family: 'Playfair Display', serif; font-size: clamp(42px, 5vw, 64px); line-height: 1.06; font-weight: 700">This is our story</h1>
+          <p style="margin: 0; font-size: 19px; line-height: 1.65; color: #5C4632; max-width: 520px">Where potato meets olenji, a lockdown couldn't keep us apart, and two cats eventually took over the house.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">
+            <a href="#chapter-1" style="padding: 14px 22px; border-radius: 999px; background: #2A1D10; color: #FFFFFF; text-decoration: none; font-weight: 600">Start reading ↓</a>
+            <a href="#blog" style="padding: 14px 22px; border-radius: 999px; background: #FFFFFF; text-decoration: none; font-weight: 600; color: #2A1D10">Life on the blog</a>
+          </div>
+        </div>
+        <div style="flex: 1 1 360px; display: flex; flex-direction: column; align-items: center; gap: 22px">
+          <div style="position: relative; width: 320px; height: 380px">
+            <sc-for list="{{ cards }}" as="c" hint-placeholder-count="4">
+              <button onClick="{{ next }}" aria-label="{{ c.aria }}" tabindex="{{ c.tab }}" style="{{ c.style }}">
+                <span style="display: flex; height: 270px; border-radius: 6px; background: {{ c.bg }}; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; letter-spacing: .08em; color: #5C4632">{{ c.label }}</span>
+                <span style="display: block; padding-top: 14px; text-align: center; font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; color: #2A1D10">{{ c.caption }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="display: flex; align-items: center; gap: 14px">
+            <button onClick="{{ prev }}" aria-label="Previous photo" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #E2C9A8; background: #FFFFFF; font-size: 18px; cursor: pointer; color: #2A1D10">←</button>
+            <span style="font-size: 15px; font-weight: 600; color: #5C4632; min-width: 48px; text-align: center">{{ counter }}</span>
+            <button onClick="{{ next }}" aria-label="Next photo" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #E2C9A8; background: #FFFFFF; font-size: 18px; cursor: pointer; color: #2A1D10">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 32px">
+      <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5A6650; max-width: 760px">Below this opening, the existing six parallax chapters carry on as they are now. The same stack also works as the photo on the landing page's personal tile.</p>
+    </section>
+  </main>
+  <footer style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 15px; color: #5A6650; border-top: 1px solid #DCE3D2">
+    <span>© Jake the Potato · jakethepotato.dev</span>
+    <span><a href="#contact" style="color: #4D7417; font-weight: 600">[EMAIL]</a> · [GITHUB] · [LINKEDIN]</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = [
+      { label: '[PHOTO: US]', caption: 'Potato & olenji', bg: '#E6D3A3' },
+      { label: '[PHOTO: JIMMY]', caption: 'Jimmy', bg: '#DADCE0' },
+      { label: '[PHOTO: HACHI]', caption: 'Hachi', bg: '#F1EEE8' },
+      { label: '[PHOTO: WEDDING]', caption: 'The wedding', bg: '#FBD3B0' }
+    ];
+    const n = C.length;
+    const top = (this.state && this.state.top) || 0;
+    const POS = [
+      { r: -3, x: 0, y: 0 }, { r: 6, x: 22, y: 8 }, { r: -8, x: -20, y: 14 }, { r: 11, x: 30, y: 22 }
+    ];
+    const cards = C.map((c, i) => {
+      const p = (i - top + n) % n;
+      const t = POS[p];
+      return Object.assign({}, c, {
+        aria: p === 0 ? c.caption + ', photo ' + (i + 1) + ' of ' + n + '. Show next photo' : c.caption,
+        tab: p === 0 ? '0' : '-1',
+        style: 'position: absolute; inset: 0; width: 300px; box-sizing: border-box; padding: 14px 14px 18px; border: 0; border-radius: 10px; background: #FFFFFF; font: inherit; text-align: left; cursor: pointer;' +
+          ' box-shadow: 0 18px 40px -18px rgba(42,29,16,.45); transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease;' +
+          ' transform: translate(' + t.x + 'px,' + t.y + 'px) rotate(' + t.r + 'deg); z-index: ' + (n - p) + ';' + (p > 2 ? ' opacity: .85' : '')
+      });
+    });
+    return {
+      cards, counter: (top + 1) + ' / ' + n,
+      next: () => this.setState({ top: (top + 1) % n }),
+      prev: () => this.setState({ top: (top - 1 + n) % n })
+    };
+  }
+}
+</script>
+</body>
+</html>

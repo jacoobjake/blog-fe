@@ -1,5 +1,6 @@
 "use client";
 
+import { PotatoToggle } from "@/components/ui/potato-buddy";
 import { ThemeSwitch } from "@/components/ui/theme";
 import { NAV_ROUTES } from "@/constants/routes";
 import { matchesRoutePattern } from "@/lib/utils/route";
@@ -7,40 +8,68 @@ import { cn } from "@heroui/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import MobileMenu from "./mobile-menu";
+import Wordmark from "./wordmark";
+
+export const ROUND_THEME_SWITCH_CLASS =
+  "size-11 rounded-full border border-border-secondary bg-surface text-foreground hover:bg-surface-secondary";
 
 export default function PublicHeader() {
   const pathname = usePathname();
+  // The landing page offers its own two doors, so its desktop header has no links.
+  // Phones get the same menu button on every page, so the header lines up everywhere.
+  const isLanding = pathname === "/";
 
   return (
-    <div className="flex items-center justify-between p-6 gap-8 text-accent bg-surface">
-      <h1 className="text-3xl font-bold">
-        {process.env.NEXT_PUBLIC_APP_NAME}
-      </h1>
-      <div className="md:flex justify-end items-center gap-8 hidden">
-        <nav>
-          <ul className="flex space-x-4 text-xl justify-end">
-            {NAV_ROUTES.map((route) => {
-              const isActive = matchesRoutePattern(pathname, route.pattern);
+    <header className="w-full">
+      <div
+        className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-6 px-4 py-6 sm:px-8"
+      >
+        <Wordmark dock />
+        {isLanding ? (
+          <>
+            <div className="hidden items-center gap-3 md:flex">
+              <PotatoToggle className={ROUND_THEME_SWITCH_CLASS} />
+              <ThemeSwitch className={ROUND_THEME_SWITCH_CLASS} />
+            </div>
+            <MobileMenu />
+          </>
+        ) : (
+          <>
+            <nav
+              aria-label="Main"
+              className="hidden items-center gap-6 md:flex"
+            >
+              <ul className="flex items-center gap-6">
+                {NAV_ROUTES.map((route) => {
+                  const isActive = matchesRoutePattern(pathname, route.pattern);
 
-              return (
-                <li key={route.href}>
-                  <Link
-                    href={route.href}
-                    className={cn(
-                      "transition-colors",
-                      isActive ? "text-accent" : "text-foreground/70 hover:text-accent",
-                    )}
-                  >
-                    {route.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-        <ThemeSwitch />
+                  return (
+                    <li key={route.href}>
+                      <Link
+                        href={route.href}
+                        aria-current={isActive ? "page" : undefined}
+                        className={cn(
+                          "block border-b-2 px-1 py-2.5 text-[17px] no-underline transition-colors",
+                          isActive
+                            ? "border-accent font-semibold text-accent-strong"
+                            : "border-transparent font-medium text-muted hover:text-accent-strong",
+                        )}
+                      >
+                        {route.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="flex items-center gap-3">
+                <PotatoToggle className={ROUND_THEME_SWITCH_CLASS} />
+                <ThemeSwitch className={ROUND_THEME_SWITCH_CLASS} />
+              </div>
+            </nav>
+            <MobileMenu />
+          </>
+        )}
       </div>
-      <MobileMenu />
-    </div>
+    </header>
   );
 }
