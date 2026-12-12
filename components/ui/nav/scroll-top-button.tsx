@@ -40,7 +40,7 @@ export default function ScrollTopButton() {
       aria-hidden={!isVisible}
       className={cn(
         "fixed bottom-6 right-6 z-50 flex size-12 cursor-pointer items-center justify-center rounded-full border border-border-secondary bg-surface text-foreground sm:bottom-10 sm:right-10",
-        "shadow-[0_12px_28px_-14px_rgba(22,26,19,.45)] hover:bg-surface-secondary",
+        "shadow-[0_12px_28px_-14px_rgba(43,31,20,.45)] hover:bg-surface-secondary",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         "motion-safe:transition-[opacity,transform,background-color] motion-safe:duration-300",
         isVisible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0",

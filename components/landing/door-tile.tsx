@@ -61,7 +61,7 @@ export default function DoorTile({ door }: { door: LandingDoor }) {
       className={cn(
         "group relative flex min-h-[380px] min-w-0 flex-[1_1_420px] flex-col gap-4 overflow-hidden rounded-[32px] p-8 no-underline sm:p-10",
         "transition-[flex-grow,transform,box-shadow] duration-[450ms] ease-[cubic-bezier(.2,.8,.2,1)]",
-        "hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(22,26,19,.45)]",
+        "hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(43,31,20,.45)]",
         "motion-safe:group-data-[grow=true]/doors:hover:grow-[1.55]",
         "focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent",
         tone.tile,

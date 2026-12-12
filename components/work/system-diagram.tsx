@@ -6,15 +6,15 @@ import { useRef, useState, type KeyboardEvent } from "react";
 
 /** The blueprint panel keeps its own dark palette in both themes. */
 const BP = {
-  ink: "#E9F0DE",
-  glow: "#C9E39A",
-  deep: "#17200F",
-  line: "#3E4E33",
-  rim: "#4B5C3E",
+  ink: "#F2E8D5",
+  glow: "#E0BC85",
+  deep: "#1F1711",
+  line: "#4A3B2C",
+  rim: "#5E4B37",
 };
 
 const BLUEPRINT_BG =
-  "bg-[#17200F] bg-[linear-gradient(rgba(201,227,154,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(201,227,154,.07)_1px,transparent_1px)] bg-[size:28px_28px]";
+  "bg-[#1F1711] bg-[linear-gradient(rgba(224,188,133,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(224,188,133,.07)_1px,transparent_1px)] bg-[size:28px_28px]";
 
 const VIEW_W = 1000;
 const VIEW_H = 560;
@@ -22,10 +22,10 @@ const EXPLORE = "explore";
 
 const NODE_LOOK = {
   active:
-    "border-[#C9E39A] bg-[#C9E39A] text-[#17200F] shadow-[0_0_0_6px_rgba(201,227,154,.18),0_0_28px_rgba(201,227,154,.35)]",
-  seen: "border-[#7E9A5A] bg-[#24321A] text-[#E9F0DE]",
-  waiting: "border-[#34432A] bg-[#1D2814] text-[#A9B69A] opacity-60",
-  idle: "border-[#4B5C3E] bg-[#24321A] text-[#E9F0DE] hover:border-[#7E9A5A]",
+    "border-[#E0BC85] bg-[#E0BC85] text-[#1F1711] shadow-[0_0_0_6px_rgba(224,188,133,.18),0_0_28px_rgba(224,188,133,.35)]",
+  seen: "border-[#9C7F58] bg-[#2E241A] text-[#F2E8D5]",
+  waiting: "border-[#3F3226] bg-[#251C14] text-[#BBA88C] opacity-60",
+  idle: "border-[#5E4B37] bg-[#2E241A] text-[#F2E8D5] hover:border-[#9C7F58]",
 };
 
 /**
@@ -103,8 +103,8 @@ export default function SystemDiagram({
               className={cn(
                 "min-h-11 cursor-pointer rounded-full border px-4.5 text-[15px] font-semibold transition-colors",
                 isOn
-                  ? "border-[#C9E39A] bg-[#C9E39A] text-[#17200F]"
-                  : "border-[#4B5C3E] bg-transparent text-[#E9F0DE] hover:border-[#7E9A5A]",
+                  ? "border-[#E0BC85] bg-[#E0BC85] text-[#1F1711]"
+                  : "border-[#5E4B37] bg-transparent text-[#F2E8D5] hover:border-[#9C7F58]",
               )}
             >
               {option.label}
@@ -175,7 +175,7 @@ export default function SystemDiagram({
                 aria-label="Previous step"
                 disabled={step === 0}
                 onClick={() => setStep((value) => Math.max(0, value - 1))}
-                className="size-11 cursor-pointer rounded-full border border-[#4B5C3E] bg-transparent text-lg text-[#E9F0DE] disabled:cursor-default disabled:opacity-40"
+                className="size-11 cursor-pointer rounded-full border border-[#5E4B37] bg-transparent text-lg text-[#F2E8D5] disabled:cursor-default disabled:opacity-40"
               >
                 <span aria-hidden="true">←</span>
               </button>
@@ -194,7 +194,7 @@ export default function SystemDiagram({
               <button
                 type="button"
                 onClick={() => setStep(isLast ? 0 : step + 1)}
-                className="h-11 cursor-pointer rounded-full bg-[#C9E39A] px-4.5 font-bold text-[#17200F]"
+                className="h-11 cursor-pointer rounded-full bg-[#E0BC85] px-4.5 font-bold text-[#1F1711]"
               >
                 {isLast ? "Start again" : "Next step →"}
               </button>
@@ -209,17 +209,17 @@ export default function SystemDiagram({
         </div>
 
         {decision && (
-          <div className="flex flex-col gap-4.5 rounded-[22px] bg-[#F4F7EE] px-5 py-6 text-[#1F2A16] sm:px-7">
+          <div className="flex flex-col gap-4.5 rounded-[22px] bg-[#F7F0E3] px-5 py-6 text-[#2B1F14] sm:px-7">
             <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1.5">
-              <span className="rounded-full bg-[#1F2A16] px-2.5 py-1.25 text-xs font-extrabold uppercase tracking-[.14em] text-white">
+              <span className="rounded-full bg-[#2B1F14] px-2.5 py-1.25 text-xs font-extrabold uppercase tracking-[.14em] text-white">
                 Decision
               </span>
               <h3 className="m-0 text-[22px] font-bold">{decision.title}</h3>
             </div>
             <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-7 gap-y-4.5">
               {[
-                { label: "Context", value: decision.context, color: "#5A6650" },
-                { label: "Decision", value: decision.decision, color: "#4D7417" },
+                { label: "Context", value: decision.context, color: "#6E5A43" },
+                { label: "Decision", value: decision.decision, color: "#7A4E14" },
                 { label: "Trade-off", value: decision.tradeoff, color: "#9A4613" },
               ].map((item) => (
                 <div key={item.label} className="flex flex-col gap-1.5">

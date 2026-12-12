@@ -189,7 +189,7 @@ function WanderingPotato() {
             animate={waddle ? { y: [0, -5, 0], rotate: [-7, 7, -7] } : { y: 0, rotate: 0 }}
             transition={waddle ? { duration: stepSeconds, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
           >
-            <PotatoBody blinking={blinking} className="w-full drop-shadow-[0_4px_6px_rgba(22,26,19,.25)]" />
+            <PotatoBody blinking={blinking} className="w-full drop-shadow-[0_4px_6px_rgba(43,31,20,.25)]" />
           </motion.div>
           <motion.span
             className={`${FOOT_CLASS} left-4`}

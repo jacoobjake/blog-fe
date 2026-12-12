@@ -5,7 +5,7 @@ import { cn } from "@heroui/styles";
 import Link from "next/link";
 
 export const CARD_HOVER_CLASS =
-  "motion-safe:transition-[transform,box-shadow] motion-safe:duration-250 hover:shadow-[0_18px_36px_-20px_rgba(22,26,19,.45)] motion-safe:hover:-translate-y-[3px]";
+  "motion-safe:transition-[transform,box-shadow] motion-safe:duration-250 hover:shadow-[0_18px_36px_-20px_rgba(43,31,20,.45)] motion-safe:hover:-translate-y-[3px]";
 
 /** First tag as the card's category line, or nothing for untagged posts. */
 function CategoryLine({ blog, className }: { blog: Blog; className?: string }) {

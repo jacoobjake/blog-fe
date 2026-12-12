@@ -122,7 +122,7 @@ export default function WorkPage() {
           </div>
           <Link
             href={personalCard.href}
-            className="flex min-w-0 flex-[1_1_280px] flex-col justify-end gap-2.5 rounded-[28px] bg-potato p-8 text-highlight-foreground no-underline motion-safe:transition-[transform,box-shadow] motion-safe:duration-250 hover:shadow-[0_18px_36px_-20px_rgba(22,26,19,.45)] motion-safe:hover:-translate-y-[3px]"
+            className="flex min-w-0 flex-[1_1_280px] flex-col justify-end gap-2.5 rounded-[28px] bg-potato p-8 text-highlight-foreground no-underline motion-safe:transition-[transform,box-shadow] motion-safe:duration-250 hover:shadow-[0_18px_36px_-20px_rgba(43,31,20,.45)] motion-safe:hover:-translate-y-[3px]"
           >
             <p className="m-0 text-sm font-semibold uppercase tracking-[.12em]">{personalCard.eyebrow}</p>
             <span className="font-serif text-[26px] font-semibold">

@@ -10,7 +10,7 @@ import { MATCH_CLASS } from "./work-experience";
 
 const CARD_CLASS = "flex min-w-0 flex-[1_1_340px] flex-col overflow-hidden rounded-3xl border text-foreground no-underline";
 const HOVER_CLASS =
-  "motion-safe:transition-[transform,box-shadow,opacity] motion-safe:duration-250 hover:shadow-[0_18px_36px_-20px_rgba(22,26,19,.45)] motion-safe:hover:-translate-y-[3px]";
+  "motion-safe:transition-[transform,box-shadow,opacity] motion-safe:duration-250 hover:shadow-[0_18px_36px_-20px_rgba(43,31,20,.45)] motion-safe:hover:-translate-y-[3px]";
 
 function ProjectCard({ project, ctaLabel }: { project: WorkProject; ctaLabel: string }) {
   const match = useSkillMatch(project.skills);

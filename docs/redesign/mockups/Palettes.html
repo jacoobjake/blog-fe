@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette options — The Potato Engineer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Figtree, system-ui, sans-serif; background: #ECECEC; color: #222; }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; background: #fff; border-bottom: 1px solid #ddd; }
+.bar h1 { margin: 0; font-size: 18px; }
+.bar button { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 999px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; padding: 20px 24px 40px; }
+.label { margin: 0 0 8px; font-weight: 700; font-size: 15px; }
+.label span { display: block; font-weight: 400; font-size: 13px; color: #666; }
+
+/* One page preview per palette. Each palette sets the same tokens the site uses. */
+.page { --radius: 16px; background: var(--background); color: var(--foreground); border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+.page header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.wm { display: flex; align-items: center; gap: 8px; font-family: "Playfair Display", serif; font-weight: 700; font-size: 18px; }
+.wm i { font-weight: 600; }
+.wm .dot { color: var(--accent); }
+.blob { width: 26px; height: 22px; border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%; background: var(--potato); border: 1.5px solid var(--foreground); position: relative; }
+.blob::before { content: ""; position: absolute; left: 3px; right: 3px; top: -7px; height: 8px; border-radius: 8px 8px 2px 2px; background: #F5C33B; border: 1.5px solid var(--foreground); }
+nav { display: flex; gap: 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
+nav .on { color: var(--foreground); }
+section { padding: 20px 18px; display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-strong); }
+h2 { margin: 0; font-family: "Playfair Display", serif; font-size: 28px; line-height: 1.1; }
+h2 em { color: var(--accent-strong); }
+p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--accent); color: var(--accent-foreground); }
+.pill { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--border-secondary); background: var(--surface); }
+.pill:hover { background: var(--foreground); color: var(--background); }
+.chip { padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); }
+.chip.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-strong); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.card h3 { margin: 0; font-size: 15px; }
+.meta { font-size: 12px; color: var(--muted); }
+.tag { align-self: flex-start; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--potato-soft); color: var(--potato-ink); }
+.link { font-size: 13px; font-weight: 700; color: var(--accent-strong); }
+.alert { font-size: 12px; padding: 8px 10px; border-radius: 10px; background: var(--surface-secondary); color: var(--foreground); }
+footer { display: flex; justify-content: space-between; padding: 12px 18px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+.sw { display: flex; gap: 4px; padding: 0 18px 16px; }
+.sw b { flex: 1; height: 18px; border-radius: 5px; border: 1px solid var(--border); }
+
+/* Current: the site's tokens today (styles/theme.css). */
+.current { --background: oklch(97.14% 0.0123 121.7); --foreground: oklch(26.84% 0.0384 131.97); --muted: oklch(49.35% 0.0371 131.01);
+  --surface: #fff; --surface-secondary: oklch(95.68% 0.018 123.97); --border: oklch(90.58% 0.024 125.21); --border-secondary: oklch(83.9% 0.024 125.21);
+  --accent: oklch(57.88% 0.1452 130.21); --accent-strong: oklch(51.12% 0.1264 130.29); --accent-foreground: #fff; --accent-soft: oklch(95% 0.04 130);
+  --potato: oklch(87.08% 0.0662 88.97); --potato-soft: oklch(93% 0.04 89); --potato-ink: oklch(40% 0.06 75); }
+.dark .current { --background: oklch(12% 0.0148 129.46); --foreground: oklch(99.11% 0.0148 129.46); --muted: oklch(70.5% 0.0296 129.46);
+  --surface: oklch(21.03% 0.0296 129.46); --surface-secondary: oklch(25.7% 0.0222 129.46); --border: oklch(28% 0.0148 129.46); --border-secondary: oklch(38.2% 0.0148 129.46);
+  --accent: oklch(55.33% 0.1467 129.46); --accent-strong: oklch(82.96% 0.1183 125.37); --accent-soft: oklch(28% 0.06 129); --potato-soft: oklch(30% 0.04 85); --potato-ink: oklch(88% 0.06 89); }
+
+/* Shared warm "potato" neutrals for A, B and C. */
+.warm { --background: #FAF6EE; --foreground: #2E2418; --muted: #6B5D4B; --surface: #FFFFFF; --surface-secondary: #F3ECDF;
+  --border: #E8DFCF; --border-secondary: #D6C9B3; --potato: #E6D3A8; --potato-soft: #F3E7CB; --potato-ink: #6B4E1E; }
+.dark .warm { --background: #17130E; --foreground: #F7F1E6; --muted: #B3A592; --surface: #221C15; --surface-secondary: #2A231B;
+  --border: #3A3127; --border-secondary: #50453A; --potato-soft: #3A2F1E; --potato-ink: #F0DDB2; }
+
+/* A · Sprout: keep the green accent. */
+.sprout { --accent: #6E9A2B; --accent-strong: #557A1E; --accent-foreground: #fff; --accent-soft: #EEF4E2; }
+.dark .sprout { --accent: #6E9A2B; --accent-strong: #B7D97A; --accent-soft: #26301A; }
+
+/* B · Hard hat: the mascot's hat yellow. Dark text on the button; links use a deep amber for contrast. */
+.hardhat { --accent: #F5C33B; --accent-strong: #8A5A00; --accent-foreground: #2E2418; --accent-soft: #FDF1CC; }
+.dark .hardhat { --accent: #F5C33B; --accent-strong: #F5C33B; --accent-soft: #33290F; }
+
+/* C · Russet: roasted potato-skin brown. */
+.russet { --accent: #A0522D; --accent-strong: #8B4426; --accent-foreground: #fff; --accent-soft: #F6E6DC; }
+.dark .russet { --accent: #A85A33; --accent-strong: #E3A27A; --accent-soft: #33211A; }
+
+/* D · Hard hat + russet: yellow buttons, russet links and selection. */
+.hatrusset { --accent: #F5C33B; --accent-strong: #8B4426; --accent-foreground: #2E2418; --accent-soft: #F6E6DC; }
+.dark .hatrusset { --accent: #F5C33B; --accent-strong: #E3A27A; --accent-soft: #33211A; }
+
+/* E · Harvest ochre: a deeper, earthier yellow than the hard hat. */
+.ochre { --accent: #C98A1B; --accent-strong: #7E5108; --accent-foreground: #241A0E; --accent-soft: #F7E6C4; }
+.dark .ochre { --accent: #D99A2B; --accent-strong: #E8B45A; --accent-soft: #352712; }
+
+/* F · Terracotta and olive: clay accent, olive tags. */
+.terracotta { --accent: #B5562F; --accent-strong: #9A4423; --accent-foreground: #fff; --accent-soft: #F5E2D6; --potato-soft: #E5E8CF; --potato-ink: #4E5A1E; }
+.dark .terracotta { --accent: #B5562F; --accent-strong: #EBA383; --accent-soft: #3A2219; --potato-soft: #2C3119; --potato-ink: #CBD69A; }
+
+/* G · Burlap: sacking-tan background, espresso buttons, ochre-brown links. Own neutrals. */
+.burlap { --background: #F2E8D5; --foreground: #2B1F14; --muted: #6E5A43; --surface: #FBF6EC; --surface-secondary: #EADCC2;
+  --border: #DCCBAE; --border-secondary: #C7B18D; --potato: #D9BE8A; --potato-soft: #E7D5B8; --potato-ink: #5B3A24;
+  --accent: #5B3A24; --accent-strong: #7A4E14; --accent-foreground: #F7EEDC; --accent-soft: #E7D5B8; }
+.dark .burlap { --background: #1A140F; --foreground: #F4EADA; --muted: #B8A58A; --surface: #241C15; --surface-secondary: #2D241B;
+  --border: #3D3226; --border-secondary: #554636; --potato-soft: #3A2C1C; --potato-ink: #E7CFA4;
+  --accent: #C9A06A; --accent-strong: #E0BC85; --accent-foreground: #1A140F; --accent-soft: #3A2C1C; }
+
+/* G2 · Light burlap: G's browns on a lighter oat background; burlap tan moves to secondary surfaces. */
+.burlap.oat { --background: #F7F0E3; --surface: #FFFBF4; --surface-secondary: #EEE2CC; --border: #E4D7C0; --border-secondary: #CDB99A; }
+/* G3 · Linen: G's browns on near-white linen; tan only in tags, callouts and swatches. */
+.burlap.linen { --background: #FAF6EE; --surface: #FFFFFF; --surface-secondary: #F0E6D4; --border: #E8DFCF; --border-secondary: #D3C3A6; }
+.dark .burlap.oat, .dark .burlap.linen { --background: #1A140F; --surface: #241C15; --surface-secondary: #2D241B; --border: #3D3226; --border-secondary: #554636; }
+
+/* H · Cast iron: charcoal-brown buttons, ember-orange links. */
+.castiron { --accent: #3A2E26; --accent-strong: #B4501E; --accent-foreground: #F7EEDC; --accent-soft: #F6E1D3; }
+.dark .castiron { --accent: #E07A3F; --accent-strong: #F0A070; --accent-foreground: #17130E; --accent-soft: #3A2116; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Palette options</h1>
+  <button id="mode" type="button" aria-pressed="false">Switch to dark</button>
+</div>
+<main class="grid" id="grid"></main>
+
+<template id="page">
+  <div class="page">
+    <header>
+      <div class="wm"><span class="blob" aria-hidden="true"></span><span><i>The</i> Potato Engineer<span class="dot">.</span></span></div>
+      <nav><span class="on">Work</span><span>Our story</span><span>Blog</span></nav>
+    </header>
+    <section>
+      <p class="eyebrow">Senior software engineer</p>
+      <h2>I design systems, and <em>ship</em> them.</h2>
+      <p>Six-plus years building web products, from hospital systems to crypto exchanges.</p>
+      <div class="row"><span class="btn">Request my CV</span><span class="pill">LinkedIn</span><span class="pill">GitHub</span></div>
+      <div class="row"><span class="chip">Laravel</span><span class="chip sel">Next.js · React</span><span class="chip">Go</span><span class="chip">Redis</span></div>
+      <div class="card">
+        <span class="meta">May 2026 — now · Bitzaro Innovative</span>
+        <h3>Senior Full-Stack Developer</h3>
+        <p>Leading a 7-person engineering team at a regulated crypto exchange in Indonesia.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Engineering</span>
+        <h3>Upgrading a Polkadot node in a month</h3>
+        <span class="meta">12 Dec 2026 · 6 min read</span>
+        <span class="link">Read the post →</span>
+      </div>
+      <div class="alert">Muted surface for notes and callouts.</div>
+    </section>
+    <div class="sw" aria-hidden="true"><b style="background:var(--background)"></b><b style="background:var(--surface-secondary)"></b><b style="background:var(--potato)"></b><b style="background:var(--accent)"></b><b style="background:var(--accent-strong)"></b><b style="background:var(--foreground)"></b></div>
+    <footer><span>© 2026 The Potato Engineer</span><span class="link">How it's built</span></footer>
+  </div>
+</template>
+
+<script>
+const palettes = [
+  { cls: "current", name: "Current", note: "Today's leaf green on green-tinted neutrals" },
+  { cls: "warm hardhat", name: "B · Hard hat", note: "Warm neutrals, the mascot's hat yellow" },
+  { cls: "warm russet", name: "C · Russet", note: "Warm neutrals, roasted potato-skin brown" },
+  { cls: "warm hatrusset", name: "D · Hard hat + russet", note: "Yellow buttons, russet links and selection" },
+  { cls: "warm ochre", name: "E · Harvest ochre", note: "A deeper, earthier yellow than the hat" },
+  { cls: "warm terracotta", name: "F · Terracotta and olive", note: "Clay accent with olive tags" },
+  { cls: "warm burlap", name: "G · Burlap", note: "Sacking-tan page, espresso buttons" },
+  { cls: "warm burlap oat", name: "G2 · Light burlap", note: "G's browns on a lighter oat page" },
+  { cls: "warm burlap linen", name: "G3 · Linen", note: "G's browns on near-white linen" },
+  { cls: "warm castiron", name: "H · Cast iron", note: "Charcoal buttons, ember-orange links" },
+];
+const grid = document.getElementById("grid");
+const tpl = document.getElementById("page");
+for (const p of palettes) {
+  const col = document.createElement("div");
+  col.innerHTML = `<p class="label">${p.name}<span>${p.note}</span></p>`;
+  const page = tpl.content.firstElementChild.cloneNode(true);
+  page.className += " " + p.cls;
+  col.appendChild(page);
+  grid.appendChild(col);
+}
+const btn = document.getElementById("mode");
+btn.addEventListener("click", () => {
+  const dark = document.body.classList.toggle("dark");
+  btn.textContent = dark ? "Switch to light" : "Switch to dark";
+  btn.setAttribute("aria-pressed", String(dark));
+});
+</script>
+</body>
+</html>
