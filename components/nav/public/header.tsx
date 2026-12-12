@@ -15,23 +15,24 @@ export const ROUND_THEME_SWITCH_CLASS =
 
 export default function PublicHeader() {
   const pathname = usePathname();
-  // The landing page offers its own two doors, so its header has no links.
+  // The landing page offers its own two doors, so its desktop header has no links.
+  // Phones get the same menu button on every page, so the header lines up everywhere.
   const isLanding = pathname === "/";
 
   return (
     <header className="w-full">
       <div
-        className={cn(
-          "mx-auto flex w-full max-w-[1200px] items-center justify-between gap-6 px-4 sm:px-8",
-          isLanding ? "py-7" : "py-6",
-        )}
+        className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-6 px-4 py-6 sm:px-8"
       >
         <Wordmark dock />
         {isLanding ? (
-          <div className="flex items-center gap-3">
-            <PotatoToggle className={ROUND_THEME_SWITCH_CLASS} />
-            <ThemeSwitch className={ROUND_THEME_SWITCH_CLASS} />
-          </div>
+          <>
+            <div className="hidden items-center gap-3 md:flex">
+              <PotatoToggle className={ROUND_THEME_SWITCH_CLASS} />
+              <ThemeSwitch className={ROUND_THEME_SWITCH_CLASS} />
+            </div>
+            <MobileMenu />
+          </>
         ) : (
           <>
             <nav
