@@ -1,5 +1,4 @@
 import { PublicHeader, PublicFooter } from "@/components/nav/public";
-import { PotatoBuddy } from "@/components/ui/potato-buddy";
 import { COOKIE_NAME } from "@/constants";
 import { isTheme } from "@/lib/utils/theme";
 import PublicUiProvider from "@/providers/public-ui-provider";
@@ -20,7 +19,6 @@ export default async function PublicLayout({
       <PublicHeader />
       {children}
       <PublicFooter />
-      <PotatoBuddy />
     </PublicUiProvider>
   );
 }

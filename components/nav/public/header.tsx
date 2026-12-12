@@ -26,7 +26,7 @@ export default function PublicHeader() {
           isLanding ? "py-7" : "py-6",
         )}
       >
-        <Wordmark />
+        <Wordmark dock />
         {isLanding ? (
           <div className="flex items-center gap-3">
             <PotatoToggle className={ROUND_THEME_SWITCH_CLASS} />
