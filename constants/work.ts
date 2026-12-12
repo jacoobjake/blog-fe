@@ -117,30 +117,38 @@ export const WORK: WorkContent = {
     showAllLabel: "Show all",
     skills: [
       "Laravel",
+      "CakePHP",
+      "Spring Boot",
+      "NestJS",
+      "Go",
       "Next.js · React",
+      "Vue",
       "TypeScript",
       "GraphQL",
       "REST APIs",
-      "Vue",
-      "Go",
+      "MySQL",
+      "PostgreSQL",
       "MongoDB",
+      "Redis",
       "Docker",
-      "CI/CD",
       "AWS · Huawei Cloud",
       "Microservices",
-      "Payment gateways",
+      "CI/CD",
       "Web3",
-      "Spring Boot",
+      "Solidity",
+      "Payment gateways",
     ],
     jobs: [
       {
         id: "bitzaro",
         years: "May 2026 — now",
-        role: "[ROLE]",
-        company: "Bitzaro",
-        summary: "[One line on what you own]",
-        detail: "[One or two lines on scope and impact.]",
-        skills: ["Spring Boot"],
+        role: "Senior Full-Stack Developer",
+        company: "Bitzaro Innovative",
+        summary:
+          "Leading a 7-person team on NagaExchange, an OJK-regulated crypto exchange in Indonesia.",
+        detail:
+          "Took on the lead role about two months after joining. Introduced the team's development lifecycle (a Jira board and workflows, a release-based branching strategy, release workflows and peer review), moving releases from an unstable one every 1–2 months to a predictable release every 1–2 weeks. Now setting up branch protection and automated code review so AI-assisted work fits the team's workflow.",
+        skills: ["Spring Boot", "Go", "Vue", "Next.js · React", "MySQL", "Redis", "Docker", "AWS · Huawei Cloud", "Microservices"],
         current: true,
       },
       {
@@ -151,18 +159,19 @@ export const WORK: WorkContent = {
         summary:
           "Sole developer of a smart contract deployment platform, delivered end to end in two months.",
         detail:
-          "Also cut operating costs by up to 50% on another product through infrastructure and workflow changes, delivered multi-page designer support in seven working days, led an e-KYC service integrating facial recognition and identity verification, and set the team's coding standards and Git branching strategy.",
-        skills: ["Web3"],
+          "Upgraded a Polkadot Frontier node from v1.0.0 to stable2512 in one month with AI-assisted development, and fixed a block-confirmation issue that had gone undetected on testnet. On BlockchainCert, a platform that issues official credentials as NFT-based certificates, delivered multi-page designer support in seven working days and cut operating costs by up to 50%. Also set the team's coding standards and Git branching strategy.",
+        skills: ["Laravel", "NestJS", "Go", "Next.js · React", "MySQL", "MongoDB", "Redis", "Web3", "Solidity", "Docker", "CI/CD", "AWS · Huawei Cloud", "Microservices", "Payment gateways"],
       },
       {
         id: "volservers",
         years: "May 2022 — May 2024",
         role: "Full-Stack Developer",
         company: "Volservers",
-        summary: "Led development of an interest-scheme investment system, backend and frontend.",
+        summary:
+          "Led development of the MAA interest-scheme investment application, backend and frontend.",
         detail:
-          "Built the backend APIs and front-end interfaces with Laravel and Vue.js, working with cross-functional teams on the business logic and user experience.",
-        skills: ["Laravel", "Vue", "REST APIs"],
+          "Also built a CMS and bookings management system: multi-branch bookings, cross-location buffers, instructor availability by branch and class type, ClassPass-style credit packages with purchase, redemption and refund flows, and sales and commission reporting.",
+        skills: ["Laravel", "Vue", "MySQL", "REST APIs", "Payment gateways"],
       },
       {
         id: "strateq",
@@ -172,8 +181,8 @@ export const WORK: WorkContent = {
         summary:
           "Promoted from trainee within six months; built modules for an enterprise hospital system.",
         detail:
-          "Worked on CPOE, bed management, eMAR, appointments, stock and billing, and was a main developer on the team that achieved US C-CDA certification in six months.",
-        skills: [],
+          "Worked on CPOE, bed management, eMAR, appointments, stock and billing in an established Scrum sprint workflow, and was a main developer on the team that achieved US C-CDA certification in six months.",
+        skills: ["CakePHP"],
       },
       {
         id: "freelance",
@@ -182,8 +191,8 @@ export const WORK: WorkContent = {
         company: "Self-employed",
         summary: "Custom e-commerce and appointment platforms, supported over four years.",
         detail:
-          "Product-to-schedule workflows, long-term maintenance for clients, and payment integrations with Stripe, Curlec and eGHL.",
-        skills: ["Payment gateways"],
+          "Product-to-schedule workflows, long-term maintenance for clients, and Curlec payment integrations.",
+        skills: ["Laravel", "Next.js · React", "GraphQL", "MySQL", "PostgreSQL", "Payment gateways"],
       },
     ],
     education: "B.Sc. Computer Science (Software Engineering) · Universiti Malaysia Sabah · 2020",
@@ -198,7 +207,7 @@ export const WORK: WorkContent = {
         summary:
           "This site. Laravel API with GraphQL for reads and REST for writes, role-based admin, and a Next.js front end on Cloudflare.",
         stack: ["Laravel", "GraphQL", "Next.js"],
-        skills: ["Laravel", "GraphQL", "Next.js · React", "TypeScript", "REST APIs"],
+        skills: ["Laravel", "GraphQL", "Next.js · React", "TypeScript", "REST APIs", "PostgreSQL", "Redis"],
         screenshot: { alt: "Screenshot of jakethepotato.dev", placeholderLabel: "[SCREENSHOT]" },
         href: "/work/jakethepotato",
       },

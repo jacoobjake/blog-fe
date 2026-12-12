@@ -123,8 +123,6 @@ Why it lives here and not on `/work`: on the profile page, a detailed diagram of
 
 ## Open questions
 
-- Bitzaro: job title and highlights. Is Spring Boot correct?
-- Which jobs used Go, Docker, AWS, MongoDB, CI/CD and microservices (for the skill filter)?
 - A second passion project, or drop the placeholder card.
 - Are blog-fe and blog-api going to be public (for the "Source" button)?
 - Shelves (Life / Engineering) or a single blog stream?
