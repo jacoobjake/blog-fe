@@ -81,8 +81,6 @@
 
   /* Site palette additions (redesign, see docs/redesign/README.md) */
   --accent-strong: oklch(51.12% 0.1264 130.29); /* accent as text and links; passes 4.5:1 on background */
-  --text-secondary: oklch(43.37% 0.0348 131.23); /* secondary body copy */
-  --border-strong: oklch(85.08% 0.0314 125.25); /* outlined buttons and chips */
   --highlight: oklch(87.93% 0.0993 124.34); /* lime: active states on dark panels */
   --highlight-foreground: oklch(22.92% 0.0336 131.33);
   --inverse: oklch(26.84% 0.0384 131.97); /* dark bands, e.g. the contact panel */
@@ -145,8 +143,6 @@
 
   /* Site palette additions (redesign) */
   --accent-strong: oklch(82.96% 0.1183 125.37);
-  --text-secondary: oklch(82.93% 0.0303 126.04);
-  --border-strong: oklch(39.2% 0.0376 132.15);
   --highlight: oklch(87.93% 0.0993 124.34);
   --highlight-foreground: oklch(22.92% 0.0336 131.33);
   --inverse: oklch(97.14% 0.0123 121.7);
@@ -166,8 +162,6 @@
 /* Expose the site palette additions as Tailwind colours (bg-highlight, text-rust, ...). */
 @theme inline {
   --color-accent-strong: var(--accent-strong);
-  --color-text-secondary: var(--text-secondary);
-  --color-border-strong: var(--border-strong);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
   --color-inverse: var(--inverse);
