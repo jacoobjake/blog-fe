@@ -66,8 +66,16 @@ export const LANDING_INTRO: LandingIntro = {
     placeholderLabel: "[PORTRAIT PHOTO]",
   },
   pets: [
-    { alt: "Hachi the cat", placeholderLabel: "[HACHI PHOTO]" },
-    { alt: "Jimmy the cat", placeholderLabel: "[JIMMY PHOTO]" },
+    {
+      src: "/images/hachi.avif",
+      alt: "Hachi the cat",
+      placeholderLabel: "[HACHI PHOTO]",
+    },
+    {
+      src: "/images/jimmy.avif",
+      alt: "Jimmy the cat",
+      placeholderLabel: "[JIMMY PHOTO]",
+    },
   ],
 };
 
