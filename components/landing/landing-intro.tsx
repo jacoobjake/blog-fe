@@ -77,8 +77,8 @@ export default function LandingIntro({
                 sizes="(min-width: 640px) 128px, 96px"
                 className={
                   index === 0
-                    ? "absolute -bottom-3 right-16 size-24 rounded-full border-4 border-background bg-potato sm:-bottom-4 sm:right-22 sm:size-32 sm:border-[5px]"
-                    : "absolute -right-3 -bottom-1 size-24 rounded-full border-4 border-background bg-potato sm:-right-4 sm:size-32 sm:border-[5px]"
+                    ? "absolute -bottom-3 right-16 size-24 rounded-full border-4 border-background bg-potato dark:border-white sm:-bottom-4 sm:right-22 sm:size-32 sm:border-[5px]"
+                    : "absolute -right-3 -bottom-1 size-24 rounded-full border-4 border-background bg-potato dark:border-white sm:-right-4 sm:size-32 sm:border-[5px]"
                 }
                 placeholderClassName="text-xs font-semibold text-highlight-foreground/70"
               />
