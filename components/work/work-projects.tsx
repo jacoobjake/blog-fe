@@ -7,6 +7,7 @@ import Link from "next/link";
 import { LuCodeXml } from "react-icons/lu";
 import { useSkillMatch } from "./skill-filter";
 import { MATCH_CLASS } from "./work-experience";
+import { EXTERNAL_LINK_PROPS } from "@/lib/utils/external-link";
 
 const CARD_CLASS = "flex min-w-0 flex-[1_1_340px] flex-col overflow-hidden rounded-3xl border text-foreground no-underline";
 const HOVER_CLASS =
@@ -71,6 +72,7 @@ export default function WorkProjects({ content }: { content: WorkContent["projec
         ))}
         <a
           href={CONTACT_LINKS.github.href}
+          {...EXTERNAL_LINK_PROPS}
           className={cn(
             "flex min-h-75 min-w-0 flex-[1_1_340px] flex-col justify-end gap-2.5 rounded-3xl bg-inverse p-7 text-inverse-foreground no-underline",
             HOVER_CLASS,

@@ -8,6 +8,7 @@ import { cn } from "@heroui/styles";
 import Link from "next/link";
 import type { IconType } from "react-icons";
 import { LuCodeXml, LuNetwork, LuSparkles } from "react-icons/lu";
+import { EXTERNAL_LINK_PROPS } from "@/lib/utils/external-link";
 
 const SECTION_CLASS = "mx-auto w-full max-w-[1200px] px-4 sm:px-8";
 const PRINCIPLE_ICONS: Record<WorkPrinciple["icon"], IconType> = {
@@ -42,6 +43,7 @@ export default function WorkPage() {
                 <a
                   key={link.href}
                   href={link.href}
+                  {...EXTERNAL_LINK_PROPS}
                   className={cn(PILL_CLASS, PILL_VARIANT.outline)}
                 >
                   <LinkLabel link={link} />
@@ -113,6 +115,7 @@ export default function WorkPage() {
                 <a
                   key={link.href}
                   href={link.href}
+                  {...EXTERNAL_LINK_PROPS}
                   className={cn(PILL_CLASS, "border-inverse-muted/40 text-inverse-foreground hover:border-inverse-foreground hover:bg-inverse-foreground hover:text-inverse")}
                 >
                   <LinkLabel link={link} />

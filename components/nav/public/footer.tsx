@@ -4,6 +4,7 @@ import { CONTACT_EMAIL, CONTACT_LINKS, type WorkLink } from "@/constants/work";
 import Link from "next/link";
 import { LuMail } from "react-icons/lu";
 import Wordmark from "./wordmark";
+import { EXTERNAL_LINK_PROPS } from "@/lib/utils/external-link";
 
 const HEADING_CLASS = "m-0 text-[13px] font-bold uppercase tracking-widest text-muted";
 const LINK_CLASS =
@@ -50,7 +51,7 @@ export default function PublicFooter() {
                 </li>
                 {CONTACT.map((link) => (
                   <li key={link.href}>
-                    <a href={link.href} className={LINK_CLASS}>
+                    <a href={link.href} {...EXTERNAL_LINK_PROPS} className={LINK_CLASS}>
                       <LinkLabel link={link} />
                     </a>
                   </li>

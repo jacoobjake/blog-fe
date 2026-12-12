@@ -5,6 +5,7 @@ import { cn } from "@heroui/styles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { EXTERNAL_LINK_PROPS, isExternalHref } from "@/lib/utils/external-link";
 
 const SECTION_CLASS = "mx-auto w-full max-w-[1200px] px-4 sm:px-8";
 const LABEL_CLASS = "text-[13px] font-bold uppercase tracking-widest text-muted";
@@ -56,7 +57,12 @@ export default async function ProjectPage({ params }: Props) {
                   <LinkLabel link={link} />
                 </Link>
               ) : (
-                <a key={link.href} href={link.href} className={className}>
+                <a
+                  key={link.href}
+                  href={link.href}
+                  {...(isExternalHref(link.href) ? EXTERNAL_LINK_PROPS : {})}
+                  className={className}
+                >
                   <LinkLabel link={link} />
                 </a>
               );
