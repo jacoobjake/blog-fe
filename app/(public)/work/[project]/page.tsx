@@ -1,9 +1,12 @@
 import { LinkLabel, PILL_CLASS, PILL_VARIANT } from "@/components/work/pill-link";
 import SystemDiagram from "@/components/work/system-diagram";
 import { getProject, PROJECT_PAGE_COPY, PROJECTS } from "@/constants/projects";
+import { WORK } from "@/constants/work";
 import { cn } from "@heroui/styles";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { EXTERNAL_LINK_PROPS, isExternalHref } from "@/lib/utils/external-link";
 
@@ -32,6 +35,8 @@ export default async function ProjectPage({ params }: Props) {
   const { architecture, lessons } = project;
   const index = PROJECTS.indexOf(project);
   const next = PROJECTS[index + 1];
+  // The same screenshot as the project's card on /work.
+  const screenshot = WORK.projects.items.find((item) => item.id === project.id)?.screenshot;
 
   return (
     <main className="flex w-full flex-col gap-18 pb-18 pt-4">
@@ -46,7 +51,13 @@ export default async function ProjectPage({ params }: Props) {
           </Link>
           <p className={cn(EYEBROW_CLASS, "text-accent-strong")}>{project.eyebrow}</p>
           <h1 className="m-0 font-serif text-[clamp(40px,5vw,64px)] font-bold leading-[1.08]">
-            {project.title}
+            {/* A domain is one long word; let it break before a dot so it fits a phone. */}
+            {project.title.split(/(?=\.)/).map((part, i) => (
+              <Fragment key={i}>
+                {i > 0 && <wbr />}
+                {part}
+              </Fragment>
+            ))}
           </h1>
           <p className="m-0 max-w-[760px] text-xl leading-[1.6] text-muted">{project.summary}</p>
           <div className="flex flex-wrap gap-3">
@@ -78,6 +89,19 @@ export default async function ProjectPage({ params }: Props) {
           </dl>
         </div>
       </section>
+
+      {screenshot?.src && (
+        <section className={SECTION_CLASS}>
+          <Image
+            src={screenshot.src}
+            alt={screenshot.alt}
+            width={screenshot.width ?? 1600}
+            height={screenshot.height ?? 1000}
+            sizes="(min-width: 1200px) 1136px, 100vw"
+            className="block h-auto w-full rounded-[28px] border border-border"
+          />
+        </section>
+      )}
 
       <section id="architecture" aria-labelledby="architecture-heading" className={SECTION_CLASS}>
         <div className="flex flex-col gap-5.5">

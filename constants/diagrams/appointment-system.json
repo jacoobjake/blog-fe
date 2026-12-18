@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "nodes": [
+    { "id": "customer", "label": "Customers", "sub": "public booking page", "x": 9, "y": 30, "decision": "public" },
+    { "id": "admin", "label": "Staff", "sub": "admin", "x": 9, "y": 74, "decision": "inertia" },
+    { "id": "inertia", "label": "Inertia + React", "sub": "HeroUI", "x": 29, "y": 52, "decision": "inertia" },
+    { "id": "laravel", "label": "Laravel 13", "sub": "controllers + services", "x": 50, "y": 52, "decision": "layers" },
+    { "id": "engine", "label": "Availability engine", "sub": "computed on read", "x": 71, "y": 22, "decision": "computed" },
+    { "id": "check", "label": "Overlap + buffer check", "sub": "before every save", "x": 71, "y": 52, "decision": "overlap" },
+    { "id": "audit", "label": "Override log", "sub": "+ activity log", "x": 71, "y": 82, "decision": "override" },
+    { "id": "queue", "label": "Queue + scheduler", "sub": "emails, bookings, billing", "x": 50, "y": 86, "decision": "queue" },
+    { "id": "db", "label": "Database", "sub": "bookings, invoices, credit notes", "x": 92, "y": 52, "decision": "storage" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "customer", "to": "inertia" },
+    { "id": "e2", "from": "admin", "to": "inertia" },
+    { "id": "e3", "from": "inertia", "to": "laravel" },
+    { "id": "e4", "from": "laravel", "to": "engine" },
+    { "id": "e5", "from": "laravel", "to": "check" },
+    { "id": "e6", "from": "check", "to": "audit" },
+    { "id": "e7", "from": "engine", "to": "db" },
+    { "id": "e8", "from": "check", "to": "db" },
+    { "id": "e9", "from": "laravel", "to": "queue" }
+  ],
+  "decisions": {
+    "public": {
+      "title": "Admin first, public booking second",
+      "context": "The tool had to be useful to the person running the schedule before anyone else could book into it.",
+      "decision": "Build appointment types, boards, weekly hours and admin bookings first. Public booking pages came later, on a slug per board, reusing the same availability and validation.",
+      "tradeoff": "Customers waited several phases for self-service, and the public flow had to fit rules designed for admins."
+    },
+    "inertia": {
+      "title": "One Laravel app with an Inertia front end",
+      "context": "Admin screens are forms, calendars and tables backed by the same server-side rules.",
+      "decision": "Render React pages through Inertia instead of building a separate API and SPA. HeroUI provides the components.",
+      "tradeoff": "The front end is tied to this backend. A mobile app or third-party integration would need a proper API later."
+    },
+    "layers": {
+      "title": "Thin controllers, services underneath",
+      "context": "The same booking rules run from admin screens, public pages and scheduled commands.",
+      "decision": "Business logic lives in services that any entry point can call. Database transactions open only at the top: the controller, command or job, never inside a service.",
+      "tradeoff": "More classes to navigate, and every new entry point has to remember to own its transaction."
+    },
+    "computed": {
+      "title": "Availability computed on read",
+      "context": "Open slots depend on weekly hours, closures, blackout periods, existing bookings and each type's buffers. Any of these can change at any time.",
+      "decision": "Store the rules, not the slots. The engine works out free time for a board, type and date range on each request, on a quarter-hour grid.",
+      "tradeoff": "Every availability request does real work, so wide date ranges are capped (16 weeks for admins) and queries need the right indexes."
+    },
+    "overlap": {
+      "title": "Buffers belong to each booking's own type",
+      "context": "A one-hour session with a 15-minute clean-up should still block the next slot, even if the next appointment is a different type.",
+      "decision": "Each booking claims an exclusion zone from its own type's buffer before, duration and buffer after. A new booking is valid only if its zone overlaps no other zone for that staff member, across all their boards.",
+      "tradeoff": "Checking one booking means loading its neighbours and their types, and the rule is harder to explain than a fixed grid."
+    },
+    "override": {
+      "title": "Overrides allowed, but recorded",
+      "context": "Real schedules sometimes need a double booking or a squeezed buffer.",
+      "decision": "Admins can bypass an overlap or buffer clash after confirming with a reason. Each bypass is saved as an override record with the bookings it conflicted with, and availability changes go to an activity log.",
+      "tradeoff": "More data and more UI: override badges, history on the booking, and an activity tab per board."
+    },
+    "queue": {
+      "title": "Billing and bookings that run themselves",
+      "context": "Recurring customers are billed per cycle, cancelled classes are owed credit, and none of it should depend on someone remembering.",
+      "decision": "Scheduled commands turn recurring series into bookings ahead of time and draft each customer's invoices on the billing cut-off day. Cancelling a booked class issues a credit note, which can be applied to its invoice automatically. Emails go out on the queue.",
+      "tradeoff": "A queue worker and the scheduler have to be running, or emails, future bookings and invoices quietly stop. Generated invoices start as drafts so a person still checks them."
+    },
+    "storage": {
+      "title": "Relational data, scoped by owner from day one",
+      "context": "It ships for a single owner, but more staff accounts are planned.",
+      "decision": "Every core table carries its owner's user id from the start, so multi-user support means filtering queries, not restructuring tables.",
+      "tradeoff": "Single-user code paths still carry scoping they don't need yet."
+    }
+  },
+  "tours": [
+    {
+      "id": "book",
+      "label": "A customer books a slot",
+      "steps": [
+        { "nodes": ["customer", "inertia"], "edges": ["e1"], "decision": "public", "caption": "A customer opens a board's public booking page." },
+        { "nodes": ["inertia", "laravel", "engine"], "edges": ["e3", "e4"], "decision": "computed", "caption": "Laravel asks the engine for open slots for the chosen service and dates." },
+        { "nodes": ["engine", "db"], "edges": ["e7"], "decision": "storage", "caption": "The engine reads the board's rules and existing bookings, then works out what's free." },
+        { "nodes": ["laravel", "check"], "edges": ["e5"], "decision": "overlap", "caption": "On submit, the slot is checked again against every booking's buffer zone." },
+        { "nodes": ["check", "db", "laravel", "queue"], "edges": ["e8", "e9"], "decision": "queue", "caption": "The booking is saved and the confirmation email goes out on the queue." }
+      ]
+    },
+    {
+      "id": "override",
+      "label": "Staff squeeze in a booking",
+      "steps": [
+        { "nodes": ["admin", "inertia"], "edges": ["e2"], "decision": "inertia", "caption": "A staff member books a time that's already taken." },
+        { "nodes": ["inertia", "laravel"], "edges": ["e3"], "decision": "layers", "caption": "The controller opens a transaction and hands over to the booking service." },
+        { "nodes": ["laravel", "check"], "edges": ["e5"], "decision": "overlap", "caption": "The check finds a clash and asks for confirmation instead of saving." },
+        { "nodes": ["check", "audit"], "edges": ["e6"], "decision": "override", "caption": "With a reason given, the booking is saved and the override is recorded." }
+      ]
+    }
+  ]
+}

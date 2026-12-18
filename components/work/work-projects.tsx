@@ -21,28 +21,34 @@ function ProjectCard({ project, ctaLabel }: { project: WorkProject; ctaLabel: st
         photo={project.screenshot}
         sizes="(min-width: 1200px) 380px, 100vw"
         className="h-45 shrink-0 bg-surface-secondary"
+        imageClassName="object-top"
         placeholderClassName="text-sm font-semibold tracking-[.08em]"
       />
-      <div className="flex flex-col gap-2.5 p-6">
-        <h3 className="m-0 text-[21px] font-bold">{project.title}</h3>
-        <p className="m-0 text-base leading-[1.6] text-muted">{project.summary}</p>
-        {project.stack.length > 0 && (
-          <ul aria-label="Stack" className="m-0 flex list-none flex-wrap gap-2 p-0">
-            {project.stack.map((item) => (
-              <li
-                key={item}
-                className="rounded-full border border-border bg-surface px-3 py-1.5 text-sm font-medium"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        )}
-        {project.href && (
-          <span className="mt-1 text-base font-bold text-accent-strong">
-            {ctaLabel} <span aria-hidden="true">→</span>
-          </span>
-        )}
+      {/* Space-between pins the chips and link to the bottom, so they line up across cards. */}
+      <div className="flex flex-1 flex-col justify-between gap-4 p-6">
+        <div className="flex flex-col gap-2.5">
+          <h3 className="m-0 text-[21px] font-bold">{project.title}</h3>
+          <p className="m-0 text-base leading-[1.6] text-muted">{project.summary}</p>
+        </div>
+        <div className="flex flex-col gap-3.5">
+          {project.stack.length > 0 && (
+            <ul aria-label="Stack" className="m-0 flex list-none flex-wrap gap-2 p-0">
+              {project.stack.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full border border-border bg-surface px-3 py-1.5 text-sm font-medium"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
+          {project.href && (
+            <span className="text-base font-bold text-accent-strong">
+              {ctaLabel} <span aria-hidden="true">→</span>
+            </span>
+          )}
+        </div>
       </div>
     </>
   );
