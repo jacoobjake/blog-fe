@@ -211,9 +211,19 @@ export const WORK: WorkContent = {
         summary:
           "This site. Laravel API with GraphQL for reads and REST for writes, role-based admin, and a Next.js front end on Cloudflare.",
         stack: ["Laravel", "GraphQL", "Next.js"],
-        skills: ["Laravel", "GraphQL", "Next.js · React", "TypeScript", "REST APIs", "PostgreSQL", "Redis"],
-        screenshot: { src: "/images/thepotatoengineer-screenshot.avif", alt: "Screenshot of thepotatoengineer.com", placeholderLabel: "[SCREENSHOT]" },
+        skills: ["Laravel", "GraphQL", "Next.js · React", "TypeScript", "REST APIs", "PostgreSQL"],
+        screenshot: { src: "/images/thepotatoengineer-screenshot.avif", alt: "Screenshot of thepotatoengineer.com", placeholderLabel: "[SCREENSHOT]", width: 1600, height: 757 },
         href: "/work/thepotatoengineer",
+      },
+      {
+        id: "appointment-system",
+        title: "Appointment system",
+        summary:
+          "Booking platform with availability computed from weekly rules, buffer-aware overlap checks with audited overrides, public booking pages, and automated invoicing and credit notes.",
+        stack: ["Laravel", "Inertia.js", "React"],
+        skills: ["Laravel", "Next.js · React"],
+        screenshot: { src: "/images/appointment-system-dashboard.avif", alt: "Admin dashboard of the appointment system, showing a month of bookings", placeholderLabel: "[SCREENSHOT]", width: 1600, height: 1000 },
+        href: "/work/appointment-system",
       },
     ],
     github: {

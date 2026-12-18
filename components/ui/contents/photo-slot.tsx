@@ -7,11 +7,14 @@ export default function PhotoSlot({
   photo,
   sizes,
   className,
+  imageClassName,
   placeholderClassName,
 }: {
   photo: Photo;
   sizes: string;
   className?: string;
+  /** Extra classes for the image, e.g. to change which part object-cover keeps. */
+  imageClassName?: string;
   placeholderClassName?: string;
 }) {
   return (
@@ -22,7 +25,7 @@ export default function PhotoSlot({
           alt={photo.alt}
           fill
           sizes={sizes}
-          className="object-cover"
+          className={cn("object-cover", imageClassName)}
         />
       ) : (
         <div

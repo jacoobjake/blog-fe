@@ -9,7 +9,7 @@
     { "id": "rest", "label": "REST", "sub": "all writes", "x": 52, "y": 58, "decision": "rest" },
     { "id": "laravel", "label": "Laravel 12", "sub": "API on Laravel Cloud", "x": 73, "y": 40, "decision": "scope" },
     { "id": "auth", "label": "Sanctum + policies", "sub": "4 roles", "x": 73, "y": 78, "decision": "authz" },
-    { "id": "db", "label": "PostgreSQL", "sub": "+ Redis queue", "x": 92, "y": 40, "decision": "storage" }
+    { "id": "db", "label": "PostgreSQL", "sub": "+ database queue", "x": 92, "y": 40, "decision": "storage" }
   ],
   "edges": [
     { "id": "e1", "from": "reader", "to": "next" },
@@ -48,10 +48,10 @@
       "tradeoff": "One rule covers every list, so a mistake there is a mistake everywhere. Feature tests guard it."
     },
     "storage": {
-      "title": "PostgreSQL, with Redis for the queue",
-      "context": "Posts, authors, tags and images are relational, and resizing an upload should not hold up a save.",
-      "decision": "Store everything in PostgreSQL. Redis backs the cache and a queue, and a separate worker generates image thumbnails in the background.",
-      "tradeoff": "More moving parts to keep running: a database server, Redis and a queue worker beside the API."
+      "title": "PostgreSQL, and the queue lives there too",
+      "context": "Posts, authors, tags and images are relational, resizing an upload should not hold up a save, and the site is small enough that every extra service is a monthly cost.",
+      "decision": "Store everything in PostgreSQL, including the job queue. Image thumbnails are generated in the background from that queue, with no Redis to pay for or run.",
+      "tradeoff": "A database queue polls the same database the site reads from. Fine at this traffic, and because Laravel's queue drivers share one interface, moving to Redis later is a config change, not a rewrite."
     },
     "editor": {
       "title": "A block editor, stored compressed",

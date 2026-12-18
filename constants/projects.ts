@@ -4,6 +4,7 @@
  */
 
 import { SystemDiagramSchema, type SystemDiagram } from "@/lib/schemas/system-diagram";
+import appointmentSystemDiagram from "./diagrams/appointment-system.json";
 import thepotatoengineerDiagram from "./diagrams/thepotatoengineer.json";
 import type { WorkLink } from "./work";
 
@@ -47,7 +48,7 @@ export const PROJECTS: ProjectPage[] = [
       { label: "My role", value: "Everything: design, API, front end, hosting" },
       {
         label: "Stack",
-        value: "Laravel 12 · Lighthouse GraphQL · PostgreSQL · Redis · Next.js 16 · Craft.js",
+        value: "Laravel 12 · Lighthouse GraphQL · PostgreSQL · Next.js 16 · Craft.js",
       },
       {
         label: "Hosting",
@@ -62,6 +63,31 @@ export const PROJECTS: ProjectPage[] = [
         "Follow a request through the system. Every step is a decision, and every decision had a cost.",
       // Parsed so a bad edit to the JSON fails the build instead of the page.
       diagram: SystemDiagramSchema.parse(thepotatoengineerDiagram),
+    },
+    lessons: [],
+  },
+  {
+    id: "appointment-system",
+    eyebrow: "Side project · 2026—now",
+    title: "Appointment system",
+    summary:
+      "A booking platform for people who sell their time: staff set weekly hours per board, customers book open slots, the system keeps buffers between appointments, and billing runs itself. I built it to run my wife's business, so it handles real bookings and real billing.",
+    links: [],
+    facts: [
+      { label: "My role", value: "Everything: design, back end, front end" },
+      { label: "Stack", value: "Laravel 13 · Inertia.js · React 19 · HeroUI · Tailwind CSS" },
+      {
+        label: "Scope",
+        value: "Availability boards, recurring and one-off bookings, public booking pages, automated invoicing and credit notes",
+      },
+      { label: "Safety net", value: "Around 550 feature and unit tests" },
+    ],
+    architecture: {
+      eyebrow: "Under the hood",
+      title: "How it's built, and why",
+      intro:
+        "Follow a booking through the system. Most of the work is deciding when a time is actually free.",
+      diagram: SystemDiagramSchema.parse(appointmentSystemDiagram),
     },
     lessons: [],
   },
