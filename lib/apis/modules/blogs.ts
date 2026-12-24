@@ -339,7 +339,7 @@ export function createBlogApi(fetcher: ApiFetcher) {
       return posts;
     },
     getBlog: async (slug: string) => {
-      const response = await gql.request<{ blog: Blog }>(blogDetailsQuery, {
+      const response = await gql.request<{ blog: Blog | null }>(blogDetailsQuery, {
         slug,
       });
 

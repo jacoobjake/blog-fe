@@ -1,6 +1,7 @@
 import BlogEditor from "@/components/editors/blog-editor";
 import { getServerApi } from "@/lib/apis/server";
 import { getCurrentUserAuthorProfile } from "@/lib/utils/default-author-profile";
+import { notFound } from "next/navigation";
 
 export default async function BlogEditorPage({
   searchParams,
@@ -14,6 +15,7 @@ export default async function BlogEditorPage({
 
   if (slug) {
     blog = await api.blogs.getBlog(slug);
+    if (!blog) notFound();
   }
 
   if (!blog?.author_profile) {

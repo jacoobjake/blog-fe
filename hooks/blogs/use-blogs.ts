@@ -1,6 +1,5 @@
 "use client";
 
-import { deleteBlogAction } from "@/lib/actions/blogs";
 import { blogApi } from "@/lib/apis";
 import type {
   BlogListFilters,
@@ -13,6 +12,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import type { PaginationState, SortingState } from "@tanstack/react-table";
+import { useCallback } from "react";
 
 export type BlogListQueryVariables = {
   pagination: PaginationState;
@@ -33,16 +33,23 @@ export const blogQueryKeys = {
   dashboard: ["admin-dashboard"] as const,
 };
 
-export function useDeleteBlog() {
+/** Makes cached blog lists refetch. Call it after a post is changed or deleted. */
+export function useInvalidateBlogs() {
   const queryClient = useQueryClient();
 
+  return useCallback(() => {
+    queryClient.invalidateQueries({ queryKey: blogQueryKeys.all });
+    queryClient.invalidateQueries({ queryKey: blogQueryKeys.publicAll });
+    queryClient.invalidateQueries({ queryKey: blogQueryKeys.dashboard });
+  }, [queryClient]);
+}
+
+export function useDeleteBlog() {
+  const invalidateBlogs = useInvalidateBlogs();
+
   return useMutation({
-    mutationFn: (slug: string) => deleteBlogAction(slug),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: blogQueryKeys.all });
-      queryClient.invalidateQueries({ queryKey: blogQueryKeys.publicAll });
-      queryClient.invalidateQueries({ queryKey: blogQueryKeys.dashboard });
-    },
+    mutationFn: (slug: string) => blogApi.deleteBlog(slug),
+    onSuccess: invalidateBlogs,
   });
 }
 

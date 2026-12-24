@@ -4,13 +4,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { useEditor } from "@craftjs/core";
 
-import { createBlogAction, updateBlogAction } from "@/lib/actions";
+import { useInvalidateBlogs } from "@/hooks/blogs";
 import { blogApi } from "@/lib/apis/browser";
 import {
   buildBlogPayload,
   getSerializedEditorState,
 } from "@/lib/editors/build-blog-payload";
 import type { Blog } from "@/lib/types";
+import { refreshPublicBlogs } from "@/lib/utils/refresh-public-blogs";
 
 export type AutoSaveStatus = "idle" | "pending" | "saving" | "saved" | "error";
 
@@ -36,6 +37,7 @@ export function useBlogAutoSave({
   debounceMs = 3000,
 }: UseBlogAutoSaveOptions) {
   const router = useRouter();
+  const invalidateBlogs = useInvalidateBlogs();
   const [status, setStatus] = useState<AutoSaveStatus>("idle");
   const [lastSavedAt, setLastSavedAt] = useState<Date | null>(null);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
@@ -47,11 +49,6 @@ export function useBlogAutoSave({
   const inFlightSaveRef = useRef<Promise<SaveResult> | null>(null);
   const isMountedRef = useRef(true);
   const hasInitializedSnapshotRef = useRef(false);
-
-  useEffect(() => {
-    currentSlugRef.current = blog?.slug;
-    serverPublishStateRef.current = blog?.is_published ?? false;
-  }, [blog?.slug, blog?.is_published]);
 
   useEffect(() => {
     if (!isReady || hasInitializedSnapshotRef.current) return;
@@ -86,23 +83,19 @@ export function useBlogAutoSave({
 
       try {
         const slug = currentSlugRef.current;
-        let result: { slug: string };
+        const result = slug
+          ? await blogApi.updateBlog(slug, payload)
+          : await blogApi.createBlog(payload);
 
-        if (mode === "manual") {
-          // Server actions also refresh the public pages.
-          result = slug
-            ? await updateBlogAction(slug, payload)
-            : await createBlogAction(payload);
-          serverPublishStateRef.current = payload.is_published;
-        } else {
-          result = slug
-            ? await blogApi.updateBlog(slug, payload)
-            : await blogApi.createBlog({ ...payload, is_published: false });
-        }
-
+        // This hook owns the slug and publish state from here on: page data can lag behind.
         currentSlugRef.current = result.slug;
+        serverPublishStateRef.current = payload.is_published;
+        invalidateBlogs();
         if (result.slug !== slug && isMountedRef.current) {
           router.replace(`/admin/editor/blogs?slug=${result.slug}`);
+        }
+        if (mode === "manual") {
+          refreshPublicBlogs({ slug: result.slug, previousSlug: slug });
         }
 
         lastSavedSnapshotRef.current = snapshot;
@@ -120,7 +113,7 @@ export function useBlogAutoSave({
         return "error";
       }
     },
-    [query, router],
+    [invalidateBlogs, query, router],
   );
 
   /** Saves the latest content now, after any save that is already running. */
