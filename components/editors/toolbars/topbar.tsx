@@ -11,12 +11,12 @@ import {
   FiEyeOff,
   FiLoader,
 } from "react-icons/fi";
-import { useRouter } from "next/navigation";
 
 import type { AutoSaveStatus } from "@/hooks/editors";
 
 type TopbarProps = {
   isPreview?: boolean;
+  onBack?: () => void;
   onPreview?: () => void;
   onFinish?: () => void;
   isSaving?: boolean;
@@ -40,8 +40,8 @@ function getAutoSaveTooltip(
   lastSavedAt: Date | null | undefined,
   hasUnsavedChanges: boolean,
 ) {
-  if (autoSaveStatus === "saving") return "Auto-saving...";
-  if (autoSaveStatus === "error") return "Auto-save failed";
+  if (autoSaveStatus === "saving") return "Saving...";
+  if (autoSaveStatus === "error") return "Save failed";
   if (autoSaveStatus === "pending" || hasUnsavedChanges) {
     return "Unsaved changes";
   }
@@ -96,6 +96,7 @@ function AutoSaveStatusIcon({
 
 export const Topbar = ({
   isPreview = false,
+  onBack,
   onPreview,
   onFinish,
   isSaving = false,
@@ -103,12 +104,6 @@ export const Topbar = ({
   lastSavedAt = null,
   hasUnsavedChanges = false,
 }: TopbarProps) => {
-  const router = useRouter();
-
-  const handleBack = () => {
-    router.push("/admin/blogs");
-  };
-
   return (
     <div className="w-full h-14 bg-surface border-b border-separator flex justify-between items-center px-4">
       <div>
@@ -116,7 +111,7 @@ export const Topbar = ({
           aria-label="Go Back"
           variant="ghost"
           size="sm"
-          onPress={handleBack}
+          onPress={onBack}
         >
           <FiChevronLeft className="size-4 shrink-0" />
           Back

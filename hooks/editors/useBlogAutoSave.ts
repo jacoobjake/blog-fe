@@ -4,14 +4,20 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { useEditor } from "@craftjs/core";
 
+import { useInvalidateBlogs } from "@/hooks/blogs";
 import { blogApi } from "@/lib/apis/browser";
 import {
   buildBlogPayload,
   getSerializedEditorState,
 } from "@/lib/editors/build-blog-payload";
 import type { Blog } from "@/lib/types";
+import { refreshPublicBlogs } from "@/lib/utils/refresh-public-blogs";
 
 export type AutoSaveStatus = "idle" | "pending" | "saving" | "saved" | "error";
+
+export type SaveResult = "saved" | "invalid" | "error";
+
+type SaveMode = "auto" | "manual";
 
 type EditorQuery = ReturnType<typeof useEditor>["query"];
 
@@ -31,6 +37,7 @@ export function useBlogAutoSave({
   debounceMs = 3000,
 }: UseBlogAutoSaveOptions) {
   const router = useRouter();
+  const invalidateBlogs = useInvalidateBlogs();
   const [status, setStatus] = useState<AutoSaveStatus>("idle");
   const [lastSavedAt, setLastSavedAt] = useState<Date | null>(null);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
@@ -39,13 +46,9 @@ export function useBlogAutoSave({
   const lastSavedSnapshotRef = useRef<string | null>(null);
   const serverPublishStateRef = useRef(blog?.is_published ?? false);
   const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const isSavingRef = useRef(false);
+  const inFlightSaveRef = useRef<Promise<SaveResult> | null>(null);
+  const isMountedRef = useRef(true);
   const hasInitializedSnapshotRef = useRef(false);
-
-  useEffect(() => {
-    currentSlugRef.current = blog?.slug;
-    serverPublishStateRef.current = blog?.is_published ?? false;
-  }, [blog?.slug, blog?.is_published]);
 
   useEffect(() => {
     if (!isReady || hasInitializedSnapshotRef.current) return;
@@ -56,54 +59,85 @@ export function useBlogAutoSave({
     setStatus("saved");
   }, [isReady, query]);
 
-  const performSave = useCallback(async () => {
-    if (!enabled || !isReady || isSavingRef.current) return;
-
-    const payload = buildBlogPayload(query, {
-      preservePublishState: true,
-      serverPublishState: serverPublishStateRef.current,
-    });
-    if (!payload) return;
-
-    const currentSnapshot = getSerializedEditorState(query);
-    if (currentSnapshot === lastSavedSnapshotRef.current) {
-      setHasUnsavedChanges(false);
-      setStatus("saved");
-      return;
-    }
-
-    isSavingRef.current = true;
-    setStatus("saving");
-
-    try {
-      const slug = currentSlugRef.current;
-
-      if (slug) {
-        const result = await blogApi.updateBlog(slug, payload);
-        if (result.slug !== slug) {
-          currentSlugRef.current = result.slug;
-          router.replace(`/admin/editor/blogs?slug=${result.slug}`);
-        }
-      } else {
-        const result = await blogApi.createBlog({
-          ...payload,
-          is_published: false,
-        });
-        currentSlugRef.current = result.slug;
-        router.replace(`/admin/editor/blogs?slug=${result.slug}`);
+  const persist = useCallback(
+    async (mode: SaveMode): Promise<SaveResult> => {
+      const snapshot = getSerializedEditorState(query);
+      if (mode === "auto" && snapshot === lastSavedSnapshotRef.current) {
+        setHasUnsavedChanges(false);
+        setStatus("saved");
+        return "saved";
       }
 
-      lastSavedSnapshotRef.current = currentSnapshot;
-      setLastSavedAt(new Date());
-      setHasUnsavedChanges(false);
-      setStatus("saved");
-    } catch (error) {
-      console.error("Auto-save failed:", error);
-      setStatus("error");
-    } finally {
-      isSavingRef.current = false;
-    }
-  }, [enabled, isReady, query, router]);
+      const payload = buildBlogPayload(
+        query,
+        mode === "auto"
+          ? {
+              preservePublishState: true,
+              serverPublishState: serverPublishStateRef.current,
+            }
+          : undefined,
+      );
+      if (!payload) return "invalid";
+
+      setStatus("saving");
+
+      try {
+        const slug = currentSlugRef.current;
+        const result = slug
+          ? await blogApi.updateBlog(slug, payload)
+          : await blogApi.createBlog(payload);
+
+        // This hook owns the slug and publish state from here on: page data can lag behind.
+        currentSlugRef.current = result.slug;
+        serverPublishStateRef.current = payload.is_published;
+        invalidateBlogs();
+        if (result.slug !== slug && isMountedRef.current) {
+          router.replace(`/admin/editor/blogs?slug=${result.slug}`);
+        }
+        if (mode === "manual") {
+          refreshPublicBlogs({ slug: result.slug, previousSlug: slug });
+        }
+
+        lastSavedSnapshotRef.current = snapshot;
+        setLastSavedAt(new Date());
+
+        // Edits made while the request was running have their own save queued.
+        const hasNewerEdits = getSerializedEditorState(query) !== snapshot;
+        setHasUnsavedChanges(hasNewerEdits);
+        setStatus(hasNewerEdits ? "pending" : "saved");
+        return "saved";
+      } catch (error) {
+        console.error("Failed to save blog:", error);
+        setHasUnsavedChanges(true);
+        setStatus("error");
+        return "error";
+      }
+    },
+    [invalidateBlogs, query, router],
+  );
+
+  /** Saves the latest content now, after any save that is already running. */
+  const save = useCallback(
+    async (mode: SaveMode): Promise<SaveResult> => {
+      if (debounceTimerRef.current) {
+        clearTimeout(debounceTimerRef.current);
+        debounceTimerRef.current = null;
+      }
+
+      while (inFlightSaveRef.current) {
+        await inFlightSaveRef.current;
+      }
+
+      const request = persist(mode);
+      inFlightSaveRef.current = request;
+      try {
+        return await request;
+      } finally {
+        inFlightSaveRef.current = null;
+      }
+    },
+    [persist],
+  );
 
   const scheduleSave = useCallback(() => {
     if (!enabled || !isReady) return;
@@ -119,30 +153,34 @@ export function useBlogAutoSave({
     }
 
     debounceTimerRef.current = setTimeout(() => {
-      void performSave();
+      void save("auto");
     }, debounceMs);
-  }, [debounceMs, enabled, isReady, performSave, query]);
+  }, [debounceMs, enabled, isReady, query, save]);
 
+  // Leaving the editor saves edits that are still waiting for the debounce.
   useEffect(() => {
-    return () => {
-      if (debounceTimerRef.current) {
-        clearTimeout(debounceTimerRef.current);
-      }
-    };
-  }, []);
+    isMountedRef.current = true;
 
-  const markSaved = useCallback((snapshot?: string) => {
-    lastSavedSnapshotRef.current = snapshot ?? getSerializedEditorState(query);
-    setLastSavedAt(new Date());
-    setHasUnsavedChanges(false);
-    setStatus("saved");
-  }, [query]);
+    return () => {
+      isMountedRef.current = false;
+      if (debounceTimerRef.current) void save("auto");
+    };
+  }, [save]);
+
+  // Closing or reloading the tab can't wait for a save, so the browser asks first.
+  useEffect(() => {
+    if (!hasUnsavedChanges) return;
+
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [hasUnsavedChanges]);
 
   return {
     status,
     lastSavedAt,
     hasUnsavedChanges,
     scheduleSave,
-    markSaved,
+    save,
   };
 }

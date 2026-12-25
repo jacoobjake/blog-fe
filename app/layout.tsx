@@ -18,6 +18,7 @@ import "@/styles/globals.css";
 import { COOKIE_NAME, THEME_STORAGE_KEY } from "@/constants";
 import { isTheme } from "@/lib/utils/theme";
 import type { Theme } from "@/lib/types";
+import InlineScript from "@/components/ui/theme/inline-script";
 
 export const metadata: Metadata = {
   title: process.env.NEXT_PUBLIC_APP_NAME,
@@ -43,9 +44,8 @@ export default async function RootLayout({
       style={{ colorScheme: theme }}
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
+        <InlineScript
+          html={`
               (function() {
                   try {
                       var theme = null;
@@ -66,8 +66,7 @@ export default async function RootLayout({
                       root.style.colorScheme = theme;
                       document.cookie = ${JSON.stringify(COOKIE_NAME.THEME)} + '=' + theme + '; path=/; max-age=31536000; SameSite=Lax';
                   } catch (_) {}
-              })();`,
-          }}
+              })();`}
         />
       </head>
       <body className="bg-background text-foreground relative">{children}</body>

@@ -4,6 +4,7 @@ import BlogDetailsToolbar from "@/components/forms/blogs/blog-details-toolbar";
 import { AdminPage, AdminPageSection } from "@/components/ui/containers";
 import { getServerApi } from "@/lib/apis/server";
 import { getCurrentUserAuthorProfile } from "@/lib/utils/default-author-profile";
+import { notFound } from "next/navigation";
 
 export default async function BlogDetailsPage({
   params,
@@ -13,6 +14,8 @@ export default async function BlogDetailsPage({
   const { slug } = await params;
   const api = await getServerApi();
   const blog = await api.blogs.getBlog(slug);
+  if (!blog) notFound();
+
   const defaultAuthorProfile = blog.author_profile
     ? null
     : await getCurrentUserAuthorProfile(api);

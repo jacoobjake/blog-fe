@@ -2,10 +2,12 @@
 
 import { BlogDetailsForm } from "@/components/forms/blogs";
 import { useAuth } from "@/hooks/auth";
-import { updateBlogAction } from "@/lib/actions/blogs";
+import { useInvalidateBlogs } from "@/hooks/blogs";
+import { blogApi } from "@/lib/apis";
 import type { UpdateBlogMetadataDto } from "@/lib/schemas/blog";
 import { Blog } from "@/lib/types";
 import { canManageBlog } from "@/lib/utils/blog-permissions";
+import { refreshPublicBlogs } from "@/lib/utils/refresh-public-blogs";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { BLOG_DETAILS_FORM_ID } from "./blog-details-toolbar";
@@ -21,16 +23,19 @@ export default function BlogDetailsPageContent({
 }: BlogDetailsPageContentProps) {
   const router = useRouter();
   const { user } = useAuth();
+  const invalidateBlogs = useInvalidateBlogs();
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const canManage = canManageBlog(user, blog);
 
   const handleSubmit = async (data: UpdateBlogMetadataDto) => {
-    const result = await updateBlogAction(blog.slug, data);
+    const result = await blogApi.updateBlog(blog.slug, data);
+    invalidateBlogs();
     setSuccessMessage("Blog updated successfully.");
 
     if (result.slug !== blog.slug) {
       router.replace(`/admin/blogs/${result.slug}`);
     }
+    refreshPublicBlogs({ slug: result.slug, previousSlug: blog.slug });
   };
 
   return (

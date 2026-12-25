@@ -1,6 +1,7 @@
 "use client";
 
 import { useDeleteBlog } from "@/hooks/blogs";
+import { refreshPublicBlogs } from "@/lib/utils/refresh-public-blogs";
 import { formatError } from "@/lib/utils/api-error";
 import { Button, Modal, useOverlayState } from "@heroui/react";
 import { useRouter } from "next/navigation";
@@ -36,6 +37,7 @@ export default function DeleteBlogButton({
       if (redirectTo) {
         router.push(redirectTo);
       }
+      refreshPublicBlogs({ slug });
     } catch (e) {
       setError(formatError(e).message);
     }
