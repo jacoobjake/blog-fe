@@ -1,30 +1,34 @@
 "use client";
 
+import { ROUND_THEME_SWITCH_CLASS } from "@/components/nav/public/header";
+import Wordmark from "@/components/nav/public/wordmark";
 import { ThemeSwitch } from "@/components/ui/theme";
+import { useAuth } from "@/hooks/auth";
 import { getIcon } from "@/lib/resolvers/icon-resolver";
 import { getAdminNavRoutes } from "@/lib/utils/admin-nav";
-import {
-  Button,
-  CloseButton,
-  cn,
-  Link,
-  Modal,
-  Separator,
-  useOverlayState,
-} from "@heroui/react";
-import { RxHamburgerMenu } from "react-icons/rx";
-import { usePathname } from "next/navigation";
 import { matchesRoutePattern } from "@/lib/utils/route";
-import { useAuth } from "@/hooks/auth";
+import { Button, CloseButton, cn, Modal, useOverlayState } from "@heroui/react";
+import { buttonVariants } from "@heroui/styles";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { FiLogOut, FiUser } from "react-icons/fi";
+import { RxHamburgerMenu } from "react-icons/rx";
+import UserInitial from "./user-initial";
 
+const ACCOUNT_BUTTON_CLASS =
+  "h-11 w-full rounded-full border border-border-secondary bg-surface text-[15px] font-semibold text-foreground hover:bg-surface-tertiary";
+
+/** The phone header's menu: a sheet from the right with the admin links and account. */
 export default function MobileMenu() {
   const { isOpen, open, close, setOpen } = useOverlayState();
   const pathname = usePathname();
-  const { user } = useAuth();
-  const navRoutes = getAdminNavRoutes(user);
+  const router = useRouter();
+  const { user, logout } = useAuth();
 
-  const isActivePath = (pattern: string) =>
-    matchesRoutePattern(pathname, pattern);
+  const handleLogout = async () => {
+    await logout();
+    router.push("/admin/login");
+  };
 
   return (
     <div className="md:hidden">
@@ -32,7 +36,7 @@ export default function MobileMenu() {
         variant="ghost"
         isIconOnly
         aria-label="Open navigation menu"
-        className="text-accent rounded-md"
+        className={ROUND_THEME_SWITCH_CLASS}
         onPress={open}
       >
         <RxHamburgerMenu />
@@ -41,69 +45,94 @@ export default function MobileMenu() {
         isOpen={isOpen}
         onOpenChange={setOpen}
         className={cn(
-          "data-entering:animate-in",
-          "data-entering:ease-out-quint",
-          "data-entering:fade-in-0",
-          "data-entering:duration-400",
-          "data-exiting:animate-out",
-          "data-exiting:ease-out-quint",
-          "data-exiting:fade-out-0",
-          "data-exiting:duration-400",
+          "bg-foreground/30 backdrop-blur-[2px]",
+          "data-entering:animate-in data-entering:fade-in-0 data-entering:duration-300",
+          "data-exiting:animate-out data-exiting:fade-out-0 data-exiting:duration-300",
         )}
       >
         <Modal.Container
           className={cn(
-            "data-entering:animate-in",
-            "data-entering:ease-out-quint",
-            "data-entering:slide-in-from-left-5",
-            "data-entering:duration-400",
-            "data-entering:zoom-in-100",
-            "data-exiting:animate-out",
-            "data-exiting:ease-out-quint",
-            "data-exiting:slide-out-to-left-5",
-            "data-exiting:duration-400",
-            "data-exiting:zoom-out-100",
+            "data-entering:animate-in data-entering:slide-in-from-right-full data-entering:duration-400 data-entering:ease-out-quint",
+            "data-exiting:animate-out data-exiting:slide-out-to-right-full data-exiting:duration-300 data-exiting:ease-out-quint",
           )}
         >
           <Modal.Dialog
             aria-label="Navigation menu"
-            className="fixed rounded-l-none rounded-r-md inset-y-0 left-0 w-5/8 bg-surface space-y-4 shadow-sm shadow-accent-foreground"
+            className="fixed inset-y-0 right-0 m-0 flex h-dvh w-[min(88vw,380px)] max-w-none flex-col gap-0 rounded-none rounded-l-[28px] border-l border-border bg-background p-0 shadow-[0_0_48px_rgba(43,31,20,0.18)]"
           >
-            <Modal.Header className="flex flex-row w-full items-center gap-2">
+            <div className="flex items-center justify-between gap-2 border-b border-border py-4.5 pl-5.5 pr-3">
+              <span onClick={close} className="[&_a]:text-[19px]">
+                <Wordmark />
+              </span>
               <CloseButton
                 aria-label="Close navigation menu"
                 onClick={close}
-                className="bg-transparent transition-transform hover:scale-130 text-accent"
+                className="size-11 shrink-0 rounded-full bg-transparent text-foreground hover:bg-surface-secondary"
               />
-              <ThemeSwitch />
-            </Modal.Header>
-            <Separator />
-            <Modal.Body className="flex flex-col items-start gap-6">
-              {navRoutes.map((route) => (
-                <div key={route.href}>
-                  <Link
-                    className={cn(
-                      "decoration-0 text-2xl transition-all hover:scale-105 gap-2",
-                      {
-                        "text-accent": isActivePath(route.pattern),
-                        "text-foreground": !isActivePath(route.pattern),
-                      },
-                    )}
-                    href={route.href}
-                  >
-                    {route.label}
-                    <Link.Icon
-                      className={cn("size-10", {
-                        "text-accent/70": isActivePath(route.pattern),
-                        "text-foreground/70": !isActivePath(route.pattern),
-                      })}
-                    >
-                      {getIcon(route.icon, 30)}
-                    </Link.Icon>
-                  </Link>
-                </div>
-              ))}
-            </Modal.Body>
+            </div>
+
+            <nav aria-label="Admin" className="flex-1 overflow-y-auto px-6 pt-2.5">
+              <ul className="m-0 flex list-none flex-col p-0">
+                {getAdminNavRoutes(user).map((route) => {
+                  const isActive = matchesRoutePattern(pathname, route.pattern);
+
+                  return (
+                    <li key={route.href} className="border-b border-border">
+                      <Link
+                        href={route.href}
+                        onClick={close}
+                        aria-current={isActive ? "page" : undefined}
+                        className={cn(
+                          "flex min-h-16 items-center gap-3.5 font-serif text-[23px] font-semibold no-underline transition-colors",
+                          isActive
+                            ? "text-accent-strong"
+                            : "text-foreground hover:text-accent-strong",
+                        )}
+                      >
+                        <span aria-hidden="true">{getIcon(route.icon, 22)}</span>
+                        {route.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            <div className="flex flex-col gap-3.5 border-t border-border bg-surface-secondary px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4.5">
+              <div className="flex items-center gap-3">
+                <UserInitial name={user?.name} className="size-11" />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="truncate font-semibold text-foreground">
+                    {user?.name}
+                  </span>
+                  <span className="truncate text-sm text-muted">
+                    {user?.email}
+                  </span>
+                </span>
+                <ThemeSwitch className={ROUND_THEME_SWITCH_CLASS} />
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <Link
+                  href="/admin/profile"
+                  onClick={close}
+                  className={cn(
+                    buttonVariants({ variant: "ghost" }),
+                    ACCOUNT_BUTTON_CLASS,
+                  )}
+                >
+                  <FiUser aria-hidden="true" />
+                  Profile
+                </Link>
+                <Button
+                  variant="ghost"
+                  onPress={handleLogout}
+                  className={ACCOUNT_BUTTON_CLASS}
+                >
+                  <FiLogOut aria-hidden="true" />
+                  Log out
+                </Button>
+              </div>
+            </div>
           </Modal.Dialog>
         </Modal.Container>
       </Modal.Backdrop>

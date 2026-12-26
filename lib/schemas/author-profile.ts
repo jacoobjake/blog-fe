@@ -1,4 +1,5 @@
 import * as z from "zod";
+import { tooLong, tooShort } from "./length-messages";
 
 const AuthorUserLinkSchema = z.discriminatedUnion("link", [
   z.object({
@@ -12,7 +13,7 @@ const AuthorUserLinkSchema = z.discriminatedUnion("link", [
     link: z.literal("new"),
     name: z.string().min(1, "Name is required").max(255),
     email: z.string().email("Enter a valid email"),
-    password: z.string().min(8, "Password must be at least 8 characters"),
+    password: z.string().min(8, tooShort("Password")),
     roles: z.array(z.string()).default(["author"]),
   }),
 ]);
@@ -21,7 +22,7 @@ export const AuthorProfileFieldsSchema = z.object({
   name: z
     .string()
     .min(1, "Name is required")
-    .max(255, "Name must be less than 255 characters"),
+    .max(255, tooLong("Name")),
   bio: z.string().nullable().optional(),
 });
 

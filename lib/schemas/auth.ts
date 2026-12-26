@@ -1,16 +1,17 @@
 import * as z from "zod";
+import { tooLong, tooShort } from "./length-messages";
 
 export const LoginSchema = z.object({
   email: z.email(),
-  password: z.string().min(8, "Password must be at least 6 characters long"),
+  password: z.string().min(8, tooShort("Password")),
 });
 
 export type LoginDto = z.infer<typeof LoginSchema>;
 
 const passwordSchema = z
   .string()
-  .min(8, "Password must be at least 8 characters")
-  .max(40, "Password must be at most 40 characters")
+  .min(8, tooShort("Password"))
+  .max(40, tooLong("Password"))
   .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
   .regex(/[a-z]/, "Password must contain at least one lowercase letter")
   .regex(/[0-9]/, "Password must contain at least one number")

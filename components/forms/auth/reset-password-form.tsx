@@ -3,19 +3,13 @@
 import { ResetPasswordDto, ResetPasswordSchema } from "@/lib/schemas";
 import { authApi } from "@/lib/apis";
 import { formatError } from "@/lib/utils/api-error";
-import {
-  Button,
-  ErrorMessage,
-  FieldError,
-  Form,
-  Input,
-  Label,
-  TextField,
-} from "@heroui/react";
+import { Button, ErrorMessage, Form } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
+import AuthCard from "./auth-card";
+import AuthLink from "./auth-link";
+import AuthTextField from "./auth-text-field";
 
 type ResetPasswordFormProps = {
   email: string;
@@ -55,62 +49,48 @@ export default function ResetPasswordForm({ email, token }: ResetPasswordFormPro
   };
 
   return (
-    <Form
-      className="w-2/3 md:w-2/5 max-w-md p-12 rounded-4xl bg-background-secondary space-y-6"
-      onSubmit={handleFormSubmit(handleSubmit)}
+    <AuthCard
+      title="Reset password"
+      description={
+        <>
+          Choose a new password for <strong>{email}</strong>.
+        </>
+      }
     >
-      <p className="text-center font-bold">Reset password</p>
-      <p className="text-sm text-muted text-center">
-        Choose a new password for <strong>{email}</strong>.
-      </p>
+      <Form
+        className="flex flex-col gap-4.5"
+        onSubmit={handleFormSubmit(handleSubmit)}
+      >
+        <AuthTextField
+          control={control}
+          name="password"
+          label="New password"
+          type="password"
+          autoComplete="new-password"
+        />
+        <AuthTextField
+          control={control}
+          name="password_confirmation"
+          label="Confirm new password"
+          type="password"
+          autoComplete="new-password"
+        />
 
-      <Controller
-        name="password"
-        control={control}
-        render={({ field, fieldState }) => (
-          <TextField
-            isInvalid={fieldState.invalid}
-            aria-label="New password"
-            type="password"
-          >
-            <Label>New password</Label>
-            <Input {...field} />
-            <FieldError>{fieldState.error?.message}</FieldError>
-          </TextField>
+        {errors.root?.serverError && (
+          <p>
+            <ErrorMessage>{errors.root.serverError.message}</ErrorMessage>
+          </p>
         )}
-      />
 
-      <Controller
-        name="password_confirmation"
-        control={control}
-        render={({ field, fieldState }) => (
-          <TextField
-            isInvalid={fieldState.invalid}
-            aria-label="Confirm new password"
-            type="password"
-          >
-            <Label>Confirm new password</Label>
-            <Input {...field} />
-            <FieldError>{fieldState.error?.message}</FieldError>
-          </TextField>
-        )}
-      />
-
-      {errors.root?.serverError && (
-        <p className="text-center">
-          <ErrorMessage>{errors.root.serverError.message}</ErrorMessage>
-        </p>
-      )}
-
-      <Button type="submit" className="w-full" isPending={isSubmitting}>
-        Reset password
-      </Button>
-
-      <p className="text-center text-sm">
-        <Link href="/admin/login" className="text-accent hover:underline">
-          Back to login
-        </Link>
-      </p>
-    </Form>
+        <Button
+          type="submit"
+          className="min-h-[50px] w-full"
+          isPending={isSubmitting}
+        >
+          Reset password
+        </Button>
+      </Form>
+      <AuthLink href="/admin/login">Back to login</AuthLink>
+    </AuthCard>
   );
 }

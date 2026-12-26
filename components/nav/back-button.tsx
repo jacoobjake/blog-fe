@@ -1,6 +1,7 @@
 "use client";
 
-import { Button } from "@heroui/react";
+import { ROUND_THEME_SWITCH_CLASS } from "@/components/nav/public/header";
+import { Button, cn } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { FiArrowLeft } from "react-icons/fi";
 
@@ -20,7 +21,13 @@ export default function BackButton({ href }: BackButtonProps) {
   };
 
   return (
-    <Button variant="ghost" isIconOnly aria-label="Go back" onClick={handleClick}>
+    <Button
+      variant="ghost"
+      isIconOnly
+      aria-label="Go back"
+      className={cn(ROUND_THEME_SWITCH_CLASS, "shrink-0")}
+      onClick={handleClick}
+    >
       <FiArrowLeft />
     </Button>
   );
