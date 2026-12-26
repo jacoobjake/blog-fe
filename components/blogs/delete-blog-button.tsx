@@ -3,7 +3,11 @@
 import { useDeleteBlog } from "@/hooks/blogs";
 import { refreshPublicBlogs } from "@/lib/utils/refresh-public-blogs";
 import { formatError } from "@/lib/utils/api-error";
-import { Button, Modal, useOverlayState } from "@heroui/react";
+import {
+  DANGER_ICON_CLASS,
+  DANGER_LABEL_CLASS,
+} from "@/components/ui/danger-button-styles";
+import { Button, cn, Modal, useOverlayState } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FiTrash2 } from "react-icons/fi";
@@ -12,16 +16,15 @@ type DeleteBlogButtonProps = {
   slug: string;
   title: string;
   redirectTo?: string;
-  variant?: "primary" | "secondary" | "ghost" | "danger";
-  size?: "sm" | "md" | "lg";
+  /** Show "Delete" next to the icon from the desktop layout up. */
+  showLabel?: boolean;
 };
 
 export default function DeleteBlogButton({
   slug,
   title,
   redirectTo,
-  variant = "danger",
-  size = "sm",
+  showLabel = false,
 }: DeleteBlogButtonProps) {
   const router = useRouter();
   const modal = useOverlayState();
@@ -46,13 +49,17 @@ export default function DeleteBlogButton({
   return (
     <>
       <Button
-        size={size}
-        variant={variant}
-        isIconOnly
+        variant="ghost"
+        isIconOnly={!showLabel}
         aria-label={`Delete ${title}`}
+        className={cn(
+          DANGER_ICON_CLASS,
+          showLabel && `shrink-0 px-0 md:h-11 ${DANGER_LABEL_CLASS}`,
+        )}
         onPress={modal.open}
       >
-        <FiTrash2 />
+        <FiTrash2 aria-hidden="true" />
+        {showLabel && <span className="hidden lg:inline">Delete</span>}
       </Button>
 
       <Modal.Backdrop isOpen={modal.isOpen} onOpenChange={modal.setOpen}>

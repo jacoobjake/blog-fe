@@ -1,6 +1,9 @@
 "use client";
 
+import BlogCard from "@/components/blogs/blog-card";
 import BlogFilters from "@/components/blogs/blog-filters";
+import BlogSortSelect from "@/components/blogs/blog-sort-select";
+import BlogStatusChip from "@/components/blogs/blog-status-chip";
 import DeleteBlogButton from "@/components/blogs/delete-blog-button";
 import OpenEditorButton from "@/components/editors/open-editor-btn";
 import { useBlogTags } from "@/hooks/blogs";
@@ -27,7 +30,6 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { useEffect, useMemo, useState } from "react";
-import { Chip } from "@heroui/react";
 import Link from "next/link";
 import HeroTableLayout from "../layouts/hero-table";
 import { toSortingState } from "../layouts/utils";
@@ -48,33 +50,36 @@ export default function BlogList() {
         header: "Title",
         enableSorting: true,
         cell: (info) => (
-          <Link
-            href={`/admin/blogs/${info.row.original.slug}`}
-            className="font-medium hover:text-accent"
-          >
-            {info.getValue<string>()}
-          </Link>
+          <div className="min-w-52">
+            <Link
+              href={`/admin/blogs/${info.row.original.slug}`}
+              className="text-base font-bold text-foreground no-underline hover:text-accent-strong"
+            >
+              {info.getValue<string>()}
+            </Link>
+            <p className="mt-0.5 text-muted">
+              {getBlogAuthorName(info.row.original)}
+            </p>
+          </div>
         ),
-      },
-      {
-        id: "author_profile.name",
-        accessorFn: (row) => getBlogAuthorName(row),
-        header: "Author",
-        enableSorting: false,
       },
       {
         accessorKey: "tags",
         header: "Tags",
+        enableSorting: false,
         cell: (info) => {
           const tags = info.row.original.tags ?? [];
           if (tags.length === 0) return <span className="text-muted">—</span>;
 
           return (
-            <div className="flex flex-wrap gap-1">
+            <div className="flex flex-wrap gap-1.5">
               {tags.map((tag) => (
-                <Chip key={tag.name} size="sm" variant="soft">
+                <span
+                  key={tag.name}
+                  className="rounded-full border border-border px-2.5 py-1 text-[13px]"
+                >
                   {tag.name}
-                </Chip>
+                </span>
               ))}
             </div>
           );
@@ -83,53 +88,34 @@ export default function BlogList() {
       {
         accessorKey: "is_published",
         enableSorting: false,
-        cell: (info) => {
-          const is_published = info.getValue<boolean>();
-
-          return (
-            <Chip variant="soft" color={is_published ? "success" : "default"}>
-              {is_published ? "Published" : "Unpublished"}
-            </Chip>
-          );
-        },
-        header: "Published",
-      },
-      {
-        accessorKey: "created_at",
-        header: "Created At",
-        enableSorting: true,
-        cell: (info) => {
-          const dt = new Date(info.row.original.created_at);
-          return dateToDatetimeString(dt);
-        },
+        cell: (info) => <BlogStatusChip isPublished={info.getValue<boolean>()} />,
+        header: "Status",
       },
       {
         accessorKey: "updated_at",
-        header: "Updated At",
+        header: "Updated",
         enableSorting: true,
-        cell: (info) => {
-          const dt = new Date(info.row.original.updated_at);
-          return dateToDatetimeString(dt);
-        },
+        cell: (info) => (
+          <span className="whitespace-nowrap text-muted">
+            {dateToDatetimeString(info.row.original.updated_at)}
+          </span>
+        ),
       },
       {
         id: "actions",
-        cell: (info) => {
-          const row = info.row;
-          const canManage = canManageBlog(user, row.original);
-
-          return (
-            <div className="flex items-center justify-end gap-2">
-              <OpenEditorButton variant="ghost" slug={row.original.slug} />
-              {canManage && (
-                <DeleteBlogButton
-                  slug={row.original.slug}
-                  title={row.original.title}
-                />
-              )}
-            </div>
-          );
-        },
+        header: () => <span className="sr-only">Actions</span>,
+        enableSorting: false,
+        cell: (info) => (
+          <div className="flex items-center justify-end gap-2">
+            <OpenEditorButton slug={info.row.original.slug} />
+            {canManageBlog(user, info.row.original) && (
+              <DeleteBlogButton
+                slug={info.row.original.slug}
+                title={info.row.original.title}
+              />
+            )}
+          </div>
+        ),
       },
     ],
     [user],
@@ -201,13 +187,25 @@ export default function BlogList() {
       <BlogFilters
         filters={filters}
         onChange={setFilters}
-        showPublishedFilter
         tagSuggestions={tagOptions.map((tag) => tag.name)}
+        sortControl={<BlogSortSelect sorting={sorting} onChange={setSorting} />}
       />
       <HeroTableLayout
+        ariaLabel="Blogs"
         table={table}
         query={query}
         onSortChange={(descriptor) => table.setSorting(toSortingState(descriptor))}
+        renderCard={({ original: blog }) => (
+          <BlogCard
+            blog={blog}
+            showTags
+            actions={
+              canManageBlog(user, blog) && (
+                <DeleteBlogButton slug={blog.slug} title={blog.title} />
+              )
+            }
+          />
+        )}
       />
     </div>
   );

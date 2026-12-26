@@ -68,6 +68,8 @@ interface PageContainerProps {
   title: string;
   children: ReactNode;
   contentClassName?: string;
+  /** On phones, keep the actions in a bar fixed to the bottom. */
+  hasBottomBar?: boolean;
 }
 
 interface SlotProps {
@@ -156,11 +158,17 @@ export default function PageContainer({
   title,
   children,
   contentClassName,
+  hasBottomBar = false,
 }: PageContainerProps) {
   const { preAction, extraActions, content } = extractSlots(children);
 
   return (
-    <div className="flex min-h-full w-full flex-col gap-5 px-4 pb-8 pt-2.5 md:gap-7 md:px-10 md:pb-14 md:pt-9">
+    <div
+      className={cn(
+        "flex min-h-full w-full flex-col gap-5 px-4 pb-8 pt-2.5 md:gap-7 md:px-10 md:pb-14 md:pt-9",
+        hasBottomBar && "max-md:pb-32",
+      )}
+    >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3.5">
           {preAction}
@@ -169,7 +177,15 @@ export default function PageContainer({
           </h1>
         </div>
         {extraActions && (
-          <div className="flex flex-wrap items-center gap-2.5 [&_button]:min-h-11 [&_button]:min-w-11">
+          <div
+            data-bottom-bar={hasBottomBar || undefined}
+            className={cn(
+              "flex items-center gap-2.5",
+              hasBottomBar
+                ? "max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-20 max-md:border-t max-md:border-border max-md:bg-surface max-md:px-4 max-md:pb-[max(1.25rem,env(safe-area-inset-bottom))] max-md:pt-3"
+                : "flex-wrap",
+            )}
+          >
             {extraActions}
           </div>
         )}

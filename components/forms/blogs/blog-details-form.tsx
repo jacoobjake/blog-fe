@@ -14,6 +14,7 @@ import {
 } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
+import { FIELD_CLASS, FORM_CARD_CLASS } from "../fields/field-styles";
 import TagsField from "../fields/tags-field";
 
 type BlogDetailsFormProps = {
@@ -65,7 +66,7 @@ export default function BlogDetailsForm({
   return (
     <Form
       id={formId}
-      className="w-full max-w-2xl space-y-4"
+      className={FORM_CARD_CLASS}
       onSubmit={handleFormSubmit(handleSubmit)}
     >
       <Controller
@@ -74,11 +75,10 @@ export default function BlogDetailsForm({
         render={({ field, fieldState }) => (
           <TextField
             isInvalid={fieldState.invalid}
-            aria-label="Title"
             type="text"
           >
             <Label>Title</Label>
-            <Input {...field} disabled={readOnly} />
+            <Input {...field} disabled={readOnly} className={FIELD_CLASS} />
             <FieldError>{fieldState.error?.message}</FieldError>
           </TextField>
         )}
@@ -107,11 +107,15 @@ export default function BlogDetailsForm({
         render={({ field, fieldState }) => (
           <TextField
             isInvalid={fieldState.invalid}
-            aria-label="Description"
             type="text"
           >
             <Label>Description</Label>
-            <Input {...field} value={field.value ?? ""} disabled={readOnly} />
+            <Input
+              {...field}
+              value={field.value ?? ""}
+              disabled={readOnly}
+              className={FIELD_CLASS}
+            />
             <FieldError>{fieldState.error?.message}</FieldError>
           </TextField>
         )}
@@ -127,7 +131,6 @@ export default function BlogDetailsForm({
             onBlur={field.onBlur}
             isInvalid={fieldState.invalid}
             errorMessage={fieldState.error?.message}
-            aria-label="Tags"
           />
         )}
       />

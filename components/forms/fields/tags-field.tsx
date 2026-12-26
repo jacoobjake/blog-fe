@@ -1,9 +1,10 @@
 "use client";
 
-import { Label, TextField, cn } from "@heroui/react";
+import { Label, cn } from "@heroui/react";
 import {
   type ClipboardEvent,
   type KeyboardEvent,
+  useId,
   useState,
 } from "react";
 
@@ -16,7 +17,6 @@ type TagsFieldProps = {
   label?: string;
   placeholder?: string;
   errorMessage?: string;
-  "aria-label"?: string;
 };
 
 function normalizeTag(raw: string): string {
@@ -50,8 +50,9 @@ export default function TagsField({
   label = "Tags",
   placeholder = "Type a tag, then press comma or Enter",
   errorMessage,
-  "aria-label": ariaLabel,
 }: TagsFieldProps) {
+  const id = useId();
+  const errorId = `${id}-error`;
   const [inputValue, setInputValue] = useState("");
   const tags = value ?? [];
 
@@ -95,25 +96,28 @@ export default function TagsField({
   };
 
   return (
-    <TextField isInvalid={isInvalid} aria-label={ariaLabel ?? label}>
-      <Label>{label}</Label>
+    <div className="flex flex-col gap-1">
+      <Label htmlFor={id} isInvalid={isInvalid}>
+        {label}
+      </Label>
       <div
         className={cn(
-          "flex flex-wrap items-center gap-1.5 min-h-10 px-2 py-1.5",
-          "rounded-md border border-border bg-field-background",
+          "flex min-h-12 flex-wrap items-center gap-1.5 px-2 py-1.5",
+          "rounded-field border border-border-secondary bg-field",
+          "focus-within:outline-2 focus-within:outline-focus",
           isInvalid && "border-danger",
         )}
       >
         {tags.map((tag, index) => (
           <span
             key={`${tag}-${index}`}
-            className="inline-flex items-center gap-1 rounded-full bg-surface-secondary px-2 py-0.5 text-sm"
+            className="inline-flex items-center gap-1 rounded-full bg-surface-secondary pl-3 text-[15px]"
           >
             {tag}
             <button
               type="button"
               aria-label={`Remove ${tag}`}
-              className="text-muted hover:text-foreground leading-none"
+              className="flex size-8 cursor-pointer items-center justify-center rounded-full text-lg leading-none text-muted hover:text-foreground"
               onClick={() => removeTag(index)}
             >
               ×
@@ -121,19 +125,24 @@ export default function TagsField({
           </span>
         ))}
         <input
+          id={id}
           name={name}
+          aria-invalid={isInvalid || undefined}
+          aria-describedby={errorMessage ? errorId : undefined}
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           onKeyDown={handleKeyDown}
           onPaste={handlePaste}
           onBlur={handleBlur}
           placeholder={tags.length === 0 ? placeholder : undefined}
-          className="flex-1 min-w-24 bg-transparent outline-none text-sm px-1 py-0.5"
+          className="flex-1 min-w-24 bg-transparent outline-none px-1.5 py-1 text-base"
         />
       </div>
       {errorMessage && (
-        <span className="text-xs text-danger">{errorMessage}</span>
+        <span id={errorId} className="text-xs text-danger">
+          {errorMessage}
+        </span>
       )}
-    </TextField>
+    </div>
   );
 }

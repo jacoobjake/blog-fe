@@ -1,5 +1,6 @@
 "use client";
 
+import { FIELD_CLASS } from "@/components/forms/fields/field-styles";
 import { FieldError, Input, Label, TextField } from "@heroui/react";
 import {
   Controller,
@@ -37,7 +38,7 @@ export default function AuthTextField<T extends FieldValues, TOutput>({
           <Label>{label}</Label>
           <Input
             {...field}
-            className="min-h-12 border border-border-secondary px-3.5 text-base shadow-none sm:text-base"
+            className={FIELD_CLASS}
           />
           <FieldError>{fieldState.error?.message}</FieldError>
         </TextField>

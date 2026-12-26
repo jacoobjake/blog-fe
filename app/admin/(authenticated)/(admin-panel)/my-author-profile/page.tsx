@@ -16,34 +16,36 @@ export default async function MyAuthorProfilePage() {
     redirect("/admin");
   }
 
-  try {
-    const author = await api.authors.getMyAuthorProfile();
-
-    return (
-      <AdminPage title="My Author Profile">
-        <AdminPageSection data-slot-container>
-          <SaveAuthorButton
-            formId={FORM_ID}
-            label="Save profile"
-            data-slot="extra-actions"
-            data-slot-priority={10}
-          />
-          <MyAuthorProfilePageContent author={author} formId={FORM_ID} />
-        </AdminPageSection>
-      </AdminPage>
-    );
-  } catch (error) {
+  const author = await api.authors.getMyAuthorProfile().catch((error) => {
     if (getErrorStatus(error) === 404) {
-      return (
-        <AdminPage title="My Author Profile">
-          <p className="text-muted">
-            You do not have an author profile yet. Ask a superadmin to create
-            one and link it to your account.
-          </p>
-        </AdminPage>
-      );
+      return null;
     }
 
     throw error;
+  });
+
+  if (!author) {
+    return (
+      <AdminPage title="My Author Profile">
+        <p className="text-muted">
+          You do not have an author profile yet. Ask a superadmin to create one
+          and link it to your account.
+        </p>
+      </AdminPage>
+    );
   }
+
+  return (
+    <AdminPage title="My Author Profile" hasBottomBar>
+      <AdminPageSection data-slot-container>
+        <SaveAuthorButton
+          formId={FORM_ID}
+          label="Save profile"
+          data-slot="extra-actions"
+          data-slot-priority={10}
+        />
+        <MyAuthorProfilePageContent author={author} formId={FORM_ID} />
+      </AdminPageSection>
+    </AdminPage>
+  );
 }

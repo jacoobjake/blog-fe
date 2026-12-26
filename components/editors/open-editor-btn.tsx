@@ -1,39 +1,31 @@
-"use client";
+import { ROUND_THEME_SWITCH_CLASS } from "@/components/nav/public/header";
+import { LinkButton } from "@/components/ui/nav";
+import { cn } from "@heroui/styles";
+import { FiEdit2 } from "react-icons/fi";
 
-import { Button, ButtonProps } from "@heroui/react";
-import { FiLayout } from "react-icons/fi";
-import { useRouter } from "next/navigation";
-
-type OpenEditorButtonProps = ButtonProps & {
-  editorType?: "blog";
-  slug?: string;
+type OpenEditorButtonProps = {
+  slug: string;
+  showLabel?: boolean;
+  className?: string;
 };
 
 export default function OpenEditorButton({
-  variant = "secondary",
-  editorType = "blog",
   slug,
-  ...props
+  showLabel = false,
+  className,
 }: OpenEditorButtonProps) {
-  const router = useRouter();
-
-  const handleClick = () => {
-    if (editorType === "blog") {
-      router.push(
-        slug ? `/admin/editor/blogs?slug=${slug}` : "/admin/editor/blogs",
-      );
-    }
-  };
-
   return (
-    <Button
-      isIconOnly
-      aria-label="Open editor"
-      variant={variant}
-      onClick={handleClick}
-      {...props}
+    <LinkButton
+      href={`/admin/editor/blogs?slug=${slug}`}
+      variant="outline"
+      aria-label={showLabel ? undefined : "Open editor"}
+      className={cn(
+        !showLabel && [ROUND_THEME_SWITCH_CLASS, "px-0 md:w-11"],
+        className,
+      )}
     >
-      <FiLayout />
-    </Button>
+      <FiEdit2 aria-hidden="true" />
+      {showLabel && "Open editor"}
+    </LinkButton>
   );
 }
