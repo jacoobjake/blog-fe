@@ -153,7 +153,7 @@ export default function PageContainer({
   const { preAction, extraActions, content } = extractSlots(children);
 
   return (
-    <div className="flex min-h-full w-full max-w-[1080px] flex-col gap-5 px-4 pb-8 pt-2.5 md:gap-7 md:px-10 md:pb-14 md:pt-9">
+    <div className="flex min-h-full w-full flex-col gap-5 px-4 pb-8 pt-2.5 md:gap-7 md:px-10 md:pb-14 md:pt-9">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3.5">
           {preAction}
