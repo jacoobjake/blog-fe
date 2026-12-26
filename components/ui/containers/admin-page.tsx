@@ -70,6 +70,13 @@ interface PageContainerProps {
   contentClassName?: string;
 }
 
+interface SlotProps {
+  children?: ReactNode;
+  "data-slot"?: string;
+  "data-slot-container"?: boolean;
+  "data-slot-priority"?: number;
+}
+
 interface SlottedElement {
   element: ReactNode;
   priority: number;
@@ -87,7 +94,7 @@ function extractSlots(children: ReactNode) {
       return child;
     }
 
-    const element = child as ReactElement<any>;
+    const element = child as ReactElement<SlotProps>;
     const slot = element.props?.["data-slot"];
     const isSlotContainer = element.props?.["data-slot-container"] === true;
     const priority =
