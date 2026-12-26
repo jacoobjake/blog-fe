@@ -5,7 +5,7 @@ import { Card, Skeleton } from "@heroui/react";
 export default function AdminPanelLoading() {
   return (
     <div
-      className="skeleton--shimmer h-full w-full space-y-4 p-8"
+      className="skeleton--shimmer w-full max-w-[1080px] space-y-7 px-4 pb-8 pt-2.5 md:px-10 md:pb-14 md:pt-9"
       aria-busy="true"
       aria-label="Loading page"
     >

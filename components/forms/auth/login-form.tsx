@@ -1,23 +1,15 @@
 "use client";
 
 import { LoginDto, LoginSchema } from "@/lib/schemas";
-import {
-  Button,
-  cn,
-  ErrorMessage,
-  FieldError,
-  Form,
-  Input,
-  Label,
-  TextField,
-  type FormProps,
-} from "@heroui/react";
+import { Button, ErrorMessage, Form, cn, type FormProps } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
-import Link from "next/link";
+import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { formatError } from "@/lib/utils/api-error";
 import { useAuth } from "@/hooks/auth";
+import AuthCard from "./auth-card";
+import AuthLink from "./auth-link";
+import AuthTextField from "./auth-text-field";
 
 export default function LoginForm({ className, ...props }: FormProps) {
   const { login } = useAuth();
@@ -51,61 +43,42 @@ export default function LoginForm({ className, ...props }: FormProps) {
   };
 
   return (
-    <Form
-      className={cn(
-        "w-2/3 md:w-2/5 max-w-md p-12 rounded-4xl bg-background-secondary space-y-6",
-        className,
-      )}
-      {...props}
-      onSubmit={handleFormSubmit(handleSubmit)}
-    >
-      <p className="text-center font-bold">Welcome Back</p>
-      <Controller
-        name="email"
-        control={control}
-        render={({ field, fieldState }) => (
-          <TextField
-            isInvalid={fieldState.invalid}
-            aria-label="Email"
-            type="email"
-          >
-            <Label>Email</Label>
-            <Input {...field} />
-            <FieldError>{fieldState.error?.message}</FieldError>
-          </TextField>
+    <AuthCard title="Welcome back">
+      <Form
+        className={cn("flex flex-col gap-4.5", className)}
+        {...props}
+        onSubmit={handleFormSubmit(handleSubmit)}
+      >
+        <AuthTextField
+          control={control}
+          name="email"
+          label="Email"
+          type="email"
+          autoComplete="username"
+        />
+        <AuthTextField
+          control={control}
+          name="password"
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+        />
+
+        {errors.root?.serverError && (
+          <p>
+            <ErrorMessage>{errors.root.serverError.message}</ErrorMessage>
+          </p>
         )}
-      />
 
-      <Controller
-        name="password"
-        control={control}
-        render={({ field, fieldState }) => (
-          <TextField
-            isInvalid={fieldState.invalid}
-            aria-label="Password"
-            type="password"
-          >
-            <Label>Password</Label>
-            <Input {...field} />
-            <FieldError>{fieldState.error?.message}</FieldError>
-          </TextField>
-        )}
-      />
-      {errors.root?.serverError && (
-        <p className="text-center">
-          <ErrorMessage>{errors.root.serverError.message}</ErrorMessage>
-        </p>
-      )}
-
-      <Button type="submit" className={"w-full"} isPending={isSubmitting}>
-        Login
-      </Button>
-
-      <p className="text-center text-sm">
-        <Link href="/admin/forgot-password" className="text-accent hover:underline">
-          Forgot password?
-        </Link>
-      </p>
-    </Form>
+        <Button
+          type="submit"
+          className="min-h-[50px] w-full"
+          isPending={isSubmitting}
+        >
+          Log in
+        </Button>
+      </Form>
+      <AuthLink href="/admin/forgot-password">Forgot password?</AuthLink>
+    </AuthCard>
   );
 }
