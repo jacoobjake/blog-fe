@@ -1,40 +1,46 @@
 "use client";
 
-import { useAdminNav } from "@/hooks/nav";
-import { RxHamburgerMenu } from "react-icons/rx";
-import { motion } from "motion/react";
-import MobileMenu from "./mobile-menu";
+import { ROUND_THEME_SWITCH_CLASS } from "@/components/nav/public/header";
+import Wordmark from "@/components/nav/public/wordmark";
 import { ThemeSwitch } from "@/components/ui/theme";
+import { useAdminNav } from "@/hooks/nav";
 import { Button } from "@heroui/react";
+import { LuPanelLeft } from "react-icons/lu";
 import AdminAccountMenu from "./account-menu";
+import AdminBreadcrumbs from "./breadcrumbs";
+import MobileMenu from "./mobile-menu";
+import { ADMIN_SIDE_MENU_ID } from "./side-menu";
 
 export default function AdminHeader() {
   const isSideMenuOpen = useAdminNav((state) => state.isSideMenuOpen);
   const setIsSideMenuOpen = useAdminNav((state) => state.setIsSideMenuOpen);
 
   return (
-    <div className="w-full bg-surface h-20 border-b-2 flex justify-end items-center px-2 shrink-0">
-      <motion.div
-        initial={false}
-        animate={{ opacity: isSideMenuOpen ? 0 : 1 }}
-        transition={{ duration: 0.2 }}
-        className="hidden md:block"
-      >
-        <Button
-          isIconOnly
-          aria-label="Open sidebar"
-          variant="ghost"
-          className="rounded-md"
-          onClick={() => setIsSideMenuOpen(true)}
-        >
-          <RxHamburgerMenu size={12} />
-        </Button>
-      </motion.div>
-      <MobileMenu />
-      <div className="grow flex justify-end gap-2 items-center">
-        <AdminAccountMenu />
-        <ThemeSwitch className="hidden md:inline-flex" />
+    <header className="shrink-0 md:border-b md:border-border">
+      <div className="flex items-center justify-between gap-3 px-4 py-3.5 md:hidden">
+        <span className="[&_a]:text-xl">
+          <Wordmark />
+        </span>
+        <MobileMenu />
       </div>
-    </div>
+      <div className="hidden items-center gap-3 px-10 py-4 md:flex">
+        <Button
+          variant="ghost"
+          isIconOnly
+          aria-label={isSideMenuOpen ? "Hide sidebar" : "Show sidebar"}
+          aria-expanded={isSideMenuOpen}
+          aria-controls={ADMIN_SIDE_MENU_ID}
+          className={ROUND_THEME_SWITCH_CLASS}
+          onPress={() => setIsSideMenuOpen(!isSideMenuOpen)}
+        >
+          <LuPanelLeft />
+        </Button>
+        <div className="min-w-0 flex-1">
+          <AdminBreadcrumbs />
+        </div>
+        <ThemeSwitch className={ROUND_THEME_SWITCH_CLASS} />
+        <AdminAccountMenu />
+      </div>
+    </header>
   );
 }

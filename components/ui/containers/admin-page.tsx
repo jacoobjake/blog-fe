@@ -70,6 +70,13 @@ interface PageContainerProps {
   contentClassName?: string;
 }
 
+interface SlotProps {
+  children?: ReactNode;
+  "data-slot"?: string;
+  "data-slot-container"?: boolean;
+  "data-slot-priority"?: number;
+}
+
 interface SlottedElement {
   element: ReactNode;
   priority: number;
@@ -87,7 +94,7 @@ function extractSlots(children: ReactNode) {
       return child;
     }
 
-    const element = child as ReactElement<any>;
+    const element = child as ReactElement<SlotProps>;
     const slot = element.props?.["data-slot"];
     const isSlotContainer = element.props?.["data-slot-container"] === true;
     const priority =
@@ -153,13 +160,19 @@ export default function PageContainer({
   const { preAction, extraActions, content } = extractSlots(children);
 
   return (
-    <div className="h-full flex flex-col w-full space-y-4 p-8">
-      <div className="flex justify-between items-center">
-        <div className="flex items-center gap-2">
+    <div className="flex min-h-full w-full flex-col gap-5 px-4 pb-8 pt-2.5 md:gap-7 md:px-10 md:pb-14 md:pt-9">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3.5">
           {preAction}
-          <h1 className="text-2xl font-bold">{title}</h1>
+          <h1 className="min-w-0 break-words font-serif text-[34px] font-bold leading-[1.12] md:text-[40px]">
+            {title}
+          </h1>
         </div>
-        <div className="flex items-center gap-2">{extraActions}</div>
+        {extraActions && (
+          <div className="flex flex-wrap items-center gap-2.5 [&_button]:min-h-11 [&_button]:min-w-11">
+            {extraActions}
+          </div>
+        )}
       </div>
       <div className={cn("grow", contentClassName)}>{content}</div>
     </div>

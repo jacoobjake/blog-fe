@@ -29,14 +29,14 @@ export default async function EditAuthorPage({
     <AdminPage title={`Edit ${author.name}`}>
       <BackButton href="/admin/authors" data-slot="pre-action" />
       <AdminPageSection data-slot-container>
-        <SaveAuthorButton
-          formId={FORM_ID}
-          data-slot="extra-actions"
-          data-slot-priority={10}
-        />
         <DeleteAuthorButton
           authorId={author.id}
           authorName={author.name}
+          data-slot="extra-actions"
+          data-slot-priority={10}
+        />
+        <SaveAuthorButton
+          formId={FORM_ID}
           data-slot="extra-actions"
           data-slot-priority={20}
         />

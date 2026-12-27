@@ -1,5 +1,6 @@
 import * as z from "zod";
 import { BlogContentType } from "@/lib/types";
+import { tooLong } from "./length-messages";
 
 const JsonContentSchema = z.union([
   z.object({
@@ -12,7 +13,7 @@ export const BlogHeaderSchema = z.object({
   title: z
     .string()
     .min(1, "Title is required")
-    .max(255, "Title must be less than 255 characters"),
+    .max(255, tooLong("Title")),
   author_profile_id: z.coerce
     .number()
     .int()
@@ -20,7 +21,7 @@ export const BlogHeaderSchema = z.object({
   description: z.string().optional(),
   is_published: z.boolean().default(false),
   tags: z
-    .array(z.string().max(255, "Each tag must be less than 255 characters"))
+    .array(z.string().max(255, tooLong("Each tag")))
     .default([]),
 });
 
@@ -46,14 +47,14 @@ export const UpdateBlogMetadataSchema = z.object({
   title: z
     .string()
     .min(1, "Title is required")
-    .max(255, "Title must be less than 255 characters"),
+    .max(255, tooLong("Title")),
   author_profile_id: z.coerce
     .number()
     .int()
     .positive("Author profile is required"),
   description: z.string().nullable().optional(),
   tags: z
-    .array(z.string().max(255, "Each tag must be less than 255 characters"))
+    .array(z.string().max(255, tooLong("Each tag")))
     .default([]),
 });
 

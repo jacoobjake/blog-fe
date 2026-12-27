@@ -19,29 +19,17 @@ export default function BlogDetailsToolbar({ blog }: BlogDetailsToolbarProps) {
 
   return (
     <>
-      <OpenEditorButton
-        slug={blog.slug}
-        data-slot="extra-actions"
-        data-slot-priority={5}
-      />
-      <Button
-        type="submit"
-        form={FORM_ID}
-        data-slot="extra-actions"
-        data-slot-priority={10}
-        isDisabled={!canManage}
-      >
+      <OpenEditorButton slug={blog.slug} />
+      {canManage && (
+        <DeleteBlogButton
+          slug={blog.slug}
+          title={blog.title}
+          redirectTo="/admin/blogs"
+        />
+      )}
+      <Button type="submit" form={FORM_ID} isDisabled={!canManage}>
         Save changes
       </Button>
-      {canManage && (
-        <div data-slot="extra-actions" data-slot-priority={20}>
-          <DeleteBlogButton
-            slug={blog.slug}
-            title={blog.title}
-            redirectTo="/admin/blogs"
-          />
-        </div>
-      )}
     </>
   );
 }

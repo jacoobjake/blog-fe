@@ -23,8 +23,8 @@ export default async function BlogDetailsPage({
   return (
     <AdminPage title="Blog Details">
       <BackButton href="/admin/blogs" data-slot="pre-action" />
-      <AdminPageSection data-slot-container>
-        <BlogDetailsToolbar blog={blog} />
+      <BlogDetailsToolbar blog={blog} data-slot="extra-actions" />
+      <AdminPageSection>
         <BlogDetailsPageContent
           blog={blog}
           defaultAuthorProfileId={

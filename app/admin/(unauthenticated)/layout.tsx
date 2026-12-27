@@ -1,3 +1,4 @@
+import Wordmark from "@/components/nav/public/wordmark";
 import { getServerApi } from "@/lib/apis/server";
 import { getErrorStatus } from "@/lib/utils/api-error";
 import { AuthContextProvider } from "@/providers/auth-provider";
@@ -23,5 +24,12 @@ export default async function AdminUnauthenticatedLayout({
     redirect("/admin");
   }
 
-  return <AuthContextProvider>{children}</AuthContextProvider>;
+  return (
+    <AuthContextProvider>
+      <main className="flex min-h-dvh w-full flex-col items-center justify-center gap-7 px-4 py-6">
+        <Wordmark />
+        {children}
+      </main>
+    </AuthContextProvider>
+  );
 }

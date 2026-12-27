@@ -37,11 +37,11 @@ export default async function AdminAuthenticatedLayout({
       initialNavState={{ isSideMenuOpen: true }}
       initialThemeState={{ theme }}
     >
-      <div className="w-full h-screen max-h-screen flex">
+      <div className="flex h-dvh w-full">
         <AdminSideMenu />
-        <div className="w-full h-full flex flex-col grow">
+        <div className="flex h-full min-w-0 grow flex-col">
           <AdminHeader />
-          <div className="grow max-h-full overflow-y-auto">{children}</div>
+          <main className="min-h-0 grow overflow-y-auto">{children}</main>
         </div>
       </div>
     </AdminUiProvider>
