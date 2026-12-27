@@ -57,7 +57,7 @@ function listBlocks(nodes: Record<string, Node>) {
 }
 
 /** Every block in the post, in order. Choosing one selects it. */
-export function Outline({ onSelect }: { onSelect?: () => void }) {
+export function Outline({ onSelect }: { onSelect?: (id: string) => void }) {
   const { selected, select } = useBlockActions();
   const { actions, query, rows } = useEditor((state) => ({
     rows: listBlocks(state.nodes),
@@ -92,7 +92,7 @@ export function Outline({ onSelect }: { onSelect?: () => void }) {
               )}
               onClick={() => {
                 select(row.id);
-                onSelect?.();
+                onSelect?.(row.id);
               }}
             >
               <Icon aria-hidden="true" className="size-4.5 shrink-0" />
