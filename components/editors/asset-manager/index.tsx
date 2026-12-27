@@ -2,8 +2,6 @@
 
 import type { Asset } from "@/lib/types";
 import {
-  Button,
-  CloseButton,
   Modal,
   useOverlayState,
 } from "@heroui/react";
@@ -47,9 +45,11 @@ export function AssetManagerModal({
     <Modal.Backdrop isOpen={isOpen} onOpenChange={onOpenChange}>
       <Modal.Container size="lg">
         <Modal.Dialog>
-          <Modal.Header className="flex items-center justify-between">
-            <Modal.Heading>Choose an image</Modal.Heading>
-            <CloseButton onPress={() => onOpenChange(false)} />
+          <Modal.Header className="flex-row items-center justify-between">
+            <Modal.Heading className="font-serif text-2xl font-semibold">
+              Choose an image
+            </Modal.Heading>
+            <Modal.CloseTrigger className="static size-11 rounded-full bg-transparent text-foreground hover:bg-surface-secondary" />
           </Modal.Header>
           <Modal.Body>
             <AssetManager selectMode onSelect={handleSelect} />

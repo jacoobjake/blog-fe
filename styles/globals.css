@@ -1,10 +1,22 @@
 @import "./base.css";
 @import "./theme.css";
 
-.component-selected {
-  @apply relative;
+/* Blocks in the blog editor, marked by components/editors/block-overlay.tsx. */
+[data-block] {
+  outline-offset: 2px;
 }
-.component-selected::after {
-  content: " ";
-  @apply outline outline-1 outline-dashed outline-accent w-full h-full absolute left-0 top-0 pointer-events-none block;
+[data-block="hovered"] {
+  outline: 1px dashed var(--accent);
+}
+[data-block="selected"] {
+  outline: 2px solid var(--accent);
+}
+@media (width < 48rem) {
+  [data-block="hovered"] {
+    outline: none;
+  }
+  /* Blocks move with the arrow buttons: a long press should select text. */
+  .blog-editor [draggable="true"] {
+    -webkit-user-drag: none;
+  }
 }

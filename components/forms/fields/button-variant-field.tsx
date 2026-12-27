@@ -1,6 +1,7 @@
 "use client";
 
 import { ButtonProps, Label, ListBox, Select } from "@heroui/react";
+import { SELECT_TRIGGER_CLASS } from "./field-styles";
 
 type ButtonVariantType = NonNullable<ButtonProps["variant"]>;
 
@@ -25,8 +26,8 @@ export default function ButtonVariantField({
 }: ButtonVariantFieldProps) {
   return (
     <Select value={value} onChange={(v) => onChange(v as ButtonVariantType)}>
-      <Label>Button Variant</Label>
-      <Select.Trigger>
+      <Label>Button variant</Label>
+      <Select.Trigger className={SELECT_TRIGGER_CLASS}>
         <Select.Value />
         <Select.Indicator />
       </Select.Trigger>

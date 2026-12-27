@@ -10,6 +10,7 @@ import {
   buildBlogPayload,
   getSerializedEditorState,
 } from "@/lib/editors/build-blog-payload";
+import { blogEditorHref, type EditorOrigin } from "@/lib/editors/editor-links";
 import type { Blog } from "@/lib/types";
 import { refreshPublicBlogs } from "@/lib/utils/refresh-public-blogs";
 
@@ -24,6 +25,7 @@ type EditorQuery = ReturnType<typeof useEditor>["query"];
 type UseBlogAutoSaveOptions = {
   blog?: Blog;
   query: EditorQuery;
+  from: EditorOrigin;
   enabled?: boolean;
   isReady?: boolean;
   debounceMs?: number;
@@ -32,6 +34,7 @@ type UseBlogAutoSaveOptions = {
 export function useBlogAutoSave({
   blog,
   query,
+  from,
   enabled = true,
   isReady = true,
   debounceMs = 3000,
@@ -92,7 +95,7 @@ export function useBlogAutoSave({
         serverPublishStateRef.current = payload.is_published;
         invalidateBlogs();
         if (result.slug !== slug && isMountedRef.current) {
-          router.replace(`/admin/editor/blogs?slug=${result.slug}`);
+          router.replace(blogEditorHref({ slug: result.slug, from }));
         }
         if (mode === "manual") {
           refreshPublicBlogs({ slug: result.slug, previousSlug: slug });
@@ -113,7 +116,7 @@ export function useBlogAutoSave({
         return "error";
       }
     },
-    [invalidateBlogs, query, router],
+    [from, invalidateBlogs, query, router],
   );
 
   /** Saves the latest content now, after any save that is already running. */
@@ -176,11 +179,14 @@ export function useBlogAutoSave({
     return () => window.removeEventListener("beforeunload", warn);
   }, [hasUnsavedChanges]);
 
+  const getSlug = useCallback(() => currentSlugRef.current, []);
+
   return {
     status,
     lastSavedAt,
     hasUnsavedChanges,
     scheduleSave,
     save,
+    getSlug,
   };
 }

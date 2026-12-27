@@ -34,8 +34,17 @@ export function ImageFrame({
 }: ImageFrameProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = useState(0);
-  const [naturalWidth, setNaturalWidth] = useState(intrinsicWidth ?? 0);
-  const [naturalHeight, setNaturalHeight] = useState(intrinsicHeight ?? 0);
+  const [loaded, setLoaded] = useState<{
+    src: string;
+    width: number;
+    height: number;
+  } | null>(null);
+  const isSizeKnown = !!intrinsicWidth && !!intrinsicHeight;
+  const loadedSize = loaded?.src === src ? loaded : null;
+  const naturalWidth = isSizeKnown ? intrinsicWidth : (loadedSize?.width ?? 0);
+  const naturalHeight = isSizeKnown
+    ? intrinsicHeight
+    : (loadedSize?.height ?? 0);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -51,30 +60,22 @@ export function ImageFrame({
   }, []);
 
   useEffect(() => {
-    if (intrinsicWidth && intrinsicHeight) {
-      setNaturalWidth(intrinsicWidth);
-      setNaturalHeight(intrinsicHeight);
-      return;
-    }
+    if (isSizeKnown) return;
 
     let cancelled = false;
 
     loadImageDimensions(src)
-      .then(({ width, height: loadedHeight }) => {
-        if (cancelled) return;
-        setNaturalWidth(width);
-        setNaturalHeight(loadedHeight);
+      .then((size) => {
+        if (!cancelled) setLoaded({ src, ...size });
       })
       .catch(() => {
-        if (cancelled) return;
-        setNaturalWidth(0);
-        setNaturalHeight(0);
+        if (!cancelled) setLoaded(null);
       });
 
     return () => {
       cancelled = true;
     };
-  }, [src, intrinsicWidth, intrinsicHeight]);
+  }, [src, isSizeKnown]);
 
   const imageScale = clampImageScale(scale);
   const { x: focalX, y: focalY } = parseObjectPosition(objectPosition);

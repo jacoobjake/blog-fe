@@ -1,6 +1,8 @@
 import { ColorPickerField } from "@/components/forms/fields/color-picker";
+import { FIELD_CLASS } from "@/components/forms/fields/field-styles";
+import { UNDO_STEP_MS } from "@/lib/editors/history";
 import { useNode } from "@craftjs/core";
-import { Button, Input, Label, parseColor, Surface, TextField } from "@heroui/react";
+import { Input, Label, TextField } from "@heroui/react";
 import { chosenColor } from "../theme-color";
 import type { TextElementProps } from "./types";
 
@@ -15,41 +17,31 @@ export const TextElementSettings = () => {
   }));
 
   return (
-    <Surface className="space-y-4">
+    <div className="flex flex-col gap-4">
       <TextField type="number">
-        <Label>Font Size</Label>
+        <Label>Font size</Label>
         <Input
+          inputMode="numeric"
+          className={FIELD_CLASS}
           value={fontSize}
           onChange={(e) =>
-            setProp(
-              (props: TextElementProps) => (props.fontSize = e.target.value),
-            )
-          }
-        />
-      </TextField>
-      <TextField>
-        <Label>Color</Label>
-        <ColorPickerField
-          color={parseColor(chosenColor(color) ?? "#000000")}
-          setColor={(c) =>
-            setProp(
-              (props: TextElementProps) => (props.color = c.toString("css")),
-            )
-          }
-        />
-        <Button
-          size="sm"
-          variant="secondary"
-          isDisabled={!chosenColor(color)}
-          onPress={() =>
             setProp((props: TextElementProps) => {
-              props.color = undefined;
-            })
+              props.fontSize = e.target.value;
+            }, UNDO_STEP_MS)
           }
-        >
-          {chosenColor(color) ? "Use theme colour" : "Following theme colour"}
-        </Button>
+        />
       </TextField>
-    </Surface>
+      <ColorPickerField
+        label="Colour"
+        color={chosenColor(color)}
+        fallback="#000000"
+        themeColor="var(--foreground)"
+        onChange={(next) =>
+          setProp((props: TextElementProps) => {
+            props.color = next;
+          }, UNDO_STEP_MS)
+        }
+      />
+    </div>
   );
 };

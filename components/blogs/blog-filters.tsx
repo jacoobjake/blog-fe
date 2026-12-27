@@ -1,6 +1,11 @@
 "use client";
 
 import { FIELD_CLASS } from "@/components/forms/fields/field-styles";
+import BottomSheet from "@/components/ui/bottom-sheet";
+import {
+  OUTLINE_BUTTON_CLASS,
+  TEXT_BUTTON_CLASS,
+} from "@/components/ui/outline-button-styles";
 import type { BlogListFilters } from "@/lib/utils/blog-filters";
 import { parseTagsInput, toLikePattern } from "@/lib/utils/blog-filters";
 import {
@@ -9,15 +14,11 @@ import {
   cn,
   Input,
   Label,
-  Modal,
   TextField,
   useOverlayState,
 } from "@heroui/react";
 import { useId, useState, type ReactNode } from "react";
 import { LuSlidersHorizontal } from "react-icons/lu";
-
-const OUTLINE_BUTTON_CLASS =
-  "h-11 rounded-full border border-border-secondary bg-surface px-5 text-[15px] font-semibold text-foreground hover:bg-surface-secondary md:h-11";
 
 type BlogFiltersProps = {
   filters: BlogListFilters;
@@ -135,7 +136,7 @@ export default function BlogFilters({
               variant="ghost"
               isDisabled={isClearDisabled}
               onPress={clearFilters}
-              className="h-11 px-5 text-[15px] font-semibold text-accent-strong md:h-11"
+              className={TEXT_BUTTON_CLASS}
             >
               Clear
             </Button>
@@ -162,49 +163,30 @@ export default function BlogFilters({
         {sortControl}
       </div>
 
-      <Modal.Backdrop
+      <BottomSheet
+        title="Filters"
         isOpen={sheet.isOpen}
         onOpenChange={sheet.setOpen}
-        className={cn(
-          "bg-foreground/30",
-          "data-entering:animate-in data-entering:fade-in-0 data-entering:duration-300",
-          "data-exiting:animate-out data-exiting:fade-out-0 data-exiting:duration-300",
-        )}
       >
-        <Modal.Container
-          className={cn(
-            "data-entering:animate-in data-entering:slide-in-from-bottom-full data-entering:duration-400 data-entering:ease-out-quint",
-            "data-exiting:animate-out data-exiting:slide-out-to-bottom-full data-exiting:duration-300 data-exiting:ease-out-quint",
-          )}
-        >
-          <Modal.Dialog className="fixed inset-x-0 bottom-0 m-0 flex max-h-[90dvh] w-full max-w-none flex-col gap-4 overflow-y-auto rounded-none rounded-t-3xl bg-background px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3">
-            <div className="flex items-center justify-between">
-              <Modal.Heading className="font-serif text-2xl font-semibold">
-                Filters
-              </Modal.Heading>
-              <Modal.CloseTrigger className="static size-11 rounded-full bg-transparent text-foreground hover:bg-surface-secondary" />
-            </div>
-            {textFields}
-            {publishedOnly}
-            <div className="grid grid-cols-2 gap-2.5">
-              <Button
-                variant="ghost"
-                isDisabled={isClearDisabled}
-                onPress={clearFilters}
-                className={cn(OUTLINE_BUTTON_CLASS, "w-full")}
-              >
-                Clear
-              </Button>
-              <Button
-                onPress={applyFilters}
-                className="h-11 w-full text-[15px] font-semibold md:h-11"
-              >
-                Apply filters
-              </Button>
-            </div>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
+        {textFields}
+        {publishedOnly}
+        <div className="grid grid-cols-2 gap-2.5">
+          <Button
+            variant="ghost"
+            isDisabled={isClearDisabled}
+            onPress={clearFilters}
+            className={cn(OUTLINE_BUTTON_CLASS, "w-full")}
+          >
+            Clear
+          </Button>
+          <Button
+            onPress={applyFilters}
+            className="h-11 w-full text-[15px] font-semibold md:h-11"
+          >
+            Apply filters
+          </Button>
+        </div>
+      </BottomSheet>
     </>
   );
 }

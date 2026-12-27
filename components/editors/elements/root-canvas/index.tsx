@@ -2,7 +2,7 @@
 
 import { useNode, Element, UserComponent } from "@craftjs/core";
 import { BlogHeaderElement } from "../blog-header";
-import { TextElement } from "../text";
+import { NEW_TEXT_FONT_SIZE, TextElement } from "../text";
 import { ContainerElement } from "../container";
 import type { AuthorProfile } from "@/lib/types";
 
@@ -44,7 +44,10 @@ export const RootCanvas: UserComponent<RootCanvasProps> = ({
 
       {/* Content area */}
       <Element id="blog-content" is={ContainerElement} padding={20} canvas>
-        <TextElement text="Start writing your blog content here..." />
+        <TextElement
+          text="Start writing your blog content here..."
+          fontSize={NEW_TEXT_FONT_SIZE}
+        />
         {children}
       </Element>
     </div>

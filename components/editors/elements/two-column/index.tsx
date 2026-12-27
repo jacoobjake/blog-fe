@@ -9,6 +9,9 @@ import type { TwoColumnElementProps } from "./types";
 
 export type { TwoColumnElementProps } from "./types";
 
+export const COLUMN_IDS = ["left-column", "right-column"] as const;
+export const COLUMN_PADDING = 16;
+
 export const TwoColumnElement: UserComponent<TwoColumnElementProps> = ({
   leftWidthPercent = 50,
 }) => {
@@ -43,16 +46,21 @@ export const TwoColumnElement: UserComponent<TwoColumnElementProps> = ({
         )}
       >
         <div className="min-w-0 w-full md:w-[var(--left-col)] md:flex-none">
-          <Element id="left-column" is={ContainerElement} padding={16} canvas />
+          <Element
+            id={COLUMN_IDS[0]}
+            is={ContainerElement}
+            padding={COLUMN_PADDING}
+            canvas
+          />
         </div>
 
         {enabled && <ColumnResizeHandle />}
 
         <div className="min-w-0 w-full md:w-[var(--right-col)] md:flex-none">
           <Element
-            id="right-column"
+            id={COLUMN_IDS[1]}
             is={ContainerElement}
-            padding={16}
+            padding={COLUMN_PADDING}
             canvas
           />
         </div>

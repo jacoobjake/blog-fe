@@ -53,21 +53,22 @@ export const BlogHeaderElement: UserComponent<BlogHeaderElementProps> = ({
     "Anonymous";
   const {
     connectors: { connect },
-    actions: { setProp },
+    id,
   } = useNode();
 
-  const { enabled, readMinutes } = useEditor((state) => ({
+  const { actions, enabled, readMinutes } = useEditor((state) => ({
     enabled: state.options.enabled,
     readMinutes: estimateReadMinutes(Object.values(state.nodes)),
   }));
 
   useEffect(() => {
     if (!created_at && enabled) {
-      setProp((props: BlogHeaderElementProps) => {
+      // Not something the writer did, so undo skips it.
+      actions.history.ignore().setProp(id, (props: BlogHeaderElementProps) => {
         props.created_at = new Date().toISOString();
       });
     }
-  }, [created_at, enabled, setProp]);
+  }, [actions, created_at, enabled, id]);
 
   return (
     <header

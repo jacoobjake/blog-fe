@@ -1,5 +1,6 @@
 "use client";
 
+import { UNDO_STEP_MS } from "@/lib/editors/history";
 import { useNode } from "@craftjs/core";
 import { useCallback, useRef } from "react";
 import type { TwoColumnElementProps } from "./types";
@@ -32,7 +33,7 @@ export function ColumnResizeHandle() {
 
         setProp((props: TwoColumnElementProps) => {
           props.leftWidthPercent = Math.round(clamped);
-        });
+        }, UNDO_STEP_MS);
       };
 
       updateWidth(event.clientX);

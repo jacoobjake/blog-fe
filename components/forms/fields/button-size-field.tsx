@@ -1,6 +1,7 @@
 "use client";
 
 import { ButtonProps, Label, ListBox, Select } from "@heroui/react";
+import { SELECT_TRIGGER_CLASS } from "./field-styles";
 
 type ButtonSizeType = NonNullable<ButtonProps["size"]>;
 
@@ -17,8 +18,8 @@ export default function ButtonSizeField({
 }: ButtonSizeFieldProps) {
   return (
     <Select value={value} onChange={(v) => onChange(v as ButtonSizeType)}>
-      <Label>Button Size</Label>
-      <Select.Trigger>
+      <Label>Button size</Label>
+      <Select.Trigger className={SELECT_TRIGGER_CLASS}>
         <Select.Value />
         <Select.Indicator />
       </Select.Trigger>
