@@ -1,5 +1,6 @@
 "use client";
 
+import { ignoreLinks } from "@/lib/editors/ignore-links";
 import { cn } from "@heroui/react";
 import { useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
@@ -59,14 +60,7 @@ export function PhoneFrame({ children }: { children: ReactNode }) {
       />
       {body &&
         createPortal(
-          <div
-            // A link would open inside the frame, or take the editor away.
-            onClickCapture={(e) => {
-              if ((e.target as Element).closest("a")) e.preventDefault();
-            }}
-          >
-            {children}
-          </div>,
+          <div onClickCapture={ignoreLinks}>{children}</div>,
           body,
         )}
     </div>

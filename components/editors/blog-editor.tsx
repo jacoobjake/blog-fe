@@ -18,6 +18,7 @@ import { PhoneFrame } from "./phone-frame";
 import { Topbar, type PreviewDevice } from "./toolbars/topbar";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { ignoreLinks } from "@/lib/editors/ignore-links";
 import { cn } from "@heroui/react";
 import lz from "lz-string";
 import RightBar from "./toolbars/right-bar";
@@ -306,6 +307,7 @@ function EditorContent({
           {/* Same width as the published post. */}
           <div
             ref={canvasRef}
+            onClickCapture={ignoreLinks}
             className="relative mx-auto w-full max-w-[720px] px-4 pb-16 pt-5 md:px-8 md:pt-9"
           >
             <div className={cn(!isPreview && "max-md:hidden")}>
