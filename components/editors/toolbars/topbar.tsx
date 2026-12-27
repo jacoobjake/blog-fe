@@ -6,13 +6,22 @@ import type { AutoSaveStatus } from "@/hooks/editors";
 import { useEditor } from "@craftjs/core";
 import { Button, cn } from "@heroui/react";
 import { FiArrowLeft, FiCheck, FiEye, FiEyeOff } from "react-icons/fi";
-import { LuRedo2, LuUndo2 } from "react-icons/lu";
+import { LuMonitor, LuRedo2, LuSmartphone, LuUndo2 } from "react-icons/lu";
+
+export type PreviewDevice = "desktop" | "phone";
+
+const PREVIEW_DEVICES = [
+  { id: "desktop", label: "Desktop", Icon: LuMonitor },
+  { id: "phone", label: "Phone", Icon: LuSmartphone },
+] as const;
 
 type TopbarProps = {
   title: string;
   isPreview: boolean;
   onBack: () => void;
   onPreview: () => void;
+  previewDevice: PreviewDevice;
+  onPreviewDeviceChange: (device: PreviewDevice) => void;
   onSave: () => void;
   onFinish: () => void;
   isSaving: boolean;
@@ -56,6 +65,8 @@ export const Topbar = ({
   isPreview,
   onBack,
   onPreview,
+  previewDevice,
+  onPreviewDeviceChange,
   onSave,
   onFinish,
   isSaving,
@@ -112,6 +123,29 @@ export const Topbar = ({
         </p>
       </div>
 
+      {isPreview && (
+        <div
+          role="group"
+          aria-label="Preview size"
+          className="flex shrink-0 rounded-full bg-default p-1 max-md:hidden"
+        >
+          {PREVIEW_DEVICES.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={previewDevice === id}
+              className={cn(
+                "flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[15px] font-medium text-muted",
+                previewDevice === id && "bg-segment text-segment-foreground",
+              )}
+              onClick={() => onPreviewDeviceChange(id)}
+            >
+              <Icon aria-hidden="true" />
+              <span className="max-lg:sr-only">{label}</span>
+            </button>
+          ))}
+        </div>
+      )}
       {!isPreview && (
         <>
           <Button

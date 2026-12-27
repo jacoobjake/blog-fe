@@ -14,7 +14,8 @@ import {
   ImageElement,
   TwoColumnElement,
 } from "./elements";
-import { Topbar } from "./toolbars/topbar";
+import { PhoneFrame } from "./phone-frame";
+import { Topbar, type PreviewDevice } from "./toolbars/topbar";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { cn } from "@heroui/react";
@@ -164,6 +165,8 @@ function EditorContent({
   const hasLoadedRef = useRef(false);
   const canvasRef = useRef<HTMLDivElement>(null);
   const isPhone = useIsPhone();
+  const [previewDevice, setPreviewDevice] = useState<PreviewDevice>("desktop");
+  const isPhonePreview = isPreview && !isPhone && previewDevice === "phone";
 
   const {
     status: autoSaveStatus,
@@ -270,6 +273,8 @@ function EditorContent({
         title={title}
         isPreview={isPreview}
         onPreview={onPreview}
+        previewDevice={previewDevice}
+        onPreviewDeviceChange={setPreviewDevice}
         onBack={handleBack}
         onSave={handleSave}
         onFinish={handleFinish}
@@ -281,7 +286,23 @@ function EditorContent({
 
       <div className="flex min-h-0 flex-1">
         {!isPreview && !isPhone && <LeftBar />}
-        <main className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
+        {isPhonePreview && (
+          <PhoneFrame>
+            <div className="px-4 pb-16 pt-5">
+              <BlogEditorBreadcrumbs slug={blog?.slug} title={title} />
+              <EditorContainer enabled={false}>
+                <Frame data={query.serialize()} />
+              </EditorContainer>
+            </div>
+          </PhoneFrame>
+        )}
+        {/* Only hidden: removing it would throw away the edits. */}
+        <main
+          className={cn(
+            "min-w-0 flex-1 overflow-y-auto overflow-x-hidden",
+            isPhonePreview && "hidden",
+          )}
+        >
           {/* Same width as the published post. */}
           <div
             ref={canvasRef}
