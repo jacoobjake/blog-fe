@@ -21,7 +21,7 @@ export default async function BlogDetailsPage({
     : await getCurrentUserAuthorProfile(api);
 
   return (
-    <AdminPage title="Blog Details">
+    <AdminPage title="Blog details" hasBottomBar>
       <BackButton href="/admin/blogs" data-slot="pre-action" />
       <BlogDetailsToolbar blog={blog} data-slot="extra-actions" />
       <AdminPageSection>

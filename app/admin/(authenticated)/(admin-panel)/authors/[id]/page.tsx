@@ -26,7 +26,7 @@ export default async function EditAuthorPage({
   const author = await api.authors.getAuthor(id);
 
   return (
-    <AdminPage title={`Edit ${author.name}`}>
+    <AdminPage title={`Edit ${author.name}`} hasBottomBar>
       <BackButton href="/admin/authors" data-slot="pre-action" />
       <AdminPageSection data-slot-container>
         <DeleteAuthorButton

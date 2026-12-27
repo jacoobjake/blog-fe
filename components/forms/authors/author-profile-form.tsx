@@ -9,6 +9,7 @@ import {
 import type { AuthorProfile } from "@/lib/types";
 import { formatError } from "@/lib/utils/api-error";
 import {
+  cn,
   FieldError,
   Form,
   Input,
@@ -24,6 +25,11 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { useEffect, useMemo, useState } from "react";
 import { createGraphqlClient } from "@/lib/apis/modules/graphql";
 import { createBrowserFetcher } from "@/lib/apis/fetchers/browser";
+import {
+  FIELD_CLASS,
+  FORM_CARD_CLASS,
+  SELECT_TRIGGER_CLASS,
+} from "../fields/field-styles";
 
 type AuthorProfileFormProps = {
   author?: AuthorProfile;
@@ -108,6 +114,7 @@ export default function AuthorProfileForm({
       .then((response) => setUsers(response.users.data));
   }, [allowUserLinking, linkMode]);
 
+  const linkedUser = author?.user;
   const userOptions = useMemo(() => {
     const byId = new Map<string, UserOption>();
 
@@ -115,20 +122,20 @@ export default function AuthorProfileForm({
       byId.set(String(user.id), { ...user, id: String(user.id) });
     }
 
-    if (author?.user) {
-      const linkedUserId = String(author.user.id);
+    if (linkedUser) {
+      const linkedUserId = String(linkedUser.id);
 
       if (!byId.has(linkedUserId)) {
         byId.set(linkedUserId, {
           id: linkedUserId,
-          name: author.user.name,
-          email: author.user.email ?? "",
+          name: linkedUser.name,
+          email: linkedUser.email ?? "",
         });
       }
     }
 
     return Array.from(byId.values());
-  }, [users, author?.user]);
+  }, [users, linkedUser]);
 
   const handleFormSubmit = async (
     data: CreateAuthorProfileDto | UpdateAuthorProfileDto,
@@ -156,165 +163,176 @@ export default function AuthorProfileForm({
   return (
     <Form
       id={formId}
-      className="w-full max-w-2xl space-y-4"
+      className={cn("grid items-start gap-6", allowUserLinking && "lg:grid-cols-2")}
       onSubmit={handleSubmit(handleFormSubmit)}
     >
-      <Controller
-        name="name"
-        control={control}
-        render={({ field, fieldState }) => (
-          <TextField isInvalid={fieldState.invalid} isRequired>
-            <Label>Name</Label>
-            <Input {...field} />
-            <FieldError>{fieldState.error?.message}</FieldError>
-          </TextField>
-        )}
-      />
+      <section className={FORM_CARD_CLASS}>
+        <h2 className="font-serif text-2xl font-semibold">Profile</h2>
+        <Controller
+          name="name"
+          control={control}
+          render={({ field, fieldState }) => (
+            <TextField isInvalid={fieldState.invalid} isRequired>
+              <Label>Name</Label>
+              <Input {...field} className={FIELD_CLASS} />
+              <FieldError>{fieldState.error?.message}</FieldError>
+            </TextField>
+          )}
+        />
 
-      <Controller
-        name="bio"
-        control={control}
-        render={({ field, fieldState }) => (
-          <TextField isInvalid={fieldState.invalid}>
-            <Label>Bio</Label>
-            <TextArea
-              {...field}
-              value={field.value ?? ""}
-              rows={4}
-              fullWidth
-            />
-            <FieldError>{fieldState.error?.message}</FieldError>
-          </TextField>
-        )}
-      />
+        <Controller
+          name="bio"
+          control={control}
+          render={({ field, fieldState }) => (
+            <TextField isInvalid={fieldState.invalid}>
+              <Label>Bio</Label>
+              <TextArea
+                {...field}
+                value={field.value ?? ""}
+                rows={4}
+                className={FIELD_CLASS}
+              />
+              <FieldError>{fieldState.error?.message}</FieldError>
+            </TextField>
+          )}
+        />
+      </section>
 
       {allowUserLinking && (
-        <Controller
-          name="user.link"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Select
-              isInvalid={fieldState.invalid}
-              value={field.value ?? "none"}
-              onChange={(value) => {
-                const link = value as UserLinkMode;
-                field.onChange(link);
+        <section className={FORM_CARD_CLASS}>
+          <h2 className="font-serif text-2xl font-semibold">User account</h2>
+          <Controller
+            name="user.link"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Select
+                isInvalid={fieldState.invalid}
+                value={field.value ?? "none"}
+                onChange={(value) => {
+                  const link = value as UserLinkMode;
+                  field.onChange(link);
 
-                if (link === "none") {
-                  setValue("user", { link: "none" });
-                  return;
-                }
+                  if (link === "none") {
+                    setValue("user", { link: "none" });
+                    return;
+                  }
 
-                if (link === "existing") {
-                  setValue("user", { link: "existing", user_id: 0 });
-                  return;
-                }
+                  if (link === "existing") {
+                    setValue("user", { link: "existing", user_id: 0 });
+                    return;
+                  }
 
-                setValue("user", {
-                  link: "new",
-                  name: "",
-                  email: "",
-                  password: "",
-                  roles: ["author"],
-                });
-              }}
-            >
-              <Label>User account</Label>
-              <Select.Trigger>
-                <Select.Value />
-                <Select.Indicator />
-              </Select.Trigger>
-              <Select.Popover>
-                <ListBox>
-                  {USER_LINK_OPTIONS.map((option) => (
-                    <ListBox.Item
-                      key={option.id}
-                      id={option.id}
-                      textValue={option.label}
-                    >
-                      {option.label}
-                      <ListBox.ItemIndicator />
-                    </ListBox.Item>
-                  ))}
-                </ListBox>
-              </Select.Popover>
-              <FieldError>{fieldState.error?.message}</FieldError>
-            </Select>
+                  setValue("user", {
+                    link: "new",
+                    name: "",
+                    email: "",
+                    password: "",
+                    roles: ["author"],
+                  });
+                }}
+              >
+                <Label>Link</Label>
+                <Select.Trigger className={SELECT_TRIGGER_CLASS}>
+                  <Select.Value />
+                  <Select.Indicator />
+                </Select.Trigger>
+                <Select.Popover>
+                  <ListBox>
+                    {USER_LINK_OPTIONS.map((option) => (
+                      <ListBox.Item
+                        key={option.id}
+                        id={option.id}
+                        textValue={option.label}
+                      >
+                        {option.label}
+                        <ListBox.ItemIndicator />
+                      </ListBox.Item>
+                    ))}
+                  </ListBox>
+                </Select.Popover>
+                <FieldError>{fieldState.error?.message}</FieldError>
+              </Select>
+            )}
+          />
+
+          {linkMode === "existing" && (
+            <Controller
+              name="user.user_id"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Select
+                  isInvalid={fieldState.invalid}
+                  value={field.value ? String(field.value) : ""}
+                  onChange={(value) => field.onChange(Number(value) || undefined)}
+                >
+                  <Label>Existing user</Label>
+                  <Select.Trigger className={SELECT_TRIGGER_CLASS}>
+                    <Select.Value />
+                    <Select.Indicator />
+                  </Select.Trigger>
+                  <Select.Popover>
+                    <ListBox>
+                      {userOptions.map((user) => (
+                        <ListBox.Item
+                          key={user.id}
+                          id={user.id}
+                          textValue={`${user.name} (${user.email})`}
+                        >
+                          {user.name} ({user.email})
+                          <ListBox.ItemIndicator />
+                        </ListBox.Item>
+                      ))}
+                    </ListBox>
+                  </Select.Popover>
+                  <FieldError>{fieldState.error?.message}</FieldError>
+                </Select>
+              )}
+            />
           )}
-        />
-      )}
 
-      {allowUserLinking && linkMode === "existing" && (
-        <Controller
-          name="user.user_id"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Select
-              isInvalid={fieldState.invalid}
-              value={field.value ? String(field.value) : ""}
-              onChange={(value) => field.onChange(Number(value) || undefined)}
-            >
-              <Label>Existing user</Label>
-              <Select.Trigger>
-                <Select.Value />
-                <Select.Indicator />
-              </Select.Trigger>
-              <Select.Popover>
-                <ListBox>
-                  {userOptions.map((user) => (
-                    <ListBox.Item
-                      key={user.id}
-                      id={user.id}
-                      textValue={`${user.name} (${user.email})`}
-                    >
-                      {user.name} ({user.email})
-                      <ListBox.ItemIndicator />
-                    </ListBox.Item>
-                  ))}
-                </ListBox>
-              </Select.Popover>
-              <FieldError>{fieldState.error?.message}</FieldError>
-            </Select>
+          {linkMode === "new" && (
+            <>
+              <Controller
+                name="user.name"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <TextField isInvalid={fieldState.invalid} isRequired>
+                    <Label>User name</Label>
+                    <Input {...field} className={FIELD_CLASS} />
+                    <FieldError>{fieldState.error?.message}</FieldError>
+                  </TextField>
+                )}
+              />
+              <Controller
+                name="user.email"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <TextField isInvalid={fieldState.invalid} isRequired>
+                    <Label>User email</Label>
+                    <Input {...field} type="email" className={FIELD_CLASS} />
+                    <FieldError>{fieldState.error?.message}</FieldError>
+                  </TextField>
+                )}
+              />
+              <Controller
+                name="user.password"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <TextField isInvalid={fieldState.invalid} isRequired>
+                    <Label>User password</Label>
+                    <Input
+                      {...field}
+                      type="password"
+                      autoComplete="new-password"
+                      className={FIELD_CLASS}
+                    />
+                    <FieldError>{fieldState.error?.message}</FieldError>
+                  </TextField>
+                )}
+              />
+            </>
           )}
-        />
-      )}
-
-      {allowUserLinking && linkMode === "new" && (
-        <>
-          <Controller
-            name="user.name"
-            control={control}
-            render={({ field, fieldState }) => (
-              <TextField isInvalid={fieldState.invalid} isRequired>
-                <Label>User name</Label>
-                <Input {...field} />
-                <FieldError>{fieldState.error?.message}</FieldError>
-              </TextField>
-            )}
-          />
-          <Controller
-            name="user.email"
-            control={control}
-            render={({ field, fieldState }) => (
-              <TextField isInvalid={fieldState.invalid} isRequired>
-                <Label>User email</Label>
-                <Input {...field} type="email" />
-                <FieldError>{fieldState.error?.message}</FieldError>
-              </TextField>
-            )}
-          />
-          <Controller
-            name="user.password"
-            control={control}
-            render={({ field, fieldState }) => (
-              <TextField isInvalid={fieldState.invalid} isRequired>
-                <Label>User password</Label>
-                <Input {...field} type="password" />
-                <FieldError>{fieldState.error?.message}</FieldError>
-              </TextField>
-            )}
-          />
-        </>
+        </section>
       )}
       {errors.root?.serverError && (
         <p className="sr-only">{errors.root.serverError.message}</p>

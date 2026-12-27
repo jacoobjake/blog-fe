@@ -19,15 +19,25 @@ export default function BlogDetailsToolbar({ blog }: BlogDetailsToolbarProps) {
 
   return (
     <>
-      <OpenEditorButton slug={blog.slug} />
+      <OpenEditorButton
+        slug={blog.slug}
+        showLabel
+        className="hidden lg:inline-flex"
+      />
       {canManage && (
         <DeleteBlogButton
           slug={blog.slug}
           title={blog.title}
           redirectTo="/admin/blogs"
+          showLabel
         />
       )}
-      <Button type="submit" form={FORM_ID} isDisabled={!canManage}>
+      <Button
+        type="submit"
+        form={FORM_ID}
+        isDisabled={!canManage}
+        className="h-11 flex-1 px-5 text-[15px] font-semibold md:h-11 md:flex-none"
+      >
         Save changes
       </Button>
     </>

@@ -3,18 +3,11 @@
 import { ChangePasswordDto, ChangePasswordSchema } from "@/lib/schemas";
 import { authApi } from "@/lib/apis";
 import { formatError } from "@/lib/utils/api-error";
-import {
-  Button,
-  ErrorMessage,
-  FieldError,
-  Form,
-  Input,
-  Label,
-  TextField,
-} from "@heroui/react";
+import { Button, ErrorMessage, Form } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
+import AuthTextField from "./auth-text-field";
 
 export default function ChangePasswordForm() {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -53,55 +46,29 @@ export default function ChangePasswordForm() {
 
   return (
     <Form
-      className="w-full max-w-md space-y-4"
+      className="flex flex-col gap-5"
       onSubmit={handleFormSubmit(handleSubmit)}
     >
-      <Controller
+      <AuthTextField
+        control={control}
         name="current_password"
-        control={control}
-        render={({ field, fieldState }) => (
-          <TextField
-            isInvalid={fieldState.invalid}
-            aria-label="Current password"
-            type="password"
-          >
-            <Label>Current password</Label>
-            <Input {...field} />
-            <FieldError>{fieldState.error?.message}</FieldError>
-          </TextField>
-        )}
+        label="Current password"
+        type="password"
+        autoComplete="current-password"
       />
-
-      <Controller
+      <AuthTextField
+        control={control}
         name="password"
-        control={control}
-        render={({ field, fieldState }) => (
-          <TextField
-            isInvalid={fieldState.invalid}
-            aria-label="New password"
-            type="password"
-          >
-            <Label>New password</Label>
-            <Input {...field} />
-            <FieldError>{fieldState.error?.message}</FieldError>
-          </TextField>
-        )}
+        label="New password"
+        type="password"
+        autoComplete="new-password"
       />
-
-      <Controller
-        name="password_confirmation"
+      <AuthTextField
         control={control}
-        render={({ field, fieldState }) => (
-          <TextField
-            isInvalid={fieldState.invalid}
-            aria-label="Confirm new password"
-            type="password"
-          >
-            <Label>Confirm new password</Label>
-            <Input {...field} />
-            <FieldError>{fieldState.error?.message}</FieldError>
-          </TextField>
-        )}
+        name="password_confirmation"
+        label="Confirm new password"
+        type="password"
+        autoComplete="new-password"
       />
 
       {errors.root?.serverError && (
@@ -114,8 +81,12 @@ export default function ChangePasswordForm() {
         <p className="text-success text-sm">{successMessage}</p>
       )}
 
-      <Button type="submit" isPending={isSubmitting}>
-        Update password
+      <Button
+        type="submit"
+        isPending={isSubmitting}
+        className="h-[50px] w-full px-6 text-[15px] font-semibold md:h-[50px] lg:w-auto lg:self-start"
+      >
+        Change password
       </Button>
     </Form>
   );

@@ -4,6 +4,7 @@ import { authorApi } from "@/lib/apis";
 import type { AuthorProfile } from "@/lib/types";
 import { Label, ListBox, Select } from "@heroui/react";
 import { useEffect, useState } from "react";
+import { SELECT_TRIGGER_CLASS } from "./field-styles";
 
 type AuthorProfileSelectProps = {
   value?: number | null;
@@ -12,7 +13,6 @@ type AuthorProfileSelectProps = {
   isInvalid?: boolean;
   errorMessage?: string;
   isDisabled?: boolean;
-  "aria-label"?: string;
 };
 
 export default function AuthorProfileSelect({
@@ -22,7 +22,6 @@ export default function AuthorProfileSelect({
   isInvalid,
   errorMessage,
   isDisabled,
-  "aria-label": ariaLabel = "Author profile",
 }: AuthorProfileSelectProps) {
   const [profiles, setProfiles] = useState<AuthorProfile[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -63,7 +62,6 @@ export default function AuthorProfileSelect({
   return (
     <div className="space-y-1">
       <Select
-        aria-label={ariaLabel}
         isInvalid={isInvalid}
         isDisabled={isDisabled || isLoading || profiles.length <= 1}
         selectedKey={selectedKey}
@@ -76,7 +74,7 @@ export default function AuthorProfileSelect({
         placeholder={isLoading ? "Loading author profiles..." : "Select author"}
       >
         <Label>Author profile</Label>
-        <Select.Trigger>
+        <Select.Trigger className={SELECT_TRIGGER_CLASS}>
           <Select.Value>
             {selectedProfile
               ? selectedProfile.user

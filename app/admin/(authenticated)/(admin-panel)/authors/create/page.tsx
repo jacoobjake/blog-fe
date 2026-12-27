@@ -17,7 +17,7 @@ export default async function CreateAuthorPage() {
   }
 
   return (
-    <AdminPage title="Create author">
+    <AdminPage title="Create author" hasBottomBar>
       <BackButton href="/admin/authors" data-slot="pre-action" />
       <AdminPageSection data-slot-container>
         <SaveAuthorButton

@@ -2,9 +2,14 @@
 
 import { deleteAuthorAction } from "@/lib/actions/authors";
 import { formatError } from "@/lib/utils/api-error";
-import { Button, toast, type ButtonProps } from "@heroui/react";
+import {
+  DANGER_ICON_CLASS,
+  DANGER_LABEL_CLASS,
+} from "@/components/ui/danger-button-styles";
+import { Button, cn, toast, type ButtonProps } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { FiTrash2 } from "react-icons/fi";
 
 type SaveAuthorButtonProps = ButtonProps & {
   formId: string;
@@ -17,7 +22,12 @@ export function SaveAuthorButton({
   ...props
 }: SaveAuthorButtonProps) {
   return (
-    <Button type="submit" form={formId} {...props}>
+    <Button
+      type="submit"
+      form={formId}
+      className="h-11 flex-1 px-5 text-[15px] font-semibold md:h-11 md:flex-none"
+      {...props}
+    >
       {label}
     </Button>
   );
@@ -56,12 +66,19 @@ export function DeleteAuthorButton({
 
   return (
     <Button
-      variant="danger"
+      variant="ghost"
+      aria-label="Delete author profile"
       onPress={handleDelete}
       isPending={isDeleting}
+      className={cn(
+        DANGER_ICON_CLASS,
+        "shrink-0 px-0 md:h-11",
+        DANGER_LABEL_CLASS,
+      )}
       {...props}
     >
-      Delete author profile
+      <FiTrash2 aria-hidden="true" />
+      <span className="hidden lg:inline">Delete author profile</span>
     </Button>
   );
 }

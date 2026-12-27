@@ -17,6 +17,7 @@ import {
 } from "@heroui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
+import { FIELD_CLASS, FORM_CARD_CLASS } from "../fields/field-styles";
 
 type OwnAuthorProfileFormProps = {
   author: AuthorProfile;
@@ -60,7 +61,7 @@ export default function OwnAuthorProfileForm({
   return (
     <Form
       id={formId}
-      className="w-full max-w-2xl space-y-4"
+      className={FORM_CARD_CLASS}
       onSubmit={handleSubmit(handleFormSubmit)}
     >
       <Controller
@@ -69,7 +70,7 @@ export default function OwnAuthorProfileForm({
         render={({ field, fieldState }) => (
           <TextField isInvalid={fieldState.invalid} isRequired>
             <Label>Name</Label>
-            <Input {...field} />
+            <Input {...field} className={FIELD_CLASS} />
             <FieldError>{fieldState.error?.message}</FieldError>
           </TextField>
         )}
@@ -85,7 +86,7 @@ export default function OwnAuthorProfileForm({
               {...field}
               value={field.value ?? ""}
               rows={4}
-              fullWidth
+              className={FIELD_CLASS}
             />
             <FieldError>{fieldState.error?.message}</FieldError>
           </TextField>
