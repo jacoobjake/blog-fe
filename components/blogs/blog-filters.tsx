@@ -27,7 +27,7 @@ type BlogFiltersProps = {
   sortControl: ReactNode;
 };
 
-/** The admin list filters: a card on desktop, a sheet behind a button below that. */
+/** The admin list filters: a card beside the sidebar, a sheet behind a button on phones. */
 export default function BlogFilters({
   filters,
   onChange,
@@ -124,8 +124,10 @@ export default function BlogFilters({
         </datalist>
       )}
 
-      <div className="hidden flex-col gap-3.5 rounded-[22px] border border-border bg-surface px-5.5 py-5 xl:flex">
-        <div className="grid grid-cols-3 gap-3.5">{textFields}</div>
+      <div className="hidden flex-col gap-3.5 rounded-[22px] border border-border bg-surface px-5.5 py-5 md:flex">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] gap-3.5">
+          {textFields}
+        </div>
         <div className="flex items-center justify-between gap-3">
           {publishedOnly}
           <div className="flex gap-2">
@@ -148,7 +150,7 @@ export default function BlogFilters({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5 xl:hidden">
+      <div className="grid grid-cols-2 gap-2.5 md:hidden">
         <Button
           variant="ghost"
           onPress={sheet.open}

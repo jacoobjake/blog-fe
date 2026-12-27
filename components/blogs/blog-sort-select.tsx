@@ -14,7 +14,7 @@ type BlogSortSelectProps = {
   onChange: (sorting: SortingState) => void;
 };
 
-/** Sorting for phones, where there are no column headers to tap. */
+/** Sorting for the card list, which has no column headers. */
 export default function BlogSortSelect({
   sorting,
   onChange,

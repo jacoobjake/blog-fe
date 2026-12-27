@@ -31,7 +31,7 @@ export default function AuthorFilters({
   const hasActiveFilters = Boolean(filters.name);
 
   return (
-    <div className="flex flex-col gap-3.5 xl:flex-row xl:items-end xl:rounded-[22px] xl:border xl:border-border xl:bg-surface xl:px-5.5 xl:py-5">
+    <div className="flex flex-col gap-3.5 md:flex-row md:items-end md:rounded-[22px] md:border md:border-border md:bg-surface md:px-5.5 md:py-5">
       <TextField
         name="name"
         value={name}
@@ -52,8 +52,8 @@ export default function AuthorFilters({
       {/* Phones search from the keyboard, so the buttons only appear once there is something to act on. */}
       <div
         className={cn(
-          "grid grid-cols-2 gap-2 xl:flex",
-          !name && !hasActiveFilters && "max-xl:hidden",
+          "grid grid-cols-2 gap-2 md:flex",
+          !name && !hasActiveFilters && "max-md:hidden",
         )}
       >
         <Button

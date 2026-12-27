@@ -183,13 +183,17 @@ export default function BlogList() {
   }, [data, isPlaceholderData, queryClient, queryVariables]);
 
   return (
-    <div className="w-full min-h-full flex flex-col gap-4">
+    <div className="@container w-full min-h-full flex flex-col gap-4">
       <BlogFilters
         filters={filters}
         onChange={setFilters}
         tagSuggestions={tagOptions.map((tag) => tag.name)}
         sortControl={<BlogSortSelect sorting={sorting} onChange={setSorting} />}
       />
+      {/* The cards have no column headers to sort by. */}
+      <div className="hidden w-52 self-end md:block @min-[824px]:hidden">
+        <BlogSortSelect sorting={sorting} onChange={setSorting} />
+      </div>
       <HeroTableLayout
         ariaLabel="Blogs"
         table={table}

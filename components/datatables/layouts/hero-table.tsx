@@ -23,11 +23,11 @@ type HeroTableLayoutProps<T> = {
   query: Pick<UseQueryResult, "isLoading" | "isError" | "isFetching" | "error">;
   ariaLabel: string;
   onSortChange?: (descriptor: SortDescriptor) => void;
-  /** How a row looks below 1280px, where a table doesn't fit. */
+  /** How a row looks where a table doesn't fit. */
   renderCard: (row: Row<T>) => ReactNode;
 };
 
-/** A paginated list: a table from 1280px up, cards below that. */
+/** A paginated list: a table where its container has room for one, cards otherwise. Needs an `@container` ancestor. */
 export default function HeroTableLayout<T>({
   table,
   query,
@@ -52,7 +52,7 @@ export default function HeroTableLayout<T>({
 
   return (
     <div className="flex flex-col gap-4">
-      <HeroTable className="hidden rounded-[22px] border border-border bg-surface p-0 xl:grid">
+      <HeroTable className="hidden rounded-[22px] border border-border bg-surface p-0 @min-[824px]:grid">
         <HeroTable.ScrollContainer>
           <HeroTable.Content
             aria-label={ariaLabel}
@@ -123,7 +123,7 @@ export default function HeroTableLayout<T>({
         </HeroTable.ScrollContainer>
       </HeroTable>
 
-      <div className="flex flex-col gap-3 xl:hidden">
+      <div className="flex flex-col gap-3 @min-[824px]:hidden">
         {showLoadingRows
           ? Array.from({ length: 4 }).map((_, index) => (
               <Skeleton key={index} className="h-28 w-full rounded-[22px]" />
@@ -165,16 +165,16 @@ function TablePager<T>({
       aria-label="Pages"
       className="flex items-center justify-between gap-3 text-[15px]"
     >
-      <span className="hidden text-muted xl:inline">
+      <span className="hidden text-muted @min-[824px]:inline">
         {isLoading
           ? "Loading results…"
           : total === 0
             ? "0 results"
             : `${start} to ${end} of ${resultsLabel}`}
       </span>
-      <div className="flex flex-1 items-center justify-between gap-2.5 xl:flex-none">
+      <div className="flex flex-1 items-center justify-between gap-2.5 @min-[824px]:flex-none">
         <Select
-          className="hidden w-32 xl:flex"
+          className="hidden w-32 @min-[824px]:flex"
           aria-label="Rows per page"
           value={pageSize}
           isDisabled={isLoading}
@@ -205,9 +205,9 @@ function TablePager<T>({
         >
           <LuChevronLeft />
         </Button>
-        <span className="text-center max-xl:text-muted">
+        <span className="text-center @max-[824px]:text-muted">
           {pageLabel}
-          {!isLoading && <span className="xl:hidden"> · {resultsLabel}</span>}
+          {!isLoading && <span className="@min-[824px]:hidden"> · {resultsLabel}</span>}
         </span>
         <Button
           variant="ghost"

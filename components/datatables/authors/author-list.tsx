@@ -155,7 +155,7 @@ export default function AuthorList() {
   }, [data, isPlaceholderData, queryClient, queryVariables]);
 
   return (
-    <div className="w-full min-h-full flex flex-col gap-4">
+    <div className="@container w-full min-h-full flex flex-col gap-4">
       <AuthorFilters filters={filters} onChange={setFilters} />
       <HeroTableLayout
         ariaLabel="Authors"
