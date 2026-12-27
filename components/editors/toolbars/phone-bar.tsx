@@ -13,9 +13,9 @@ import {
   LuPlus,
   LuSlidersHorizontal,
   LuSquareDashed,
-  LuTrash2,
 } from "react-icons/lu";
 import { BLOCKS } from "../blocks";
+import { DeleteBlockButton } from "../delete-block-button";
 import { BlockSettings } from "../block-settings";
 import { Outline } from "../outline";
 
@@ -33,7 +33,6 @@ export default function PhoneBar({ onPreview }: { onPreview: () => void }) {
     moveUp,
     moveDown,
     selectParent,
-    remove,
     deselect,
   } = useBlockActions();
   const [sheet, setSheet] = useState<Sheet | null>(null);
@@ -111,18 +110,17 @@ export default function PhoneBar({ onPreview }: { onPreview: () => void }) {
             >
               <LuSlidersHorizontal aria-hidden="true" />
             </button>
-            <button
-              type="button"
-              aria-label="Delete block"
+            <DeleteBlockButton
+              // A new block starts with its own closed dialog.
+              key={block.id}
+              id={block.id}
+              label={block.label}
+              isDisabled={!block.isDeletable}
               className={cn(
                 ICON_BUTTON_CLASS,
                 "text-[#b3123f] dark:text-[#ff8fa6]",
               )}
-              disabled={!block.isDeletable}
-              onClick={remove}
-            >
-              <LuTrash2 aria-hidden="true" />
-            </button>
+            />
             <button
               type="button"
               className="min-h-11 px-2.5 text-base font-semibold text-accent-strong"

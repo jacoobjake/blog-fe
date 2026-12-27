@@ -126,8 +126,5 @@ export function useBlockActions() {
     selectParent: () => {
       if (selected?.parentId) actions.selectNode(selected.parentId);
     },
-    remove: () => {
-      if (selected) actions.delete(selected.id);
-    },
   };
 }

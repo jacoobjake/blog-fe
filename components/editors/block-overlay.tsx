@@ -9,8 +9,8 @@ import {
   LuArrowUp,
   LuMove,
   LuSquareDashed,
-  LuTrash2,
 } from "react-icons/lu";
+import { DeleteBlockButton } from "./delete-block-button";
 
 const TOOL_CLASS =
   "flex size-9 cursor-pointer items-center justify-center rounded-full hover:bg-accent-foreground/15 disabled:cursor-default disabled:opacity-40";
@@ -37,8 +37,7 @@ export function BlockOverlay({
 }) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
-  const { selected, moveUp, moveDown, selectParent, remove } =
-    useBlockActions();
+  const { selected, moveUp, moveDown, selectParent } = useBlockActions();
   const { connectors, selectedDom, hoveredDom, blockOrder } = useEditor(
     (state) => {
       const [selectedId] = state.events.selected;
@@ -163,15 +162,11 @@ export function BlockOverlay({
             </button>
           )}
           {selected.isDeletable && (
-            <button
-              type="button"
-              aria-label="Delete block"
-              title="Delete block"
+            <DeleteBlockButton
+              id={selected.id}
+              label={selected.label}
               className={TOOL_CLASS}
-              onClick={remove}
-            >
-              <LuTrash2 aria-hidden="true" />
-            </button>
+            />
           )}
         </div>
       </div>
