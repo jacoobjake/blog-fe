@@ -82,7 +82,7 @@ export const Topbar = ({
   const editOnly = isPreview && "max-md:hidden";
   const roundButton = cn(
     ROUND_THEME_SWITCH_CLASS,
-    "shrink-0 max-md:border-0 max-md:bg-transparent",
+    "shrink-0 max-md:border-0 max-md:bg-transparent max-[359px]:w-9 max-[359px]:min-w-9",
   );
 
   return (
@@ -190,7 +190,7 @@ export const Topbar = ({
         variant="ghost"
         className={cn(
           OUTLINE_BUTTON_CLASS,
-          "shrink-0 max-md:ml-1 max-md:px-3.5",
+          "shrink-0 max-md:ml-1 max-md:px-3.5 max-[359px]:px-3",
           editOnly,
         )}
         isDisabled={isSaving}
@@ -201,7 +201,7 @@ export const Topbar = ({
       <Button
         aria-label="Finish editing"
         className={cn(
-          "h-11 shrink-0 text-[15px] font-semibold max-md:ml-1.5 max-md:px-4 md:h-11 md:px-5",
+          "h-11 shrink-0 text-[15px] font-semibold max-md:ml-1.5 max-md:px-4 max-[359px]:px-3 md:h-11 md:px-5",
           editOnly,
         )}
         isDisabled={isSaving}

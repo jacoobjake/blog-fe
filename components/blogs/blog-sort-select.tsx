@@ -28,7 +28,7 @@ export default function BlogSortSelect({
         if (option) onChange([{ id: option.id, desc: option.desc }]);
       }}
     >
-      <Select.Trigger className="h-11 w-full items-center rounded-full border border-border-secondary bg-surface px-5 text-[15px] font-semibold shadow-none">
+      <Select.Trigger className="h-11 w-full items-center rounded-full border border-border-secondary bg-surface px-5 text-[15px] max-[359px]:pl-3 font-semibold shadow-none">
         <Select.Value />
         <Select.Indicator />
       </Select.Trigger>
