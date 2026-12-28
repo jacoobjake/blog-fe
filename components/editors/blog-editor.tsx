@@ -14,23 +14,33 @@ import {
   ImageElement,
   TwoColumnElement,
 } from "./elements";
-import { Topbar } from "./toolbars/topbar";
+import { PhoneFrame } from "./phone-frame";
+import { Topbar, type PreviewDevice } from "./toolbars/topbar";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { cn } from "@heroui/react";
 import lz from "lz-string";
 import RightBar from "./toolbars/right-bar";
 import LeftBar from "./toolbars/left-bar";
-import { RenderNode } from "./render-node";
+import PhoneBar from "./toolbars/phone-bar";
+import { BlockOverlay } from "./block-overlay";
 import {
   useBlogAutoSave,
   useBlogEditorCrumbs,
   useBlogHeaderTitle,
+  useIsPhone,
+  useVisibleViewport,
 } from "@/hooks/editors";
+import {
+  editorReturnHref,
+  type EditorOrigin,
+} from "@/lib/editors/editor-links";
 import { PublicBreadcrumbsList } from "@/components/nav/public/breadcrumbs";
 
 type BlogEditorProps = {
   blog?: Blog;
   defaultAuthorProfile?: AuthorProfile | null;
+  from: EditorOrigin;
 };
 
 function deserializeBlogContent(blog: Blog) {
@@ -46,7 +56,13 @@ function deserializeBlogContent(blog: Blog) {
   }
 }
 
-export default function BlogEditor({ blog, defaultAuthorProfile }: BlogEditorProps) {
+export default function BlogEditor({
+  blog,
+  defaultAuthorProfile,
+  from,
+}: BlogEditorProps) {
+  const screenRef = useRef<HTMLDivElement>(null);
+  useVisibleViewport(screenRef);
   const [isPreview, setIsPreview] = useState(false);
   const scheduleSaveRef = useRef<() => void>(() => {});
 
@@ -55,7 +71,10 @@ export default function BlogEditor({ blog, defaultAuthorProfile }: BlogEditorPro
   };
 
   return (
-    <div className="w-full h-screen flex flex-col bg-background overflow-hidden">
+    <div
+      ref={screenRef}
+      className="blog-editor relative flex h-dvh w-full flex-col overflow-hidden bg-background"
+    >
       <EditorContainer
         enabled={!isPreview}
         onNodesChange={() => scheduleSaveRef.current()}
@@ -63,6 +82,7 @@ export default function BlogEditor({ blog, defaultAuthorProfile }: BlogEditorPro
         <EditorContent
           blog={blog}
           defaultAuthorProfile={defaultAuthorProfile}
+          from={from}
           isPreview={isPreview}
           onPreview={handlePreview}
           scheduleSaveRef={scheduleSaveRef}
@@ -82,7 +102,8 @@ export function BlogContentViewer({ blog }: { blog: Blog }) {
 
 function EditorContainer({
   enabled,
-  onNodesChange,
+  // Craft calls this even when it is undefined.
+  onNodesChange = () => {},
   children,
 }: {
   enabled: boolean;
@@ -102,7 +123,6 @@ function EditorContainer({
         TwoColumnElement,
       }}
       enabled={enabled}
-      onRender={RenderNode}
       onNodesChange={onNodesChange}
     >
       {children}
@@ -125,12 +145,14 @@ function BlogEditorBreadcrumbs({
 function EditorContent({
   blog,
   defaultAuthorProfile,
+  from,
   isPreview,
   onPreview,
   scheduleSaveRef,
 }: {
   blog?: Blog;
   defaultAuthorProfile?: AuthorProfile | null;
+  from: EditorOrigin;
   isPreview: boolean;
   onPreview: () => void;
   scheduleSaveRef: React.MutableRefObject<() => void>;
@@ -141,6 +163,10 @@ function EditorContent({
   const [isEditorReady, setIsEditorReady] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const hasLoadedRef = useRef(false);
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const isPhone = useIsPhone();
+  const [previewDevice, setPreviewDevice] = useState<PreviewDevice>("desktop");
+  const isPhonePreview = isPreview && !isPhone && previewDevice === "phone";
 
   const {
     status: autoSaveStatus,
@@ -148,9 +174,11 @@ function EditorContent({
     hasUnsavedChanges,
     scheduleSave,
     save,
+    getSlug,
   } = useBlogAutoSave({
     blog,
     query,
+    from,
     enabled: !isPreview,
     isReady: isEditorReady,
   });
@@ -170,7 +198,8 @@ function EditorContent({
     if (blog && blogHeaderEntry) {
       const [nodeId] = blogHeaderEntry;
 
-      actions.setProp(nodeId, (props: BlogHeaderElementProps) => {
+      // Loading isn't an edit, so undo must not go back past it.
+      actions.history.ignore().setProp(nodeId, (props: BlogHeaderElementProps) => {
         if (blog.description) {
           props.description = blog.description;
         }
@@ -206,7 +235,9 @@ function EditorContent({
     return () => window.clearTimeout(timer);
   }, [actions, blog, defaultAuthorProfile, query]);
 
-  const handleFinish = async () => {
+  const leave = () => router.push(editorReturnHref(from, getSlug()));
+
+  const handleSave = async () => {
     setIsSaving(true);
     const result = await save("manual");
     setIsSaving(false);
@@ -216,6 +247,12 @@ function EditorContent({
     } else if (result === "error") {
       alert("Failed to save blog. Please try again.");
     }
+
+    return result === "saved";
+  };
+
+  const handleFinish = async () => {
+    if (await handleSave()) leave();
   };
 
   const handleBack = async () => {
@@ -227,15 +264,19 @@ function EditorContent({
       return;
     }
 
-    router.push("/admin/blogs");
+    leave();
   };
 
   return (
     <>
       <Topbar
+        title={title}
         isPreview={isPreview}
         onPreview={onPreview}
+        previewDevice={previewDevice}
+        onPreviewDeviceChange={setPreviewDevice}
         onBack={handleBack}
+        onSave={handleSave}
         onFinish={handleFinish}
         isSaving={isSaving}
         autoSaveStatus={autoSaveStatus}
@@ -243,16 +284,43 @@ function EditorContent({
         hasUnsavedChanges={hasUnsavedChanges}
       />
 
-      <div className="flex flex-1 overflow-hidden">
-        {!isPreview && <LeftBar />}
-        <div className="flex-1 overflow-y-auto page-container w-full max-w-5xl mx-auto p-6">
-          <BlogEditorBreadcrumbs slug={blog?.slug} title={title} />
-          <Frame data={blog ? deserializeBlogContent(blog) : undefined}>
-            <RootCanvas defaultAuthorProfile={defaultAuthorProfile} />
-          </Frame>
-        </div>
-        {!isPreview && <RightBar />}
+      <div className="flex min-h-0 flex-1">
+        {!isPreview && !isPhone && <LeftBar />}
+        {isPhonePreview && (
+          <PhoneFrame>
+            <div className="px-4 pb-16 pt-5">
+              <BlogEditorBreadcrumbs slug={blog?.slug} title={title} />
+              <EditorContainer enabled={false}>
+                <Frame data={query.serialize()} />
+              </EditorContainer>
+            </div>
+          </PhoneFrame>
+        )}
+        {/* Only hidden: removing it would throw away the edits. */}
+        <main
+          className={cn(
+            "min-w-0 flex-1 overflow-y-auto overflow-x-hidden",
+            isPhonePreview && "hidden",
+          )}
+        >
+          {/* Same width as the published post. */}
+          <div
+            ref={canvasRef}
+            className="relative mx-auto w-full max-w-[720px] px-4 pb-16 pt-5 md:px-8 md:pt-9"
+          >
+            <div className={cn(!isPreview && "max-md:hidden")}>
+              <BlogEditorBreadcrumbs slug={blog?.slug} title={title} />
+            </div>
+            <Frame data={blog ? deserializeBlogContent(blog) : undefined}>
+              <RootCanvas defaultAuthorProfile={defaultAuthorProfile} />
+            </Frame>
+            {!isPreview && <BlockOverlay canvasRef={canvasRef} />}
+          </div>
+        </main>
+        {!isPreview && !isPhone && <RightBar />}
       </div>
+
+      {!isPreview && isPhone && <PhoneBar onPreview={onPreview} />}
     </>
   );
 }

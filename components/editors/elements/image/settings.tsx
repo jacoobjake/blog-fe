@@ -1,8 +1,11 @@
 "use client";
 
 import { useNode } from "@craftjs/core";
-import { useEffect, useState } from "react";
-import { Button, Input, Label, Slider, Surface, TextField } from "@heroui/react";
+import { Button, Input, Label, Slider, TextField } from "@heroui/react";
+import { FIELD_CLASS } from "@/components/forms/fields/field-styles";
+import { NumberSetting } from "@/components/editors/shared/number-setting";
+import { OUTLINE_BUTTON_CLASS, TEXT_BUTTON_CLASS } from "@/components/ui/outline-button-styles";
+import { UNDO_STEP_MS } from "@/lib/editors/history";
 import {
   AssetManagerModal,
   useAssetManagerModal,
@@ -16,13 +19,8 @@ const MAX_HEIGHT = 1200;
 const MIN_SCALE = 0.5;
 const MAX_SCALE = 3;
 
-function clampHeight(value: number) {
-  return Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, value));
-}
-
 export const ImageElementSettings = () => {
   const {
-    assetUuid,
     src,
     alt,
     objectPosition,
@@ -32,7 +30,6 @@ export const ImageElementSettings = () => {
     intrinsicHeight,
     actions: { setProp },
   } = useNode((node) => ({
-    assetUuid: node.data.props.assetUuid as string | undefined,
     src: node.data.props.src as string | undefined,
     alt: node.data.props.alt as string | undefined,
     objectPosition: node.data.props.objectPosition as string | undefined,
@@ -45,23 +42,6 @@ export const ImageElementSettings = () => {
   const modal = useAssetManagerModal();
   const currentHeight = height ?? 280;
   const currentScale = scale ?? 1;
-  const [heightDraft, setHeightDraft] = useState(String(currentHeight));
-
-  useEffect(() => {
-    setHeightDraft(String(currentHeight));
-  }, [currentHeight]);
-
-  const commitHeight = () => {
-    const parsed = Number(heightDraft);
-    const nextHeight = Number.isFinite(parsed)
-      ? clampHeight(parsed)
-      : currentHeight;
-
-    setProp((props: ImageElementProps) => {
-      props.height = nextHeight;
-    });
-    setHeightDraft(String(nextHeight));
-  };
 
   const applyAsset = async (asset: {
     uuid: string;
@@ -94,15 +74,19 @@ export const ImageElementSettings = () => {
   };
 
   return (
-    <Surface className="space-y-4">
-      <div className="space-y-2">
-        <Button variant="outline" size="sm" onPress={modal.open}>
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap gap-2">
+        <Button
+          variant="ghost"
+          className={OUTLINE_BUTTON_CLASS}
+          onPress={modal.open}
+        >
           {src ? "Change image" : "Choose image"}
         </Button>
         {src && (
           <Button
             variant="ghost"
-            size="sm"
+            className={TEXT_BUTTON_CLASS}
             onPress={() =>
               setProp((props: ImageElementProps) => {
                 props.assetUuid = undefined;
@@ -117,57 +101,54 @@ export const ImageElementSettings = () => {
         )}
       </div>
 
-      <TextField>
-        <Label>Container height (px)</Label>
-        <Input
-          type="number"
-          inputMode="numeric"
-          value={heightDraft}
-          onChange={(e) => setHeightDraft(e.target.value)}
-          onBlur={commitHeight}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              commitHeight();
-              e.currentTarget.blur();
+      {src && (
+        <TextField>
+          <Label>Alt text</Label>
+          <Input
+            className={FIELD_CLASS}
+            value={alt ?? ""}
+            onChange={(e) =>
+              setProp((props: ImageElementProps) => {
+                props.alt = e.target.value;
+              }, UNDO_STEP_MS)
             }
-          }}
-        />
-      </TextField>
+          />
+        </TextField>
+      )}
+
+      <NumberSetting
+        label="Container height (px)"
+        value={currentHeight}
+        min={MIN_HEIGHT}
+        max={MAX_HEIGHT}
+        onCommit={(value) =>
+          setProp((props: ImageElementProps) => {
+            props.height = value;
+          })
+        }
+      />
 
       {src && (
         <>
-          <TextField>
-            <Label>Alt text</Label>
-            <Input
-              value={alt ?? ""}
-              onChange={(e) =>
-                setProp((props: ImageElementProps) => {
-                  props.alt = e.target.value;
-                })
-              }
-            />
-          </TextField>
-
-          <div className="space-y-2">
-            <Label>Zoom ({Math.round(currentScale * 100)}%)</Label>
-            <Slider
-              minValue={MIN_SCALE}
-              maxValue={MAX_SCALE}
-              step={0.05}
-              value={currentScale}
-              onChange={(value) =>
-                setProp((props: ImageElementProps) => {
-                  props.scale = Array.isArray(value) ? value[0] : value;
-                })
-              }
-            >
-              <Slider.Output />
-              <Slider.Track>
-                <Slider.Fill />
-                <Slider.Thumb />
-              </Slider.Track>
-            </Slider>
-          </div>
+          <Slider
+            minValue={MIN_SCALE}
+            maxValue={MAX_SCALE}
+            step={0.05}
+            value={currentScale}
+            formatOptions={{ style: "percent" }}
+            onChange={(value) =>
+              setProp((props: ImageElementProps) => {
+                props.scale = Array.isArray(value) ? value[0] : value;
+              }, UNDO_STEP_MS)
+            }
+          >
+            <Label>Zoom</Label>
+            <Slider.Output />
+            <Slider.Track>
+              <Slider.Fill />
+              <Slider.Thumb />
+            </Slider.Track>
+          </Slider>
 
           <ImagePositionPicker
             src={src}
@@ -179,7 +160,7 @@ export const ImageElementSettings = () => {
             onChange={(position) =>
               setProp((props: ImageElementProps) => {
                 props.objectPosition = position;
-              })
+              }, UNDO_STEP_MS)
             }
           />
         </>
@@ -192,6 +173,6 @@ export const ImageElementSettings = () => {
           void applyAsset(asset);
         }}
       />
-    </Surface>
+    </div>
   );
 };

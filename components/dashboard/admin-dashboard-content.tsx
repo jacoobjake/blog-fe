@@ -1,5 +1,6 @@
 "use client";
 
+import { blogEditorHref } from "@/lib/editors/editor-links";
 import BlogCard from "@/components/blogs/blog-card";
 import { LinkButton } from "@/components/ui/nav";
 import { useAdminDashboardData } from "@/hooks/blogs";
@@ -19,7 +20,10 @@ export function DashboardLinks() {
       >
         Manage blogs
       </LinkButton>
-      <LinkButton href="/admin/editor/blogs" className="max-lg:w-full">
+      <LinkButton
+        href={blogEditorHref({ from: "dashboard" })}
+        className="max-lg:w-full"
+      >
         <FiPlus aria-hidden="true" />
         New blog
       </LinkButton>

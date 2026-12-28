@@ -2,11 +2,15 @@ import { useEditor, useNode } from "@craftjs/core";
 import { useState } from "react";
 import ContentEditable from "react-contenteditable";
 import DOMPurify from "dompurify";
+import { UNDO_STEP_MS } from "@/lib/editors/history";
 import { TextElementSettings } from "./settings";
 import { chosenColor } from "../theme-color";
 import type { TextElementProps } from "./types";
 
 export type { TextElementProps } from "./types";
+
+/** What new blocks start with. Set on the block itself, so older ones keep their size. */
+export const NEW_TEXT_FONT_SIZE = 17;
 
 export const TextElement = ({
   text,
@@ -64,9 +68,11 @@ export const TextElement = ({
         onChange={(e) =>
           setProp((props: TextElementProps) => {
             props.text = sanitizeHtml(e.target.value);
-          })
+          }, UNDO_STEP_MS)
         }
         tagName="p"
+        // The editor outlines the selected block itself.
+        className="outline-none"
         style={{ fontSize: `${fontSize}px`, color: chosenColor(color) }}
       />
     </div>
@@ -77,6 +83,7 @@ TextElement.craft = {
   displayName: "TextElement",
   props: {
     text: "Text Element",
+    // Craft fills this in for saved blocks without a size: raising it would change old posts.
     fontSize: 12,
     // No colour: the text follows the theme until one is picked.
   },

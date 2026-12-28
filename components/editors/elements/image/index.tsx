@@ -65,7 +65,7 @@ export const ImageElement = ({
           )}
           style={{ height: containerHeight }}
         >
-          {enabled ? "Select an image in the settings panel" : "Image unavailable"}
+          {enabled ? "Choose an image in the block settings" : "Image unavailable"}
         </div>
       )}
     </div>

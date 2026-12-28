@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Button, Label, Surface } from "@heroui/react";
+import { Surface } from "@heroui/react";
 import { AssetType } from "@/lib/types";
 import { useUploadAsset } from "@/hooks/assets";
 

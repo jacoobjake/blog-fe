@@ -1,11 +1,23 @@
 "use client";
 
-import { useNode } from "@craftjs/core";
-import { useForm, Controller } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
+import { useEditor, useNode } from "@craftjs/core";
+import { useId, useState } from "react";
 import { BlogHeaderSchema } from "@/lib/schemas/blog";
-import { Surface, TextField, Label, Input, Checkbox, Button } from "@heroui/react";
+import { UNDO_STEP_MS } from "@/lib/editors/history";
+import {
+  Button,
+  Checkbox,
+  cn,
+  Input,
+  Label,
+  TextArea,
+  TextField,
+} from "@heroui/react";
+import { FIELD_CLASS } from "@/components/forms/fields/field-styles";
+import {
+  OUTLINE_BUTTON_CLASS,
+  TEXT_BUTTON_CLASS,
+} from "@/components/ui/outline-button-styles";
 import TagsField from "@/components/forms/fields/tags-field";
 import AuthorProfileSelect from "@/components/forms/fields/author-profile-select";
 import {
@@ -15,13 +27,15 @@ import {
 import { ImagePositionPicker } from "@/components/editors/asset-manager/image-position-picker";
 import type { BlogHeaderElementProps } from "./types";
 
+type FieldName = "title" | "author_profile_id" | "tags";
+
 export const BlogHeaderSettings = () => {
+  const { actions } = useEditor();
   const {
+    id,
     title,
     description,
     author_profile_id,
-    author_name,
-    author_bio,
     is_published,
     tags,
     hero_src,
@@ -31,8 +45,6 @@ export const BlogHeaderSettings = () => {
     title: node.data.props.title as string,
     description: node.data.props.description as string | undefined,
     author_profile_id: node.data.props.author_profile_id as number | undefined,
-    author_name: node.data.props.author_name as string,
-    author_bio: node.data.props.author_bio as string | undefined,
     is_published: node.data.props.is_published as boolean,
     tags: node.data.props.tags as string[],
     hero_src: node.data.props.hero_src as string | undefined,
@@ -42,80 +54,85 @@ export const BlogHeaderSettings = () => {
   }));
 
   const heroModal = useAssetManagerModal();
+  const heroLabelId = useId();
 
-  const {
-    control,
-    formState: { errors },
-  } = useForm<z.input<typeof BlogHeaderSchema>>({
-    resolver: zodResolver(BlogHeaderSchema),
-    mode: "onChange",
-    defaultValues: {
+  // The block's own values are the only copy, so undo shows up in the fields too.
+  const [changedFields, setChangedFields] = useState<FieldName[]>([]);
+  const issues =
+    BlogHeaderSchema.safeParse({
       title,
       description,
       author_profile_id,
       is_published: is_published ?? false,
       tags: tags ?? [],
-    },
-  });
+    }).error?.issues ?? [];
+  const getError = (field: FieldName) =>
+    changedFields.includes(field)
+      ? issues.find(({ path }) => path[0] === field)?.message
+      : undefined;
+
+  const change = (field: FieldName) =>
+    setChangedFields((fields) =>
+      fields.includes(field) ? fields : [...fields, field],
+    );
+
+  const titleError = getError("title");
+  const authorError = getError("author_profile_id");
+  const tagsError = getError("tags");
 
   return (
-    <Surface className="space-y-4">
-      <Controller
-        name="title"
-        control={control}
-        render={({ field }) => (
-          <TextField isInvalid={!!errors.title} isRequired>
-            <Label>Title</Label>
-            <Input
-              {...field}
-              onChange={(e) => {
-                field.onChange(e);
-                setProp((props: BlogHeaderElementProps) => {
-                  props.title = e.target.value;
-                });
-              }}
-            />
-            {errors.title && (
-              <span className="text-xs text-danger">
-                {errors.title.message}
-              </span>
-            )}
-          </TextField>
+    <div className="flex flex-col gap-4">
+      <TextField isInvalid={!!titleError} isRequired>
+        <Label>Title</Label>
+        <Input
+          className={FIELD_CLASS}
+          value={title}
+          onChange={(e) => {
+            change("title");
+            setProp((props: BlogHeaderElementProps) => {
+              props.title = e.target.value;
+            }, UNDO_STEP_MS);
+          }}
+        />
+        {titleError && (
+          <span className="text-xs text-danger">{titleError}</span>
         )}
-      />
+      </TextField>
 
-      <Controller
-        name="description"
-        control={control}
-        render={({ field }) => (
-          <TextField>
-            <Label>Description</Label>
-            <textarea
-              {...field}
-              value={field.value || ""}
-              onChange={(e) => {
-                field.onChange(e);
-                setProp((props: BlogHeaderElementProps) => {
-                  props.description = e.target.value;
-                });
-              }}
-              className="w-full px-3 py-2 border border-border rounded-md bg-field-background text-field-foreground"
-              rows={3}
-            />
-          </TextField>
-        )}
-      />
+      <TextField>
+        <Label>Description</Label>
+        <TextArea
+          className={cn(FIELD_CLASS, "py-2.5")}
+          rows={3}
+          value={description ?? ""}
+          onChange={(e) =>
+            setProp((props: BlogHeaderElementProps) => {
+              props.description = e.target.value;
+            }, UNDO_STEP_MS)
+          }
+        />
+      </TextField>
 
-      <div className="space-y-2">
-        <Label>Hero image</Label>
-        <div className="flex gap-2">
-          <Button variant="outline" size="sm" onPress={heroModal.open}>
+      <div
+        role="group"
+        aria-labelledby={heroLabelId}
+        className="flex flex-col gap-2"
+      >
+        <span id={heroLabelId} className="text-sm font-medium">
+          Hero image
+        </span>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="ghost"
+            className={OUTLINE_BUTTON_CLASS}
+            onPress={heroModal.open}
+          >
             {hero_src ? "Change hero image" : "Choose hero image"}
           </Button>
           {hero_src && (
             <Button
               variant="ghost"
-              size="sm"
+              className={TEXT_BUTTON_CLASS}
               onPress={() =>
                 setProp((props: BlogHeaderElementProps) => {
                   props.hero_asset_uuid = undefined;
@@ -134,7 +151,7 @@ export const BlogHeaderSettings = () => {
             onChange={(position) =>
               setProp((props: BlogHeaderElementProps) => {
                 props.hero_object_position = position;
-              })
+              }, UNDO_STEP_MS)
             }
           />
         )}
@@ -152,75 +169,59 @@ export const BlogHeaderSettings = () => {
         }
       />
 
-      <Controller
-        name="author_profile_id"
-        control={control}
-        render={({ field, fieldState }) => (
-          <AuthorProfileSelect
-            value={
-              typeof field.value === "number" ? field.value : null
-            }
-            onChange={(profile) => {
-              field.onChange(profile ? Number(profile.id) : undefined);
-              setProp((props: BlogHeaderElementProps) => {
-                props.author_profile_id = profile
-                  ? Number(profile.id)
-                  : undefined;
-                props.author_name = profile?.name ?? "Anonymous";
-                props.author_bio = profile?.bio ?? "";
-              });
-            }}
-            onBlur={field.onBlur}
-            isInvalid={fieldState.invalid}
-            errorMessage={fieldState.error?.message}
-          />
-        )}
+      <AuthorProfileSelect
+        value={author_profile_id ?? null}
+        onChange={(profile) => {
+          change("author_profile_id");
+          const setAuthor = (props: BlogHeaderElementProps) => {
+            props.author_profile_id = profile ? Number(profile.id) : undefined;
+            props.author_name = profile?.name ?? "Anonymous";
+            props.author_bio = profile?.bio ?? "";
+          };
+
+          // The field fills itself in when there is one author, so undo skips a first choice.
+          if (author_profile_id) setProp(setAuthor);
+          else actions.history.ignore().setProp(id, setAuthor);
+        }}
+        isInvalid={!!authorError}
+        errorMessage={authorError}
       />
 
-      <Controller
-        name="is_published"
-        control={control}
-        render={({ field }) => (
-          <div className="flex items-center gap-2">
-            <Checkbox
-              isSelected={field.value}
-              onChange={(checked) => {
-                field.onChange(checked);
-                setProp((props: BlogHeaderElementProps) => {
-                  props.is_published = checked;
-                });
-              }}
-            >
-              <Checkbox.Control>
-                <Checkbox.Indicator />
-              </Checkbox.Control>
-              <Checkbox.Content>
-                <Label>Published</Label>
-              </Checkbox.Content>
-            </Checkbox>
-          </div>
-        )}
+      <TagsField
+        value={tags ?? []}
+        onChange={(newTags) => {
+          change("tags");
+          setProp((props: BlogHeaderElementProps) => {
+            props.tags = newTags;
+          });
+        }}
+        isInvalid={!!tagsError}
+        errorMessage={tagsError}
+        placeholder="react, typescript, tutorial"
       />
 
-      <Controller
-        name="tags"
-        control={control}
-        render={({ field }) => (
-          <TagsField
-            value={field.value ?? []}
-            onChange={(newTags) => {
-              field.onChange(newTags);
-              setProp((props: BlogHeaderElementProps) => {
-                props.tags = newTags;
-              });
-            }}
-            onBlur={field.onBlur}
-            isInvalid={!!errors.tags}
-            errorMessage={errors.tags?.message}
-            placeholder="react, typescript, tutorial"
-          />
-        )}
-      />
-    </Surface>
+      <div>
+        <Checkbox
+          isSelected={is_published ?? false}
+          onChange={(checked) =>
+            setProp((props: BlogHeaderElementProps) => {
+              props.is_published = checked;
+            })
+          }
+          className="min-h-11 items-center"
+        >
+          <Checkbox.Control className="border border-border-secondary">
+            <Checkbox.Indicator />
+          </Checkbox.Control>
+          <Checkbox.Content className="text-base font-medium">
+            Published
+          </Checkbox.Content>
+        </Checkbox>
+        <p className="m-0 text-sm text-muted">
+          Publishing takes effect when you choose Save or Finish. Auto-save never
+          changes it.
+        </p>
+      </div>
+    </div>
   );
 };

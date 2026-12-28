@@ -1,14 +1,15 @@
 import BlogEditor from "@/components/editors/blog-editor";
 import { getServerApi } from "@/lib/apis/server";
+import { isEditorOrigin } from "@/lib/editors/editor-links";
 import { getCurrentUserAuthorProfile } from "@/lib/utils/default-author-profile";
 import { notFound } from "next/navigation";
 
 export default async function BlogEditorPage({
   searchParams,
 }: {
-  searchParams: Promise<{ slug: string | undefined }>;
+  searchParams: Promise<{ slug?: string; from?: string }>;
 }) {
-  const { slug } = await searchParams;
+  const { slug, from } = await searchParams;
   const api = await getServerApi();
   let blog;
   let defaultAuthorProfile = null;
@@ -23,6 +24,10 @@ export default async function BlogEditorPage({
   }
 
   return (
-    <BlogEditor blog={blog} defaultAuthorProfile={defaultAuthorProfile} />
+    <BlogEditor
+      blog={blog}
+      defaultAuthorProfile={defaultAuthorProfile}
+      from={isEditorOrigin(from) ? from : "blogs"}
+    />
   );
 }

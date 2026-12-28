@@ -1,28 +1,33 @@
 "use client";
 
-import { Button, Tooltip } from "@heroui/react";
-import {
-  FiAlertCircle,
-  FiCheck,
-  FiCheckCircle,
-  FiChevronLeft,
-  FiCloud,
-  FiEye,
-  FiEyeOff,
-  FiLoader,
-} from "react-icons/fi";
-
+import { ROUND_THEME_SWITCH_CLASS } from "@/components/nav/public/header";
+import { OUTLINE_BUTTON_CLASS } from "@/components/ui/outline-button-styles";
 import type { AutoSaveStatus } from "@/hooks/editors";
+import { useEditor } from "@craftjs/core";
+import { Button, cn } from "@heroui/react";
+import { FiArrowLeft, FiCheck, FiEye, FiEyeOff } from "react-icons/fi";
+import { LuMonitor, LuRedo2, LuSmartphone, LuUndo2 } from "react-icons/lu";
+
+export type PreviewDevice = "desktop" | "phone";
+
+const PREVIEW_DEVICES = [
+  { id: "desktop", label: "Desktop", Icon: LuMonitor },
+  { id: "phone", label: "Phone", Icon: LuSmartphone },
+] as const;
 
 type TopbarProps = {
-  isPreview?: boolean;
-  onBack?: () => void;
-  onPreview?: () => void;
-  onFinish?: () => void;
-  isSaving?: boolean;
-  autoSaveStatus?: AutoSaveStatus;
-  lastSavedAt?: Date | null;
-  hasUnsavedChanges?: boolean;
+  title: string;
+  isPreview: boolean;
+  onBack: () => void;
+  onPreview: () => void;
+  previewDevice: PreviewDevice;
+  onPreviewDeviceChange: (device: PreviewDevice) => void;
+  onSave: () => void;
+  onFinish: () => void;
+  isSaving: boolean;
+  autoSaveStatus: AutoSaveStatus;
+  lastSavedAt: Date | null;
+  hasUnsavedChanges: boolean;
 };
 
 function formatLastSavedAt(date: Date) {
@@ -35,121 +40,178 @@ function formatLastSavedAt(date: Date) {
   });
 }
 
-function getAutoSaveTooltip(
+/** Phones only have room for the short text. */
+function getSaveStatus(
   autoSaveStatus: AutoSaveStatus,
-  lastSavedAt: Date | null | undefined,
+  lastSavedAt: Date | null,
   hasUnsavedChanges: boolean,
 ) {
-  if (autoSaveStatus === "saving") return "Saving...";
-  if (autoSaveStatus === "error") return "Save failed";
+  if (autoSaveStatus === "saving") return { text: "Saving…" };
+  if (autoSaveStatus === "error") return { text: "Save failed", isError: true };
   if (autoSaveStatus === "pending" || hasUnsavedChanges) {
-    return "Unsaved changes";
+    return { text: "Unsaved changes" };
   }
-  if (lastSavedAt) return `Last saved ${formatLastSavedAt(lastSavedAt)}`;
-  return "All changes saved";
-}
 
-function AutoSaveStatusIcon({
-  autoSaveStatus,
-  lastSavedAt,
-  hasUnsavedChanges,
-}: {
-  autoSaveStatus: AutoSaveStatus;
-  lastSavedAt: Date | null | undefined;
-  hasUnsavedChanges: boolean;
-}) {
-  const tooltip = getAutoSaveTooltip(
-    autoSaveStatus,
-    lastSavedAt,
-    hasUnsavedChanges,
-  );
-  const isSaving = autoSaveStatus === "saving";
-  const isError = autoSaveStatus === "error";
-  const isPending = autoSaveStatus === "pending" || hasUnsavedChanges;
-
-  const icon = isSaving ? (
-    <FiLoader className="size-4 shrink-0 animate-spin text-muted" />
-  ) : isError ? (
-    <FiAlertCircle className="size-4 shrink-0 text-danger" />
-  ) : isPending ? (
-    <FiCloud className="size-4 shrink-0 text-muted" />
-  ) : (
-    <FiCheckCircle className="size-4 shrink-0 text-success" />
-  );
-
-  return (
-    <Tooltip>
-      <Button
-        variant="ghost"
-        size="sm"
-        isIconOnly
-        aria-label={tooltip}
-        className="cursor-default"
-        data-testid="auto-save-status"
-      >
-        {icon}
-      </Button>
-      <Tooltip.Content>{tooltip}</Tooltip.Content>
-    </Tooltip>
-  );
+  return {
+    text: lastSavedAt
+      ? `Last saved ${formatLastSavedAt(lastSavedAt)}`
+      : "All changes saved",
+    shortText: "Saved",
+  };
 }
 
 export const Topbar = ({
-  isPreview = false,
+  title,
+  isPreview,
   onBack,
   onPreview,
+  previewDevice,
+  onPreviewDeviceChange,
+  onSave,
   onFinish,
-  isSaving = false,
-  autoSaveStatus = "idle",
-  lastSavedAt = null,
-  hasUnsavedChanges = false,
+  isSaving,
+  autoSaveStatus,
+  lastSavedAt,
+  hasUnsavedChanges,
 }: TopbarProps) => {
+  const { actions, canUndo, canRedo } = useEditor((_, query) => ({
+    canUndo: query.history.canUndo(),
+    canRedo: query.history.canRedo(),
+  }));
+  const status = getSaveStatus(autoSaveStatus, lastSavedAt, hasUnsavedChanges);
+  const editOnly = isPreview && "max-md:hidden";
+  const roundButton = cn(
+    ROUND_THEME_SWITCH_CLASS,
+    "shrink-0 max-md:border-0 max-md:bg-transparent",
+  );
+
   return (
-    <div className="w-full h-14 bg-surface border-b border-separator flex justify-between items-center px-4">
-      <div>
-        <Button
-          aria-label="Go Back"
-          variant="ghost"
-          size="sm"
-          onPress={onBack}
-        >
-          <FiChevronLeft className="size-4 shrink-0" />
-          Back
-        </Button>
-      </div>
-      <div className="flex items-center gap-2">
-        {!isPreview && (
-          <AutoSaveStatusIcon
-            autoSaveStatus={autoSaveStatus}
-            lastSavedAt={lastSavedAt}
-            hasUnsavedChanges={hasUnsavedChanges}
-          />
-        )}
-        <Button
-          aria-label={isPreview ? "Exit preview" : "Enter preview"}
-          aria-pressed={isPreview}
-          variant="outline"
-          size="sm"
-          onPress={onPreview}
-        >
-          {isPreview ? (
-            <FiEyeOff className="size-4 shrink-0" />
-          ) : (
-            <FiEye className="size-4 shrink-0" />
+    <header className="flex h-15 shrink-0 items-center border-b border-border bg-surface pl-1.5 pr-3 md:h-auto md:gap-3 md:px-5 md:py-2.5">
+      <Button
+        variant="ghost"
+        isIconOnly
+        aria-label="Go back"
+        className={roundButton}
+        onPress={onBack}
+      >
+        <FiArrowLeft aria-hidden="true" />
+      </Button>
+
+      <div className="min-w-0 flex-1">
+        <p className="m-0 truncate text-base font-semibold max-md:hidden">
+          {title}
+        </p>
+        <p
+          role="status"
+          data-testid="auto-save-status"
+          className={cn(
+            "m-0 text-sm leading-tight text-muted",
+            status.isError && "text-[#b3123f] dark:text-[#ff8fa6]",
           )}
-          {isPreview ? "Exit Preview" : "Preview"}
-        </Button>
-        <Button
-          aria-label="Finish Editing"
-          variant="primary"
-          size="sm"
-          onPress={onFinish}
-          isDisabled={isSaving}
         >
-          <FiCheck className="size-4 shrink-0" />
-          {isSaving ? "Saving..." : "Finish Editing"}
-        </Button>
+          {isPreview && <span className="md:hidden">Preview</span>}
+          <span className={cn(isPreview && "max-md:hidden")}>
+            {status.shortText ? (
+              <>
+                <span className="md:hidden">{status.shortText}</span>
+                <span className="max-md:hidden">{status.text}</span>
+              </>
+            ) : (
+              status.text
+            )}
+          </span>
+        </p>
       </div>
-    </div>
+
+      {isPreview && (
+        <div
+          role="group"
+          aria-label="Preview size"
+          className="flex shrink-0 rounded-full bg-default p-1 max-md:hidden"
+        >
+          {PREVIEW_DEVICES.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={previewDevice === id}
+              className={cn(
+                "flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[15px] font-medium text-muted",
+                previewDevice === id && "bg-segment text-segment-foreground",
+              )}
+              onClick={() => onPreviewDeviceChange(id)}
+            >
+              <Icon aria-hidden="true" />
+              <span className="max-lg:sr-only">{label}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {!isPreview && (
+        <>
+          <Button
+            variant="ghost"
+            isIconOnly
+            aria-label="Undo"
+            className={roundButton}
+            isDisabled={!canUndo}
+            onPress={() => actions.history.undo()}
+          >
+            <LuUndo2 aria-hidden="true" />
+          </Button>
+          <Button
+            variant="ghost"
+            isIconOnly
+            aria-label="Redo"
+            className={roundButton}
+            isDisabled={!canRedo}
+            onPress={() => actions.history.redo()}
+          >
+            <LuRedo2 aria-hidden="true" />
+          </Button>
+        </>
+      )}
+      <Button
+        variant="ghost"
+        className={cn(
+          OUTLINE_BUTTON_CLASS,
+          "shrink-0",
+          !isPreview && "max-md:hidden",
+        )}
+        onPress={onPreview}
+      >
+        {isPreview ? (
+          <FiEyeOff aria-hidden="true" />
+        ) : (
+          <FiEye aria-hidden="true" />
+        )}
+        {isPreview ? "Exit preview" : "Preview"}
+      </Button>
+      <Button
+        variant="ghost"
+        className={cn(
+          OUTLINE_BUTTON_CLASS,
+          "shrink-0 max-md:ml-1 max-md:px-3.5",
+          editOnly,
+        )}
+        isDisabled={isSaving}
+        onPress={onSave}
+      >
+        Save
+      </Button>
+      <Button
+        aria-label="Finish editing"
+        className={cn(
+          "h-11 shrink-0 text-[15px] font-semibold max-md:ml-1.5 max-md:px-4 md:h-11 md:px-5",
+          editOnly,
+        )}
+        isDisabled={isSaving}
+        onPress={onFinish}
+      >
+        <FiCheck aria-hidden="true" className="max-md:hidden" />
+        <span>
+          Finish<span className="max-md:hidden"> editing</span>
+        </span>
+      </Button>
+    </header>
   );
 };

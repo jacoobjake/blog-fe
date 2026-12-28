@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import { Label } from "@heroui/react";
+import { useId, useRef } from "react";
 import { ImageFrame } from "@/components/editors/shared/image-frame";
 
 type ImagePositionPickerProps = {
@@ -29,6 +28,7 @@ export function ImagePositionPicker({
   onChange,
 }: ImagePositionPickerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const labelId = useId();
   const { x, y } = parsePosition(value);
 
   const updatePosition = (clientX: number, clientY: number) => {
@@ -48,8 +48,10 @@ export function ImagePositionPicker({
   };
 
   return (
-    <div className="space-y-2">
-      <Label>Image position</Label>
+    <div role="group" aria-labelledby={labelId} className="space-y-2">
+      <span id={labelId} className="text-sm font-medium">
+        Image position
+      </span>
       <p className="text-xs text-muted">
         Click or drag inside the frame to set the focal point.
       </p>
