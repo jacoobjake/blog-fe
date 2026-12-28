@@ -40,7 +40,7 @@ export default function DeleteBlogButton({
       if (redirectTo) {
         router.push(redirectTo);
       }
-      refreshPublicBlogs({ slug });
+      refreshPublicBlogs();
     } catch (e) {
       setError(formatError(e).message);
     }

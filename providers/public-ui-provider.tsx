@@ -1,6 +1,6 @@
 "use client";
 
-import { ThemeState } from "@/stores/types";
+import { defaultInitState } from "@/stores/theme-store";
 import { ThemeContextProvider } from "./theme-provider";
 import {
     isServer,
@@ -31,16 +31,14 @@ function getQueryClient() {
 
 export default function PublicUiProvider({
     children,
-    initialThemeState,
 }: {
     children: React.ReactNode;
-    initialThemeState?: ThemeState;
 }) {
     const queryClient = getQueryClient();
 
     return (
         <QueryClientProvider client={queryClient}>
-            <ThemeContextProvider initialState={initialThemeState}>
+            <ThemeContextProvider initialState={defaultInitState}>
                 {children}
             </ThemeContextProvider>
         </QueryClientProvider>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Figtree, Playfair_Display } from "next/font/google";
-import { cookies } from "next/headers";
 
 const figtree = Figtree({
   subsets: ["latin"],
@@ -16,8 +15,6 @@ const playfair = Playfair_Display({
 
 import "@/styles/globals.css";
 import { COOKIE_NAME, THEME_STORAGE_KEY } from "@/constants";
-import { isTheme } from "@/lib/utils/theme";
-import type { Theme } from "@/lib/types";
 import InlineScript from "@/components/ui/theme/inline-script";
 
 export const metadata: Metadata = {
@@ -25,23 +22,21 @@ export const metadata: Metadata = {
   description: "Everything About Jake, Gan and Jimmy",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const cookieStore = await cookies();
-  const cookieTheme = cookieStore.get(COOKIE_NAME.THEME)?.value;
-  const theme: Theme = isTheme(cookieTheme) ? cookieTheme : "light";
-
   return (
+    // The script below sets the visitor's theme. Reading it here from the cookie
+    // would stop Next.js from caching any page.
     <html
       suppressHydrationWarning
       lang="en"
-      data-theme={theme}
+      data-theme="light"
       data-scroll-behavior="smooth"
-      className={`${figtree.variable} ${playfair.variable} relative motion-safe:scroll-smooth ${theme}`}
-      style={{ colorScheme: theme }}
+      className={`${figtree.variable} ${playfair.variable} relative motion-safe:scroll-smooth light`}
+      style={{ colorScheme: "light" }}
     >
       <head>
         <InlineScript
