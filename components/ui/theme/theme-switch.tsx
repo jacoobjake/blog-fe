@@ -24,18 +24,18 @@ export default function ThemeSwitch({ className }: { className?: string }) {
         className,
       )}
     >
-      <span className="relative flex size-5 items-center justify-center" suppressHydrationWarning>
+      <span className="relative flex size-5 items-center justify-center">
         <FiMoon
           className={cn(
             "absolute inset-0 m-auto transition-opacity duration-200",
-            isLight ? "opacity-100" : "opacity-0",
+            "opacity-100 dark:opacity-0",
           )}
           aria-hidden={!isLight}
         />
         <FiSun
           className={cn(
             "absolute inset-0 m-auto transition-opacity duration-200",
-            isLight ? "opacity-0" : "opacity-100",
+            "opacity-0 dark:opacity-100",
           )}
           aria-hidden={isLight}
         />

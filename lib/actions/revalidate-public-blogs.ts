@@ -2,20 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 
-type RevalidatePublicBlogsOptions = {
-  slug: string;
-  previousSlug?: string;
-};
-
-export async function revalidatePublicBlogs({
-  slug,
-  previousSlug,
-}: RevalidatePublicBlogsOptions) {
+/** Refreshes every cached post, as posts link to each other, and the blog list. */
+export async function revalidatePublicBlogs() {
   revalidatePath("/blogs");
-
-  if (previousSlug && previousSlug !== slug) {
-    revalidatePath(`/blogs/${previousSlug}`);
-  }
-
-  revalidatePath(`/blogs/${slug}`);
+  revalidatePath("/(public)/(contents)/blogs/[slug]", "page");
 }

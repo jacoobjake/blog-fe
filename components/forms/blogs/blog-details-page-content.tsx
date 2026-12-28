@@ -37,7 +37,7 @@ export default function BlogDetailsPageContent({
     if (result.slug !== blog.slug) {
       router.replace(`/admin/blogs/${result.slug}`);
     }
-    refreshPublicBlogs({ slug: result.slug, previousSlug: blog.slug });
+    refreshPublicBlogs();
   };
 
   return (

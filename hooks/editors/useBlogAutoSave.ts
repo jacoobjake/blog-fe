@@ -94,8 +94,9 @@ export function useBlogAutoSave({
         if (result.slug !== slug && isMountedRef.current) {
           router.replace(`/admin/editor/blogs?slug=${result.slug}`);
         }
-        if (mode === "manual") {
-          refreshPublicBlogs({ slug: result.slug, previousSlug: slug });
+        // Only a manual save can unpublish a post.
+        if (mode === "manual" || payload.is_published) {
+          refreshPublicBlogs();
         }
 
         lastSavedSnapshotRef.current = snapshot;
