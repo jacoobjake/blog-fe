@@ -46,7 +46,7 @@ export default function BlogCard({
             <span className="max-lg:hidden">{authorName} · </span>
           )}
           Updated{" "}
-          <span className="whitespace-nowrap">
+          <span className="whitespace-nowrap max-[359px]:whitespace-normal">
             {dateToDatetimeString(blog.updated_at)}
           </span>
         </p>
