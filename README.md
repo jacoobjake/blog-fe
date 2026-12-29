@@ -200,31 +200,7 @@ Customized link component with consistent styling and behavior.
 
 ## 🛣️ Roadmap
 
-### Phase 1: MVP (Current) ✅
-
-- [x] Story chapters with parallax effects
-- [x] Responsive design
-- [x] Dark/light theme toggle
-- [x] Basic navigation
-- [x] Mobile menu drawer
-- [x] Image optimization and lazy loading
-- [x] Parallax scrolling optimization
-- [x] Modular reusable components (Link, Separator, ScrollTopButton)
-
-### Phase 2: CMS Integration (Planned)
-
-- [ ] Blog content management admin panel
-- [ ] Dynamic blog post creation and editing
-- [ ] Blog post listing and filtering
-- [ ] Search functionality
-
-### Phase 3: Enhanced Features (Future)
-
-- [ ] Public user authentication and accounts
-- [ ] Bookmarking/favorites
-- [ ] Comment system
-- [ ] Social sharing
-- [ ] Analytics dashboard
+See [docs/roadmap.md](docs/roadmap.md).
 
 ## 🚀 Recent Improvements
 

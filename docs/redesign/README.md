@@ -1,6 +1,6 @@
 # Site redesign plan
 
-Status: layout mocked, not implemented. Nothing in `app/` has changed yet.
+Status: phase 1 (layout in code) has shipped. Phase 2 (content managed from the admin) hasn't started; it's tracked in the [roadmap](../roadmap.md).
 
 - **Mockup canvas (private to the owner):** https://claude.ai/artifact/URHfHUMESAg7HRdVzPgnNn
 - **Offline copies:** `docs/redesign/mockups/*.dc.html`. These are Claude Design canvas files, not standalone pages. Read them for structure, copy, inline styles and the interaction logic in the `<script type="text/x-dc">` block at the end of each file. `{{ name }}` holes are filled by that script.
