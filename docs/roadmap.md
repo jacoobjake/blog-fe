@@ -8,21 +8,17 @@ The admin and public page side of planned work. Data, rules and jobs are in `doc
 
 | Feature | Status | Also needs blog-api |
 |---|---|---|
-| [SEO for each post](#seo-for-each-post) | Planned | No |
 | [Separate publishing](#separate-publishing) | Planned | Yes |
 | [Scheduled publishing](#scheduled-publishing) | Approved | Yes |
 | [Categories](#categories) | Approved | Yes |
 | [Post revisions](#post-revisions) | Approved | Yes |
 | [Full-text search](#full-text-search) | Approved | Yes |
 | [Profile content](#profile-content) | Planned | Yes |
+| [Smaller images on posts](#smaller-images-on-posts) | Planned | Yes |
 | [Editing a slug](#editing-a-slug) | Undecided | Yes |
 | [Small fixes](#small-fixes) | Undecided | No |
 
 The approved features were agreed in this order: scheduled publishing, categories, revisions, search. Where the others fit is still open.
-
-## SEO for each post
-
-Give every post its own title, description and share image. Posts use the site-wide title and description today. The API already returns what this needs.
 
 ## Separate publishing
 
@@ -59,6 +55,10 @@ One search box on `/blogs` and on the admin blog list, covering title, descripti
 ## Profile content
 
 Manage the `/work` jobs, skills, projects and diagrams from the admin. The admin and diagram editor are described in the [redesign plan](redesign/README.md#phase-2-content-managed-from-the-admin), and the API in `docs/profile-content-plan.md` in blog-api.
+
+## Smaller images on posts
+
+The hero and body images on a post page load the original upload, up to 10 MB each. They should use a smaller version, which blog-api needs to generate. The editor saves each image's address inside the post, so existing posts need handling too.
 
 ## Editing a slug
 

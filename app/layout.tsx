@@ -14,10 +14,11 @@ const playfair = Playfair_Display({
 });
 
 import "@/styles/globals.css";
-import { COOKIE_NAME, THEME_STORAGE_KEY } from "@/constants";
+import { COOKIE_NAME, SITE, THEME_STORAGE_KEY } from "@/constants";
 import InlineScript from "@/components/ui/theme/inline-script";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: process.env.NEXT_PUBLIC_APP_NAME,
   description: "Everything About Jake, Gan and Jimmy",
 };

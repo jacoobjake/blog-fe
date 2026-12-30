@@ -28,6 +28,7 @@ export function resolveMediaUrl(url: string | undefined | null): string | null {
 
 export function getBlogHeroThumbnailCandidates(
   media?: {
+    share_image?: string;
     url?: string;
     thumbnail_200?: string;
     thumbnail_100?: string;
@@ -35,6 +36,7 @@ export function getBlogHeroThumbnailCandidates(
   fallback = "/images/jimmy_sticker.png",
 ): string[] {
   const candidates = [
+    resolveMediaUrl(media?.share_image),
     resolveMediaUrl(media?.url),
     resolveMediaUrl(media?.thumbnail_200),
     resolveMediaUrl(media?.thumbnail_100),

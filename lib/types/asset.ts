@@ -11,5 +11,7 @@ export type Asset = {
     url: string;
     thumbnail_100: string;
     thumbnail_200: string;
+    /** 1200 x 630, or the original until it has been generated. Only requested for blogs. */
+    share_image?: string;
   };
 };

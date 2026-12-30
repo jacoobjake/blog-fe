@@ -5,6 +5,7 @@ import { getBlogHeroThumbnailCandidates } from "@/lib/utils/media-url";
 
 type BlogCardThumbnailProps = {
   media?: {
+    share_image?: string;
     url?: string;
     thumbnail_200?: string;
     thumbnail_100?: string;

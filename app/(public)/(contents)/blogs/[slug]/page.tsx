@@ -2,15 +2,27 @@ import { BlogCard } from "@/components/blogs/public/blog-card";
 import BlogPostFooter from "@/components/blogs/public/blog-post-footer";
 import ReadingProgress from "@/components/blogs/public/reading-progress";
 import { BlogContentViewer } from "@/components/editors/blog-editor";
+import { SITE } from "@/constants";
 import { BLOG_POST } from "@/constants/blog";
 import { getServerBlogApi } from "@/lib/apis/server";
+import { resolveMediaUrl } from "@/lib/utils/media-url";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 
 export const revalidate = 3600;
 
 const MORE_COUNT = 3;
 const COLUMN_CLASS = "mx-auto w-full max-w-[720px] px-4 sm:px-8";
+
+type Props = { params: Promise<{ slug: string }> };
+
+/** Cached for the render, so the metadata and the page share one request. */
+const getPost = cache(async (slug: string) => {
+  const blogApi = await getServerBlogApi({ forwardCookies: false });
+  return blogApi.getPublicBlog(slug);
+});
 
 export async function generateStaticParams() {
   const blogApi = await getServerBlogApi({ forwardCookies: false });
@@ -32,16 +44,35 @@ export async function generateStaticParams() {
   }));
 }
 
-export default async function BlogPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const blog = await getPost(slug);
+  if (!blog) return {};
+
+  const path = `/blogs/${slug}`;
+  const heroImage = resolveMediaUrl(blog.hero_asset?.media?.share_image);
+
+  return {
+    title: `${blog.title} | ${SITE.name}`,
+    // null leaves the tag out; undefined would show the site's own description.
+    description: blog.description || null,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      siteName: SITE.name,
+      title: blog.title,
+      url: path,
+      images: heroImage ?? SITE.shareImage,
+    },
+  };
+}
+
+export default async function BlogPage({ params }: Props) {
   const { slug } = await params;
   const blogApi = await getServerBlogApi({ forwardCookies: false });
 
   const [blog, timeline, latest] = await Promise.all([
-    blogApi.getPublicBlog(slug),
+    getPost(slug),
     blogApi.listPublicBlogTimeline(),
     blogApi.listPublicBlogs({
       first: MORE_COUNT + 1,
