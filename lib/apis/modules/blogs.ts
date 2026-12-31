@@ -57,6 +57,7 @@ const heroAssetFields = `
       url
       thumbnail_100
       thumbnail_200
+      share_image
     }
   }
 `;
