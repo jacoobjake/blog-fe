@@ -20,7 +20,8 @@ import InlineScript from "@/components/ui/theme/inline-script";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: process.env.NEXT_PUBLIC_APP_NAME,
-  description: "Everything About Jake, Gan and Jimmy",
+  description:
+    "The Potato Engineer is Jake's personal site about software engineering, side projects, and everyday life with family and two cats.",
 };
 
 export default function RootLayout({
